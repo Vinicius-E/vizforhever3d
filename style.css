@@ -96,23 +96,22 @@ figcaption{padding:12px 0 8px;color:var(--suave);font-size:15px}
 .legenda{display:grid}
 .legenda>*{grid-area:1/1;align-self:end}
 
-/* Produtos: carrossel com a imagem do meio em destaque */
-.produtos{background:var(--superficie);padding-left:0;padding-right:0}
+/* Produtos: carrossel em loop, a imagem do meio em destaque */
+.produtos{background:var(--superficie);padding-left:0;padding-right:0;overflow:hidden}
 .produtos .abertura{padding:0 var(--m)}
-.carrossel{position:relative;--larg:min(72vw,1080px)}
-.trilho{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px calc(50% - var(--larg)/2) 8px;scrollbar-width:none;overscroll-behavior-x:contain}
-.trilho::-webkit-scrollbar{display:none}
-.trilho:focus-visible{outline-offset:-3px}
-.trilho figure{flex:none;width:var(--larg);scroll-snap-align:center;opacity:.35;transform:scale(.9);transition:opacity .6s var(--c),transform .6s var(--c)}
-.trilho figure.ativo{opacity:1;transform:none}
+.carrossel{position:relative;--larg:min(70vw,1080px)}
+.trilho{position:relative;height:calc(var(--larg)*2/3 + 56px);touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.trilho:focus-visible{outline-offset:6px}
+.trilho figure{position:absolute;top:0;left:50%;width:var(--larg);transition:transform .7s var(--c),opacity .7s var(--c);will-change:transform}
+.trilho.arrastando figure{transition:none}
 .trilho figure:not(.ativo) .ver{cursor:pointer}
-.trilho .ver img{aspect-ratio:3/2;object-fit:cover}
+.trilho .ver img{aspect-ratio:3/2;object-fit:cover;-webkit-user-drag:none}
+.trilho .ver:hover img{transform:none}
 .trilho figcaption{opacity:0;transition:opacity .4s var(--c);font-size:16px;color:var(--tinta)}
 .trilho figure.ativo figcaption{opacity:1}
-.carrossel .seta{position:absolute;top:calc((var(--larg)*2/3)/2 + 8px);transform:translateY(-50%);z-index:1;width:56px;height:56px;border-radius:50%;background:rgb(15 17 16/.72);border-color:rgb(236 238 234/.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.carrossel .seta{position:absolute;top:calc(var(--larg)/3);transform:translateY(-50%);z-index:3;width:56px;height:56px;border-radius:50%;background:rgb(15 17 16/.72);border-color:rgb(236 238 234/.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .carrossel .seta.ant{left:calc(50% - var(--larg)/2 - 28px)}
 .carrossel .seta.prox{right:calc(50% - var(--larg)/2 - 28px)}
-.carrossel .seta:disabled{opacity:0;pointer-events:none}
 .conta-carrossel{padding:8px var(--m) 0;text-align:center;color:var(--suave);font-variant-numeric:tabular-nums}
 .seta,.barra button{display:inline-grid;place-items:center;min-width:44px;min-height:44px;border:1px solid var(--grafite-400);border-radius:6px;background:none;color:var(--gesso-100);font:inherit;font-weight:600;cursor:pointer;transition:background-color .25s var(--c),color .25s var(--c),opacity .25s var(--c)}
 .seta:hover,.barra button:hover{background:var(--gesso-100);color:var(--grafite-900)}
@@ -168,8 +167,8 @@ footer a:hover{color:var(--tinta)}
 .visor{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#0b0c0b;color:var(--gesso-100)}
 .visor[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
 .visor::backdrop{background:#0b0c0b}
-.tela{overflow:hidden;display:grid;place-items:center;touch-action:none;cursor:zoom-in;user-select:none;-webkit-user-select:none}
-.tela img{width:100%;height:100%;object-fit:contain;transform-origin:50% 50%;will-change:transform;-webkit-user-drag:none}
+.tela{position:relative;overflow:hidden;display:grid;place-items:center;touch-action:none;cursor:zoom-in;user-select:none;-webkit-user-select:none}
+.tela img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:contain;transform-origin:50% 50%;will-change:transform;-webkit-user-drag:none}
 .tela img.suave{transition:transform .35s var(--c)}
 .tela iframe,.tela>div{width:min(100%,calc((100dvh - 90px)*16/9));aspect-ratio:16/9;border:0}
 .tela.perto{cursor:grab}
@@ -201,8 +200,7 @@ footer a:hover{color:var(--tinta)}
   .barra{flex-wrap:wrap}
   .barra p{width:100%}
   .barra [data-a=menos]{margin-left:auto}
-  .carrossel{--larg:84vw}
-  .trilho{gap:12px}
+  .carrossel{--larg:80vw}
   .carrossel .seta{width:44px;height:44px}
   .carrossel .seta.ant{left:12px}
   .carrossel .seta.prox{right:12px}

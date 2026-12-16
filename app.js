@@ -47,23 +47,28 @@ function rola(){pedido=0;
 const agenda=()=>{if(!pedido)pedido=requestAnimationFrame(rola)};
 if(!calmo.matches){mede();addEventListener('resize',()=>{mede();agenda()});addEventListener('scroll',agenda,{passive:true});rola()}
 
-// Carrossel de produtos: a imagem do meio em destaque, as vizinhas esmaecidas
-const trilho=$('.trilho'),itens=$$('figure',trilho),cont=$('.conta-carrossel'),setas=$$('.carrossel .seta');
-let atual=0;
-const centro=(k,suave=true)=>{k=limita(k,0,itens.length-1);const f=itens[k];
-  trilho.scrollTo({left:f.offsetLeft-(trilho.clientWidth-f.offsetWidth)/2,behavior:suave&&!calmo.matches?'smooth':'auto'})};
-const destaca=()=>{const c=trilho.scrollLeft+trilho.clientWidth/2;let m=0,d=1e9;
-  itens.forEach((f,k)=>{const e=Math.abs(f.offsetLeft+f.offsetWidth/2-c);if(e<d){d=e;m=k}});
-  if(m===atual&&itens[m].classList.contains('ativo'))return;atual=m;
-  itens.forEach((f,k)=>{f.classList.toggle('ativo',k===m);$('.ver',f).tabIndex=k===m?0:-1});
-  cont.textContent=`${m+1} de ${itens.length}`;setas[0].disabled=m===0;setas[1].disabled=m===itens.length-1};
-let pc=0;trilho.addEventListener('scroll',()=>{if(!pc)pc=requestAnimationFrame(()=>{pc=0;destaca()})},{passive:true});
-setas.forEach(b=>b.addEventListener('click',()=>centro(atual+ +b.dataset.d)));
-// tocar numa imagem do lado traz ela para o centro; tocar na do centro abre em alta
-trilho.addEventListener('click',e=>{const f=e.target.closest('figure');if(f&&!f.classList.contains('ativo')){e.stopPropagation();e.preventDefault();centro(itens.indexOf(f))}},true);
-trilho.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();centro(atual-1)}if(e.key==='ArrowRight'){e.preventDefault();centro(atual+1)}});
-addEventListener('resize',()=>centro(atual,false));
-centro(0,false);destaca();
+// Carrossel de produtos em loop: sempre uma imagem de cada lado, arrastar ou deslizar troca
+const trilho=$('.trilho'),itens=$$('figure',trilho),cont=$('.conta-carrossel'),setas=$$('.carrossel .seta'),n=itens.length;
+let atual=0,arr=0,dx0=null,moveu=false;
+const pos=()=>{const L=itens[0].offsetWidth,G=window.innerWidth<700?12:28;
+  itens.forEach((f,k)=>{let d=((k-atual)%n+n)%n;if(d>n/2)d-=n;const a=Math.abs(d);
+    f.style.transform=`translate3d(calc(-50% + ${d*(L+G)+arr}px),0,0) scale(${d?.88:1})`;
+    f.style.opacity=d===0?1:a===1?.42:0;f.style.zIndex=d===0?2:1;f.style.visibility=a<=2?'visible':'hidden';
+    f.classList.toggle('ativo',d===0);f.setAttribute('aria-hidden',d?'true':'false');$('.ver',f).tabIndex=d?-1:0})};
+const ir=k=>{atual=((k%n)+n)%n;arr=0;pos();cont.textContent=`${atual+1} de ${n}`};
+setas.forEach(b=>b.addEventListener('click',()=>ir(atual+ +b.dataset.d)));
+trilho.addEventListener('click',e=>{const f=e.target.closest('figure');
+  if(moveu){e.stopPropagation();e.preventDefault();moveu=false;return}
+  if(f&&!f.classList.contains('ativo')){e.stopPropagation();e.preventDefault();let d=((itens.indexOf(f)-atual)%n+n)%n;if(d>n/2)d-=n;ir(atual+d)}},true);
+trilho.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();ir(atual-1)}if(e.key==='ArrowRight'){e.preventDefault();ir(atual+1)}});
+trilho.addEventListener('dragstart',e=>e.preventDefault());
+trilho.addEventListener('pointerdown',e=>{if(e.button)return;dx0=e.clientX;moveu=false});
+addEventListener('pointermove',e=>{if(dx0===null)return;const d=e.clientX-dx0;if(Math.abs(d)>8){moveu=true;trilho.classList.add('arrastando');arr=d;pos()}});
+addEventListener('pointerup',e=>{if(dx0===null)return;const d=e.clientX-dx0;dx0=null;trilho.classList.remove('arrastando');
+  if(d<-60)ir(atual+1);else if(d>60)ir(atual-1);else{arr=0;pos()}});
+addEventListener('pointercancel',()=>{dx0=null;arr=0;trilho.classList.remove('arrastando');pos()});
+addEventListener('resize',pos);
+ir(0);
 
 // Visor em alta com zoom livre: roda do mouse, pinça, dois toques, arrastar e botões
 const visor=$('.visor:not(.cine)'),tela=$('.tela',visor),foto=$('img',tela),leg=$('.barra strong',visor),conta=$('.barra span',visor),bz=$('[data-a=zoom]',visor),nivel=$('.nivel',visor);
