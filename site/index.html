@@ -18,86 +18,210 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23e9ebe8' d='M0 0h16v32H0z'/%3E%3Cpath fill='%23222824' d='M16 0h16v32H16z'/%3E%3Cpath d='M6 9l10 15L26 9' fill='none' stroke='%239a6238' stroke-width='4'/%3E%3C/svg%3E">
 <link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add('js')</script>
-<style>/* Duas atmosferas: gesso (archviz) e grafite esverdeado (produtos). Tudo em Archivo, com largura expandida nos títulos. */
-@font-face{font-family:Archivo;src:url(archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
-:root{color-scheme:light;--gesso:#e9ebe8;--tinta:#1b201d;--grafite:#222824;--oliva:#4a5443;--nogueira:#84512b;--claro:#f5f6f4;
---bg:var(--gesso);--fg:var(--tinta);--suave:#4d554f;--acento:var(--nogueira);--bt:var(--tinta);--btfg:var(--claro);--m:clamp(16px,3.4vw,48px);--c:cubic-bezier(.22,1,.36,1)}
-.escuro{--bg:var(--grafite);--fg:#eceeea;--suave:#b3bbb4;--acento:#dcb58a;--bt:#eceeea;--btfg:var(--tinta);background:var(--bg);color:var(--fg)}
+<style>@font-face{font-family:Archivo;src:url(archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+
+/* Tokens: primitivos, depois papéis. A cor vem dos renders; a interface fica em silêncio. */
+:root{
+  --grafite-900:#0f1110;--grafite-800:#171a18;--grafite-700:#252a26;--grafite-400:#6f776f;
+  --gesso-100:#eceeea;--gesso-300:#c9cdc6;--cobre-400:#c88a52;--cobre-600:#8f5a2f;
+  --fundo:var(--grafite-900);--superficie:var(--grafite-800);--linha:var(--grafite-700);
+  --tinta:var(--gesso-100);--suave:#a9afa8;--acento:var(--cobre-400);
+  --bt:var(--gesso-100);--btfg:var(--grafite-900);
+  --c:cubic-bezier(.22,1,.36,1);--m:clamp(16px,4vw,56px);
+  color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:63px;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--gesso);color:var(--fg);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,p,figure,dl,dd,ul{margin:0}
-h1,h2{font-stretch:118%;font-weight:600;letter-spacing:-.02em;line-height:1.08;text-wrap:balance}
-h1{font-size:clamp(30px,3.6vw,48px)}h2{font-size:clamp(28px,3.4vw,48px)}h3{font-size:20px;line-height:28px;font-weight:600}
-p,li,dd{text-wrap:pretty}img{display:block;max-width:100%;height:auto}a{color:inherit}
-:focus-visible{outline:3px solid var(--acento);outline-offset:3px}
-main:focus,h1:focus{outline:0}
-.pular{position:fixed;left:16px;top:-80px;z-index:9;background:var(--tinta);color:#fff;padding:12px 16px}.pular:focus{top:12px}
-.topo{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:24px;height:64px;padding:0 var(--m);background:var(--gesso)}
-.marca{font-stretch:118%;font-weight:600;font-size:18px;letter-spacing:-.02em;text-decoration:none;margin-right:auto;padding:12px 0}.marca b{font-weight:600;color:var(--nogueira)}
-.topo nav{display:flex;gap:8px}.topo nav a{padding:12px;text-decoration:none;font-weight:500;text-underline-offset:8px;text-decoration-thickness:2px}
-.topo nav a:hover,.topo nav a[aria-current]{text-decoration-line:underline;text-decoration-color:var(--nogueira)}
-.bt{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:6px;border:1px solid var(--bt);background:var(--bt);color:var(--btfg);font-weight:600;text-decoration:none;transition:background-color .25s var(--c),color .25s var(--c),transform .25s var(--c)}
-.bt:hover{background:var(--acento);border-color:var(--acento);color:var(--btfg)}.bt:active{transform:translateY(1px)}
-.bt.claro{background:transparent;color:var(--fg)}.bt.claro:hover{background:var(--bt);border-color:var(--bt);color:var(--btfg)}
-.lk{display:inline-block;padding:10px 0;font-weight:600;text-underline-offset:5px;text-decoration-color:var(--acento);text-decoration-thickness:2px}.lk:hover{color:var(--acento)}
-.js .vista:not(.on){display:none}
-
-.palco{--s:50;position:relative;height:calc(100svh - 64px - 220px);min-height:360px;max-height:820px;overflow:hidden;background:var(--grafite)}
-.lado{position:absolute;inset:0;color:#fff;text-decoration:none;overflow:hidden}
-.esq{clip-path:inset(0 calc(100% - var(--s)*1% + 2px) 0 0)}.dir{clip-path:inset(0 0 0 calc(var(--s)*1% + 2px))}
-.quadro{position:absolute;inset:0;will-change:transform}.quadro img{position:absolute;left:7%;width:86%;height:100%;object-fit:cover}
-.esq .quadro{transform:translateX(calc(var(--s)*.5% - 50%))}.dir .quadro{transform:translateX(calc(var(--s)*.5%))}
-.lado::after{content:"";position:absolute;inset:auto 0 0;height:45%;background:linear-gradient(transparent,rgb(12 16 14/.78));pointer-events:none}
-.nome{position:absolute;z-index:1;bottom:24px;display:grid;gap:4px}.esq .nome{left:var(--m)}.dir .nome{right:var(--m);text-align:right}
-.nome strong{font-stretch:125%;font-weight:600;font-size:clamp(30px,5vw,72px);line-height:1;letter-spacing:-.03em}.nome span{font-weight:500}
-.lado:focus-visible{outline:0}.lado:focus-visible .nome strong{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:8px}
-.abre h1{font-size:clamp(28px,3vw,44px)}.abre{display:grid;grid-template-columns:1.35fr 1fr;gap:24px 64px;align-items:start;padding:32px var(--m) 24px}
-.acoes{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;margin-top:16px}
-
-.faixa{padding:96px var(--m)}.cab{display:grid;grid-template-columns:1.35fr 1fr;gap:16px 64px;align-items:end;margin-bottom:40px}.cab p,.abertura p{color:var(--suave);max-width:52ch;font-size:18px;line-height:28px}
-.linha{display:flex;gap:16px;margin-bottom:24px}.linha figure{flex:var(--r) 1 0}
-.ver{display:block;width:100%;padding:0;border:0;background:#0002;border-radius:4px;overflow:hidden;cursor:zoom-in}.ver img{width:100%;transition:transform .6s var(--c)}.ver:hover img{transform:scale(1.02)}
-figcaption{padding-top:8px;font-size:14px;line-height:20px;font-weight:500;color:var(--suave)}
-.mais{display:flex;gap:8px;margin-top:16px}.mais .bt{margin-left:0}
-.escuro>.faixa:first-child:not(.abertura){padding-bottom:0}.escuro>.trilho+.faixa{padding-top:16px}
-.trilho{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--m);padding:0 var(--m) 16px;scrollbar-width:thin;scrollbar-color:#6b756d transparent}
-.trilho figure{flex:none;scroll-snap-align:start;width:min(82vw,calc(var(--r)*min(60vh,520px)))}.trilho .ver img{aspect-ratio:var(--r);object-fit:cover}
-.seta,.barra button{display:inline-grid;place-items:center;min-width:44px;min-height:44px;border:1px solid #6b756d;border-radius:6px;background:none;color:#eceeea;font:inherit;font-weight:600;cursor:pointer;transition:background-color .25s var(--c),color .25s var(--c)}
-.seta:hover,.barra button:hover{background:#eceeea;color:#1b201d}.seta svg,.barra svg{width:22px;fill:none;stroke:currentColor;stroke-width:2}
-.seta+.bt{margin-left:8px}
-.videos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 16px}.video{text-decoration:none;display:grid;gap:2px}.video>strong+span{color:var(--suave)}.video strong{font-weight:600;font-size:18px;line-height:28px}
-.videos.par{grid-template-columns:1fr 1fr}.videos.um{grid-template-columns:minmax(0,960px)}.destaque{grid-template-columns:2.06fr 1fr}.destaque .video:first-child{grid-row:span 2}.video{align-content:start}.capa img{width:100%}.video .lk{justify-self:start;text-decoration-line:underline;color:var(--fg)}.video:hover .lk{color:var(--acento)}.cine iframe{width:100%;height:100%;border:0}
-.capa{position:relative;border-radius:4px;overflow:hidden;margin-bottom:8px}.capa svg{position:absolute;left:8px;bottom:8px;width:36px;transition:transform .4s var(--c)}.capa circle{fill:#1b201d}.capa path{fill:#fff}.video:hover svg{transform:scale(1.12)}.video:hover strong{text-decoration:underline;text-decoration-color:var(--nogueira);text-underline-offset:4px}
-
-.sobre{--fg:#f2f4ef;--suave:#d3dacd;--acento:#ecc9a2;background:var(--oliva);color:var(--fg);display:grid;grid-template-columns:1fr 1.2fr}
-.retrato{background:#111}.retrato img{position:sticky;top:64px;width:100%;height:calc(100vh - 64px);max-height:100%;object-fit:cover;object-position:50% 30%}
-.texto{padding:96px var(--m) 96px clamp(24px,5vw,80px);display:grid;gap:24px;align-content:center}.texto>p{font-size:18px;line-height:28px;max-width:58ch}
-.texto h3{margin-top:16px}.exp{display:grid;gap:24px}.exp dt{font-weight:600}.exp dd{color:var(--suave);max-width:56ch}.exp .q{color:var(--acento);font-weight:500;font-size:14px;line-height:20px;margin-bottom:4px}
-.duas{display:grid;grid-template-columns:1fr 1fr;gap:24px}.duas p{color:var(--suave)}
-
-.abertura{padding-top:64px;padding-bottom:40px;display:grid;grid-template-columns:1.35fr 1fr;gap:16px 64px;align-items:end}.abertura h1{font-size:clamp(48px,10vw,128px);font-stretch:125%;letter-spacing:-.045em;line-height:.95;margin-left:-.04em}
-.galeria{padding-top:0}.galeria h2{font-size:24px;line-height:32px;letter-spacing:-.01em;margin:0 0 16px}.galeria .linha+h2{margin-top:80px}.outra{margin-top:24px}
-
-.contato{padding:96px var(--m);background:var(--claro)}.portas{display:grid;grid-template-columns:1.35fr 1fr;gap:48px 64px;margin-top:40px}.portas h3{font-size:24px;line-height:32px;margin-bottom:8px}.portas ul{padding-left:20px;margin-top:8px}.portas li{padding:4px 0}.portas li::marker{color:var(--nogueira)}.portas p,.portas li{max-width:52ch}.dado{margin-top:8px;font-weight:500;color:var(--suave)}
-footer{display:flex;flex-wrap:wrap;gap:16px 48px;justify-content:space-between;padding:32px var(--m);background:var(--claro);font-size:14px;line-height:20px;color:var(--suave)}footer p{max-width:64ch}footer nav{display:flex;gap:16px}footer a{padding:12px 0;margin:-12px 0;font-weight:600}
-
-.visor{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#121513;color:#eceeea}.visor[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}.visor::backdrop{background:#121513}
-.tela{overflow:hidden;display:grid;place-items:center;touch-action:pan-y pinch-zoom}.tela img{width:100%;height:100%;object-fit:contain;cursor:zoom-in}
-.tela.perto{display:block;overflow:auto;touch-action:auto}.tela.perto img{width:2560px;max-width:none;height:auto;cursor:zoom-out}
-.barra{display:flex;align-items:center;gap:8px;padding:12px var(--m)}.barra p{margin-right:auto}.barra span{color:#b3bbb4}.barra button{padding:0 12px}.barra :focus-visible{outline-color:#dcb58a}
-
-@media(max-width:1000px){.topo .bt{display:none}.abre,.cab,.abertura{grid-template-columns:1fr;gap:16px}.palco{height:54svh}}
-@media(max-width:700px){html{scroll-padding-top:55px}
-.faixa,.contato{padding-top:64px;padding-bottom:64px}.abertura{padding-top:32px;padding-bottom:40px}.galeria{padding-top:0}
-.topo{gap:8px;height:56px}.marca{font-size:16px;font-stretch:100%}.topo nav{gap:0}.topo nav a{padding:12px 6px;font-size:14px}.topo nav a:last-child{padding-right:0}
-.palco{height:48svh;min-height:300px;background:var(--gesso)}.lado{inset:0 0 50%;clip-path:none;margin-bottom:2px}.dir{inset:50% 0 0;margin:2px 0 0}.quadro{transform:none!important}.quadro img{left:0;width:100%}
-.nome{bottom:12px}.dir .nome{right:auto;left:var(--m);text-align:left}.nome strong{font-size:30px}.nome span{font-size:14px}.lado::after{height:75%}
-.abre{padding-top:24px}.abre h1{font-size:28px}.linha{flex-direction:column;gap:24px}.linha figure{flex:none}.videos,.videos.par,.destaque,.sobre,.portas{grid-template-columns:minmax(0,1fr)}
-.retrato img{position:static;height:auto;aspect-ratio:1.1}.texto{padding:48px var(--m) 64px}.barra{flex-wrap:wrap}.barra p{width:100%}.barra button[data-a=zoom]{margin-left:auto}}
-@media(max-width:360px){.marca b{display:none}.topo nav a{padding:12px 5px;font-size:14px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fundo);color:var(--tinta);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
 img.q{background-size:cover;background-position:center;background-repeat:no-repeat}
+a{color:inherit}
+h1,h2,h3{margin:0;font-weight:600;line-height:1.04;letter-spacing:-.015em;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+ul{margin:0;padding-left:20px}
+:focus-visible{outline:3px solid var(--acento);outline-offset:3px}
+.pular{position:fixed;left:16px;top:-80px;z-index:9;background:var(--tinta);color:var(--fundo);padding:12px 16px;border-radius:6px}
+.pular:focus{top:12px}
+.gigante{font-size:clamp(48px,11vw,184px);font-stretch:125%;font-weight:600;letter-spacing:-.03em;line-height:.92}
+
+/* Botões e links */
+.bt{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border-radius:6px;border:1px solid var(--bt);background:var(--bt);color:var(--btfg);font-weight:600;text-decoration:none;transition:background-color .25s var(--c),border-color .25s var(--c),color .25s var(--c),transform .25s var(--c)}
+.bt:hover{background:var(--acento);border-color:var(--acento);color:var(--grafite-900)}
+.bt:active{transform:translateY(1px)}
+.bt.vazado{background:transparent;color:var(--tinta)}
+.bt.vazado:hover{background:var(--tinta);border-color:var(--tinta);color:var(--fundo)}
+.lk{display:inline-block;padding:10px 0;font-weight:600;text-underline-offset:6px;text-decoration-color:var(--acento);text-decoration-thickness:2px}
+.lk:hover{color:var(--acento)}
+.acoes{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
+
+/* Topo: transparente sobre a abertura, sólido depois dela */
+.topo{position:fixed;inset:0 0 auto;z-index:5;display:flex;align-items:center;gap:24px;padding:12px var(--m);transition:background-color .4s var(--c),box-shadow .4s var(--c)}
+.topo.solido{background:rgb(15 17 16/.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--linha)}
+.marca{font-weight:700;font-stretch:118%;font-size:18px;text-decoration:none;letter-spacing:-.01em;padding:10px 0}
+.marca b{color:var(--acento);font-weight:700}
+.topo nav{display:flex;gap:4px;margin-left:auto}
+.topo nav a{padding:12px 10px;text-decoration:none;font-weight:500;color:#dfe2dc;text-underline-offset:8px;text-decoration-thickness:2px;text-decoration-color:var(--acento)}
+.topo nav a:hover,.topo nav a[aria-current]{text-decoration-line:underline;color:var(--tinta)}
+
+/* Abertura: o render inteiro na tela, o texto só onde há penumbra */
+.hero{position:relative;height:100svh;min-height:600px;display:grid;align-items:end;overflow:hidden;isolation:isolate}
+.hero .fundo{position:absolute;inset:0;z-index:-1}
+.hero .fundo img{width:100%;height:100%;object-fit:cover;transform-origin:50% 70%;transform:translate3d(0,calc(var(--p,0)*8%),0) scale(calc(1.06 - var(--p,0)*.06));will-change:transform}
+.hero::before{content:"";position:absolute;inset:0 0 auto;height:140px;z-index:-1;background:linear-gradient(rgb(8 10 9/.55),transparent);pointer-events:none}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:78%;z-index:-1;background:linear-gradient(to top,rgb(8 10 9/.92) 0,rgb(8 10 9/.62) 38%,transparent);pointer-events:none}
+.hero .txt{padding:0 var(--m) clamp(40px,9vh,96px);max-width:1180px;opacity:calc(1 - var(--p,0)*1.4);transform:translate3d(0,calc(var(--p,0)*-40px),0)}
+.hero h1{font-size:clamp(40px,7.2vw,116px);font-stretch:116%;font-weight:600;letter-spacing:-.03em;line-height:.96;max-width:14ch}
+.hero .txt>p:not(.acoes){max-width:600px;margin:24px 0 32px;font-size:clamp(16px,1.4vw,19px);color:#dde0da}
+
+/* Tese */
+.tese{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:48px;align-items:end;padding:clamp(96px,16vh,176px) var(--m)}
+.tese h2{font-size:clamp(32px,4.4vw,68px);font-stretch:108%}
+.tese p{max-width:560px;color:var(--suave);font-size:18px}
+.tese .nomes{margin-top:24px;padding-top:24px;border-top:1px solid var(--linha);color:var(--tinta);font-size:16px}
+
+/* Galerias */
+.abertura{display:grid;grid-template-columns:auto minmax(260px,1fr);gap:24px 48px;align-items:end;margin-bottom:64px}
+.abertura p{color:var(--suave);max-width:460px;font-size:17px;justify-self:end}
+.abertura .gigante{font-size:clamp(48px,9vw,150px)}
+.filmes .abertura h2{font-size:clamp(32px,4.4vw,64px);font-stretch:108%}
+.galeria,.produtos,.filmes{padding:clamp(80px,12vh,144px) var(--m)}
+.galeria h3{font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--suave);margin:48px 0 16px}
+.linha{display:flex;gap:16px;margin-bottom:16px}
+.linha figure{flex:var(--r) 1 0}
+figure{margin:0}
+figcaption{padding:12px 0 8px;color:var(--suave);font-size:15px}
+.ver{display:block;width:100%;padding:0;border:0;background:var(--superficie);border-radius:4px;overflow:hidden;cursor:zoom-in}
+.ver img{width:100%;transition:transform .8s var(--c)}
+.ver:hover img{transform:scale(1.025)}
+.js .revela{clip-path:inset(14% 0 0 0);opacity:0;transform:translate3d(0,32px,0);transition:clip-path 1s var(--c),opacity .8s var(--c),transform 1s var(--c)}
+.js .revela.visto{clip-path:inset(0);opacity:1;transform:none}
+
+/* Assinatura: a lupa de obra */
+.lupa{position:relative;height:440vh;background:#000}
+.lupa .fixo{position:sticky;top:0;height:100svh;overflow:hidden}
+.lupa .quadro{position:absolute;inset:0;overflow:hidden}
+.lupa .cam{position:absolute;max-width:none;transform-origin:0 0;will-change:transform}
+.marca-ponto{position:absolute;left:var(--mx,50%);top:var(--my,50%);width:56px;height:56px;margin:-28px 0 0 -28px;border:2px solid var(--gesso-100);border-radius:50%;box-shadow:0 2px 12px rgb(0 0 0/.5);opacity:var(--mo,0);transform:scale(calc(.6 + var(--mo,0)*.4));transition:opacity .3s var(--c),transform .3s var(--c);pointer-events:none}
+.legenda{position:absolute;left:0;bottom:0;width:min(560px,100%);padding:0 var(--m) clamp(32px,7vh,72px)}
+.legenda::before{content:"";position:absolute;inset:-60% -40% 0 0;z-index:-1;background:radial-gradient(ellipse at 0% 100%,rgb(8 10 9/.85),rgb(8 10 9/.55) 45%,transparent 72%);pointer-events:none}
+.abre-lupa h2{font-size:clamp(44px,7vw,104px);font-stretch:120%;letter-spacing:-.03em}
+.abre-lupa p{margin-top:12px;color:#dde0da;max-width:400px}
+.abre-lupa,.notas li{transition:opacity .45s var(--c),transform .45s var(--c)}
+.notas{list-style:none;margin:0;padding:0;display:grid}
+.notas li{grid-area:1/1;display:grid;gap:6px;opacity:0;transform:translate3d(0,16px,0)}
+.notas strong{font-size:clamp(26px,3vw,40px);font-stretch:112%;font-weight:600;line-height:1.05}
+.notas span{color:#dde0da;max-width:400px}
+.lupa[data-n="0"] .notas li:nth-child(1),.lupa[data-n="1"] .notas li:nth-child(2),.lupa[data-n="2"] .notas li:nth-child(3){opacity:1;transform:none}
+.lupa:not([data-n="-1"]) .abre-lupa{opacity:0;transform:translate3d(0,-16px,0)}
+.abre-lupa{position:relative}
+.legenda{display:grid}
+.legenda>*{grid-area:1/1;align-self:end}
+
+/* Produtos: trilho lateral */
+.produtos{background:var(--superficie);padding-left:0;padding-right:0}
+.produtos .abertura,.produtos .setas{padding:0 var(--m)}
+.trilho{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--m);padding:0 var(--m) 16px;scrollbar-width:thin;scrollbar-color:var(--grafite-400) transparent}
+.trilho figure{flex:none;scroll-snap-align:start;width:min(84vw,calc(var(--r)*min(66vh,600px)))}
+.trilho .ver img{aspect-ratio:var(--r);object-fit:cover}
+.setas{display:flex;gap:8px;margin-top:16px}
+.seta,.barra button{display:inline-grid;place-items:center;min-width:44px;min-height:44px;border:1px solid var(--grafite-400);border-radius:6px;background:none;color:var(--gesso-100);font:inherit;font-weight:600;cursor:pointer;transition:background-color .25s var(--c),color .25s var(--c)}
+.seta:hover,.barra button:hover{background:var(--gesso-100);color:var(--grafite-900)}
+.seta svg,.barra svg{width:22px;fill:none;stroke:currentColor;stroke-width:2}
+
+/* Vídeos */
+.videos{display:grid;gap:32px 16px}
+.destaque{grid-template-columns:2.06fr 1fr}
+.destaque .video:first-child{grid-row:span 2}
+.video{text-decoration:none;display:grid;gap:2px;align-content:start}
+.video strong{font-weight:600;font-size:18px}
+.video>strong+span{color:var(--suave)}
+.video .lk{justify-self:start;text-decoration-line:underline}
+.video:hover .lk{color:var(--acento)}
+.capa{position:relative;border-radius:4px;overflow:hidden;margin-bottom:12px}
+.capa img{width:100%;transition:transform .8s var(--c)}
+.video:hover .capa img{transform:scale(1.025)}
+.capa svg{position:absolute;left:16px;bottom:16px;width:52px;transition:transform .4s var(--c)}
+.capa circle{fill:rgb(15 17 16/.82)}
+.capa path{fill:#fff}
+.video:hover .capa svg{transform:scale(1.08)}
+
+/* Sobre: a única seção clara, para a página respirar */
+.sobre{--tinta:#151816;--suave:#4c534c;--linha:#cfd3cc;--bt:#151816;--btfg:#eceeea;background:var(--gesso-100);color:var(--tinta);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(32px,6vw,96px);padding:clamp(80px,12vh,144px) var(--m);align-items:start}
+.sobre :focus-visible{outline-color:var(--cobre-600)}
+.retrato img{position:sticky;top:96px;width:100%;border-radius:4px}
+.sobre h2{font-size:clamp(32px,4.4vw,64px);font-stretch:108%;margin-bottom:24px}
+.sobre .texto>p{font-size:18px;color:var(--suave);max-width:560px}
+.exp{margin:40px 0 0;display:grid;gap:24px}
+.exp div{display:grid;gap:2px;padding-top:20px;border-top:1px solid var(--linha)}
+.exp dt{font-weight:600;font-size:18px}
+.exp dd{margin:0;color:var(--suave)}
+.exp .q{font-variant-numeric:tabular-nums}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:40px;padding-top:24px;border-top:1px solid var(--linha)}
+.duas h3{font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--suave);margin-bottom:8px;font-weight:600}
+
+/* Contato: o fechamento */
+.contato{padding:clamp(96px,16vh,176px) var(--m) clamp(64px,10vh,112px)}
+.contato h2{max-width:13ch;font-size:clamp(44px,8.4vw,140px)}
+.portas{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:72px;padding-top:40px;border-top:1px solid var(--linha)}
+.portas h3{font-size:24px;font-stretch:108%;margin-bottom:12px}
+.portas p,.portas ul{color:var(--suave)}
+.portas ul{margin:8px 0 28px}
+.portas li{margin-bottom:4px}
+.portas .acoes{margin:24px 0 8px}
+.dado{font-variant-numeric:tabular-nums}
+footer{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:center;padding:24px var(--m) 40px;border-top:1px solid var(--linha);color:var(--suave);font-size:14px}
+footer nav{display:flex;gap:16px}
+footer a{padding:10px 0;text-underline-offset:5px}
+footer a:hover{color:var(--tinta)}
+
+/* Visor em alta e vídeo */
+.visor{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#0b0c0b;color:var(--gesso-100)}
+.visor[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
+.visor::backdrop{background:#0b0c0b}
+.tela{overflow:hidden;display:grid;place-items:center;touch-action:pan-y pinch-zoom}
+.tela img{width:100%;height:100%;object-fit:contain;cursor:zoom-in}
+.tela iframe,.tela>div{width:min(100%,calc((100dvh - 90px)*16/9));aspect-ratio:16/9;border:0}
+.tela.perto{display:block;overflow:auto;touch-action:auto}
+.tela.perto img{width:2560px;max-width:none;height:auto;cursor:zoom-out}
+.barra{display:flex;align-items:center;gap:8px;padding:12px var(--m)}
+.barra p{margin-right:auto}
+.barra span{color:#b3bbb4}
+.barra button{padding:0 12px}
+.barra :focus-visible{outline-color:#dcb58a}
+
+@media(max-width:900px){
+  .topo nav{display:none}
+  .topo .bt{margin-left:auto}
+  .tese,.abertura,.sobre,.portas{grid-template-columns:minmax(0,1fr)}
+  .destaque{grid-template-columns:minmax(0,1fr)}
+  .retrato img{position:static;max-width:420px}
+}
+@media(max-width:700px){
+  .linha{flex-direction:column;gap:16px}
+  .linha figure{flex:none}
+  .hero{min-height:560px}
+  .hero::after{height:88%}
+  .abertura{margin-bottom:40px}
+  .duas{grid-template-columns:minmax(0,1fr)}
+  .barra{flex-wrap:wrap}
+  .barra p{width:100%}
+  .barra button[data-a=zoom]{margin-left:auto}
+  .marca-ponto{width:44px;height:44px;margin:-22px 0 0 -22px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .hero .fundo img,.hero .txt{transform:none;opacity:1}
+  .js .revela{clip-path:none;opacity:1;transform:none}
+  .lupa{height:auto}
+  .lupa .fixo{position:relative;height:auto;display:grid}
+  .lupa .quadro{position:relative}
+  .lupa .cam{position:static;width:100%;height:auto;transform:none}
+  .marca-ponto{display:none}
+  .legenda{position:relative;width:100%;padding:32px var(--m) 64px;background:var(--fundo)}
+  .legenda::before{display:none}
+  .legenda>*{grid-area:auto}
+  .abre-lupa,.lupa .notas li{opacity:1!important;transform:none!important;grid-area:auto}
+  .notas{gap:24px;margin-top:32px}
+}
 </style>
 </head>
 <body>
@@ -109,34 +233,54 @@ img.q{background-size:cover;background-position:center;background-repeat:no-repe
 </header>
 <main id="conteudo" tabindex="-1">
 
-<div class="vista" data-vista="inicio">
-<section class="palco" aria-label="Escolha uma das duas partes do portfólio">
-<a class="lado esq" href="#archviz"><span class="quadro"><img src="img/a03-m.webp" srcset="img/a03-s.webp 720w, img/a03-m.webp 1400w, img/a03-g.webp 2560w" sizes="90vw" width="1400" height="934" alt="" fetchpriority="high" class="q" style="background-image:url(data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAABQBQCdASogABUAPpE6l0elo6IhMAgAsBIJQBOma0gpBTe89l+68QRXJBsQ24g9Hs19FMQA/uw7TOGAxkDfUqG3Uwq6TGN8rHpDSfXe7jrnxUor1rkZIxS0+TcyYx/AwDc+Sh04W2BRdMS07HxruQOOj08XzNXqXChWmkVj/CnYmaPxu0UQ6g3AZhS08gGWDIewthgAAAA=)"></span><span class="nome"><strong>Archviz</strong><span>Interiores para lançamentos</span></span></a>
-<a class="lado dir" href="#produtos"><span class="quadro"><img src="img/p02-m.webp" srcset="img/p02-s.webp 720w, img/p02-m.webp 1400w, img/p02-g.webp 2560w" sizes="90vw" width="1400" height="875" alt="" fetchpriority="high" class="q" style="background-image:url(data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAADwBACdASogABQAPpE6mEeloyKhMAgAsBIJZwAASgr6n2rpnaKynJFhKnsXn1y6XgAAzhN4lzbwFXJSTOjlnHAg/sgv+wCKMcME108aG4BYBOdeD4BQqmKRe+SlKvQLqeikK0XauaNj+jSjnNReN4gsuxZQ1DDkC4NLJpIwAAA=)"></span><span class="nome"><strong>Produtos</strong><span>Eletrodomésticos, cubas e metais</span></span></a>
-</section>
-<section class="abre">
-<h1>Imagens 3D de arquitetura e produto, com base em engenharia civil.</h1>
-<div><p>Sou Heverton Salvador. Crio interiores para lançamentos imobiliários e cenas para marcas de eletrodomésticos, com 3ds Max e Corona Renderer.</p>
-<p class="acoes"><a class="bt" href="#contato">Pedir orçamento</a><a class="lk" href="#sobre">Ver currículo</a></p></div>
-</section>
-
-<section class="faixa previa">
-<div class="cab"><h2>O prédio ainda não existe. A&nbsp;sala já convence.</h2><p>Áreas comuns e apartamentos decorados para o material de venda, do lobby à varanda.</p></div>
-<div class="linha"><figure style="--r:1.600"><button class="ver" data-g="a" data-n="a04" aria-label="Ampliar: Salão de jogos e bar"><img src="img/a04-m.webp" srcset="img/a04-s.webp 720w, img/a04-m.webp 1400w, img/a04-g.webp 2560w" sizes="(max-width:700px) 100vw, 96vw" width="1400" height="875" alt="Mesa de bilhar verde em primeiro plano, bar com prateleiras iluminadas e mesa redonda ao fundo" loading="lazy" decoding="async" class="q" style="background-image:url(data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAACQBQCdASogABQAPpE6mEelo6KhMAgAsBIJQBYj20hwE2LNQrGYaGHecE/sjQZRFinCUUbdAAD+72aU90KoWjheZ6flNXX1sZfU9NO+V4JDtp9aUlR2n1lp1RApb9tzTHNTbeasMdY/iwbLTWoiDCYNKN4/zGeqYZbteMaOxB3s8x3d8HQC7Hev01RRqNVWp6+QIMeuSv94uQeyuTAAAA==)"></button><figcaption>Salão de jogos e bar</figcaption></figure></div>
-<div class="linha"><figure style="--r:1.499"><button class="ver" data-g="a" data-n="a07" aria-label="Ampliar: Cozinha integrada ao estar"><img src="img/a07-m.webp" srcset="img/a07-s.webp 720w, img/a07-m.webp 1400w, img/a07-g.webp 2560w" sizes="(max-width:700px) 100vw, 55vw" width="1400" height="934" alt="Apartamento com ilha de pedra, marcenaria de madeira, sofá claro e varanda ao fundo" loading="lazy" decoding="async" class="q" style="background-image:url(data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAABQBQCdASogABUAPpFAm0klo6KhKAqosBIJYwCxHt7CmA8P8vrzYBNOnf+3McR2NUCDB9AA/vGgc0ekrjtdAT2dawM7ILmpQxinHlhlL6ukuyL4OE+DBsE6PERv0tWryCdC7cihBVG3pb3Gql0aEA1wsZCs4hHY4xEGFX+8HcvLmDweMJzFIQW5+WKMG3Xl+FIIYnAijzAXDHeBRLaYAAAA)"></button><figcaption>Cozinha integrada ao estar</figcaption></figure><figure style="--r:1.600"><button class="ver" data-g="a" data-n="a02" aria-label="Ampliar: Hall dos elevadores"><img src="img/a02-m.webp" srcset="img/a02-s.webp 720w, img/a02-m.webp 1400w, img/a02-g.webp 2560w" sizes="(max-width:700px) 100vw, 55vw" width="1400" height="875" alt="Estante iluminada com vasos de barro, duas poltronas de couro e jardim atrás da fachada de vidro" loading="lazy" decoding="async" class="q" style="background-image:url(data:image/webp;base64,UklGRrYAAABXRUJQVlA4IKoAAACQBQCdASogABQAPpFAmEglpCKhMBgIALASCUATpmaIUwehCK8qLnf3AmUc37jRbPHmkshh4AD+kWMngqWJr6NSyyb7zbNZLF1Zv7fAcb4uAH+HSAhU+8i4h447OFndoVpVrRL/ZxkoUvRCcSLvHHAaTlLufekvUaEABkgT8muwrwGUf3BeSXNHSPM3AneNEphktxZ4jR69h/KzN6D1slNPvzbuMmzvIAwUAA==)"></button><figcaption>Hall dos elevadores</figcaption></figure></div>
-<p class="mais"><a class="bt claro" href="#archviz">Ver os 9 interiores</a></p>
-</section>
-
-<section class="escuro">
-<div class="faixa">
-<div class="cab"><h2>O produto em uso, antes da sessão de fotos.</h2><p>Aço escovado, vidro, chama e louça em cozinhas e banheiros montados para cada peça.</p></div>
+<section class="hero" id="inicio">
+<div class="fundo"><img src="img/a03-m.webp" srcset="img/a03-s.webp 720w, img/a03-m.webp 1400w, img/a03-g.webp 2560w" sizes="100vw" width="1400" height="934" alt="" fetchpriority="high" class="q" style="background-image:url(data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAABQBQCdASogABUAPpE6l0elo6IhMAgAsBIJQBOma0gpBTe89l+68QRXJBsQ24g9Hs19FMQA/uw7TOGAxkDfUqG3Uwq6TGN8rHpDSfXe7jrnxUor1rkZIxS0+TcyYx/AwDc+Sh04W2BRdMS07HxruQOOj08XzNXqXChWmkVj/CnYmaPxu0UQ6g3AZhS08gGWDIewthgAAAA=)"></div>
+<div class="txt">
+<h1>O empreendimento pronto, antes da obra.</h1>
+<p>Sou Heverton Salvador, artista 3D e engenheiro civil. Crio interiores para lançamentos imobiliários e cenas para marcas de eletrodomésticos e louças, com 3ds Max e Corona Renderer.</p>
+<p class="acoes"><a class="bt" href="https://wa.me/5547996597152?text=Ol%C3%A1%2C%20Heverton%21%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20um%20or%C3%A7amento%20de%20imagens%203D." target="_blank" rel="noopener">Pedir orçamento no WhatsApp</a><a class="lk" href="#archviz">Ver os trabalhos</a></p>
 </div>
-<div class="trilho" tabindex="0" role="group" aria-label="Prévia de produtos, role para o lado"><figure style="--r:1.000"><button class="ver" data-g="p" data-n="p06" aria-label="Ampliar: Cooktop a gás Fischer"><img src="img/p06-m.webp" srcset="img/p06-s.webp 720w, img/p06-m.webp 1400w, img/p06-g.webp 2560w" sizes="(max-width:700px) 80vw, 50vw" width="1400" height="1400" alt="Cooktop de inox com chama acesa em bancada escura, azulejos verdes e duas tigelas de moqueca" loading="lazy" decoding="async" class="q" style="background-image:url(data:image/webp;base64,UklGRqgAAABXRUJQVlA4IJwAAACQBQCdASogACAAPoU4mEelI6KhMAwAoBCJZQCo9FaxYNvxxlSilfdFrE07moBR8GTnhw8kAAD++qI5RtN1/pDViVoQEThcVGORuBNbuG+T9XiuUo/iJBVG0p6jdAUT/ziV7WDy+YztbdSdQE8Iplk0BhPf8R45uc1B6mcVwIALRoYWYnAA82NGWQLhcHTdRVW8He3zjUw22t5YAAA=)"></button><figcaption>Cooktop a gás Fischer</figcaption></figure><figure style="--r:1.667"><button class="ver" data-g="p" data-n="p05" aria-label="Ampliar: Grill de embutir Fischer"><img src="img/p05-m.webp" srcset="img/p05-s.webp 720w, img/p05-m.webp 1400w, img/p05-g.webp 2560w" sizes="(max-width:700px) 80vw, 50vw" width="1400" height="840" alt="Grill de inox aberto com peixe na grelha, em bancada de pedra com piscina desfocada ao fundo" loading="lazy" decoding="async" class="q" style="background-image:url(data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAABwBQCdASogABMAPpE6l0eloyIhMAgAsBIJZwCBeQfUZTo0dM6d9hsMfFwsXkH1LksRGOEAAP7u4eBbF1SHDt2os3/XWMwkjAGPF6KI3h1PfbJN5I3b9i6OlYA17ib+JZrbQ8EjNWVwqQWog9/dtpf2+m9KgzRJyBZCoc0qf1tQfedqx3tizhSmUr8cAA==)"></button><figcaption>Grill de embutir Fischer</figcaption></figure><figure style="--r:1.000"><button class="ver" data-g="p" data-n="p09" aria-label="Ampliar: Coifa e cooktop Elettromec"><img src="img/p09-m.webp" srcset="img/p09-s.webp 720w, img/p09-m.webp 1400w, img/p09-g.webp 2560w" sizes="(max-width:700px) 80vw, 50vw" width="1400" height="1400" alt="Coifa de ilha sobre cooktop de indução em bancada de pedra, com sala de madeira ao fundo" loading="lazy" decoding="async" class="q" style="background-image:url(data:image/webp;base64,UklGRvoAAABXRUJQVlA4IO4AAABQBgCdASogACAAPo02mUelIqKhMBgMAKARiWMAnTOBPQRpFnzMTZXKku3BmJGjJIytPHRRuRP9VWO2AAD+9J9IkPSTkyWel7MTeJKhBjJOMu7ULHGdk64AIBLf3E4U2Qzd8OWDPzJlmArY0z3QEbm/f3KLD2JFOTFNWTUhDjjsjfGNXcQy0px8o3Jt+lKkJirU9HK+wIAlqOiqpSwF2Qk5Bgz/lYLdxCAsrsyD70e/+dgtuC7w/wnzSaw51+h9t8iv/Q0VFNoUPaAFTDBbTWPSk4EOx9SwY1BiOI6yHau4LtWFs9a2OD+efK4UNGwA)"></button><figcaption>Coifa e cooktop Elettromec</figcaption></figure><figure style="--r:1.600"><button class="ver" data-g="p" data-n="p02" aria-label="Ampliar: Cooktop Fulgor Milano"><img src="img/p02-m.webp" srcset="img/p02-s.webp 720w, img/p02-m.webp 1400w, img/p02-g.webp 2560w" sizes="(max-width:700px) 80vw, 50vw" width="1400" height="875" alt="Cooktop de inox com seis queimadores acesos sobre bancada de mármore" loading="lazy" decoding="async" class="q" style="background-image:url(data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAADwBACdASogABQAPpE6mEeloyKhMAgAsBIJZwAASgr6n2rpnaKynJFhKnsXn1y6XgAAzhN4lzbwFXJSTOjlnHAg/sgv+wCKMcME108aG4BYBOdeD4BQqmKRe+SlKvQLqeikK0XauaNj+jSjnNReN4gsuxZQ1DDkC4NLJpIwAAA=)"></button><figcaption>Cooktop Fulgor Milano</figcaption></figure><figure style="--r:0.900"><button class="ver" data-g="p" data-n="p12" aria-label="Ampliar: Cuba Manplex em detalhe"><img src="img/p12-m.webp" srcset="img/p12-s.webp 720w, img/p12-m.webp 1400w, img/p12-g.webp 2560w" sizes="(max-width:700px) 80vw, 50vw" width="1400" height="1555" alt="Cuba branca em primeiro plano com torneira cromada e luz vinda de cima" loading="lazy" decoding="async" class="q" style="background-image:url(data:image/webp;base64,UklGRuIAAABXRUJQVlA4INYAAAAQBwCdASogACQAPpE6mEgloyKhNVQIALASCWcAuwA2R4/TyZ9fDm9Uu8hR17+RnVosvSP6Ndg1bVr4tR2QHJordAD+744Ju7p1OrhTYAKiAXgxFRmL5vrn6J+vw4OGeWXxrn50de6pWr/XKPDt6dr7zjaLrOP1GE3edFkXYui4C7BB9t0vwiPtFLGxSg+i0BVd08/ApD/wiJUzfvGFAlC7p0wZcvLsXYIvQovOsbQjxCOcl5NzErAQ+403jWfTqcqWG8QBZFhMa4Qj7M2NB4PPskxtXtAA)"></button><figcaption>Cuba Manplex em detalhe</figcaption></figure><figure style="--r:1.330"><button class="ver" data-g="p" data-n="p07" aria-label="Ampliar: Cozinha externa"><img src="img/p07-m.webp" srcset="img/p07-s.webp 720w, img/p07-m.webp 1400w, img/p07-g.webp 2560w" sizes="(max-width:700px) 80vw, 50vw" width="1400" height="1053" alt="Cozinha aberta com coifa, fornos e cooktop na ilha, com vista para uma baía" loading="lazy" decoding="async" class="q" style="background-image:url(data:image/webp;base64,UklGRtAAAABXRUJQVlA4IMQAAADQBQCdASogABgAPpE4l0eloyIhMAgAsBIJQBOnKCpaqgxA26y+oWUCkDA/hJre9PY9wJ2j0lZQAP7yx6w9tUf9p7ZyXdPS9KGrczQ8eGtV29T7N6BXxP2zUnhfUXPaFttGwTivvHUWIkk91Tw/XwnCJH9LrEqLrPdgUV+85KxlzQokxQHZ7Z3N4ow9wvp+pJY3yfmzq9l1izFikXgZUqZ9swnjPkRIJbsfK/hbltjR/w9qTMO37u+ufKqkeFoBM7WaAAAA)"></button><figcaption>Cozinha externa</figcaption></figure></div>
-<div class="faixa"><p class="mais"><button class="seta" data-d="-1" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="seta" data-d="1" aria-label="Próximo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><a class="bt" href="#produtos">Ver os 12 trabalhos</a></p></div>
 </section>
 
-<section class="faixa" id="videos">
-<div class="cab"><h2>Vídeos e animações</h2><p>Dois empreendimentos e um lançamento de produto, produzidos na Pimentel 3D, onde trabalhei de 2024 a 2025.</p></div>
+<section class="tese">
+<h2>Leio o projeto como engenheiro. Entrego a imagem como artista.</h2>
+<div>
+<p>Antes de renderizar paredes, acompanhei obra. Leio planta, corte e detalhe construtivo, e isso aparece no encontro dos materiais, na proporção dos ambientes e na conversa com quem projetou.</p>
+<p class="nomes">No portfólio: Edifício Vistta (RCosta Construtora), New York Residence (Koski Construtora), Elettromec, Fulgor Milano, Fischer e Manplex.</p>
+</div>
+</section>
+
+<section class="galeria" id="archviz" aria-labelledby="t-archviz">
+<div class="abertura"><h2 id="t-archviz" class="gigante">Archviz</h2><p>Nove interiores para empreendimentos residenciais. Abra uma imagem para ver em alta e conferir os materiais de perto.</p></div>
+<h3>Áreas comuns</h3>
+<div class="linha"><figure style="--r:1.600"><button class="ver" data-g="a" data-n="a04" aria-label="Ampliar: Salão de jogos e bar"><img src="img/a04-m.webp" srcset="img/a04-s.webp 720w, img/a04-m.webp 1400w, img/a04-g.webp 2560w" sizes="(max-width:700px) 100vw, 96vw" width="1400" height="875" alt="Mesa de bilhar verde em primeiro plano, bar com prateleiras iluminadas e mesa redonda ao fundo" loading="lazy" decoding="async" class="q" style="background-image:url(data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAACQBQCdASogABQAPpE6mEelo6KhMAgAsBIJQBYj20hwE2LNQrGYaGHecE/sjQZRFinCUUbdAAD+72aU90KoWjheZ6flNXX1sZfU9NO+V4JDtp9aUlR2n1lp1RApb9tzTHNTbeasMdY/iwbLTWoiDCYNKN4/zGeqYZbteMaOxB3s8x3d8HQC7Hev01RRqNVWp6+QIMeuSv94uQeyuTAAAA==)"></button><figcaption>Salão de jogos e bar</figcaption></figure></div><div class="linha"><figure style="--r:1.600"><button class="ver" data-g="a" data-n="a02" aria-label="Ampliar: Hall dos elevadores"><img src="img/a02-m.webp" srcset="img/a02-s.webp 720w, img/a02-m.webp 1400w, img/a02-g.webp 2560w" sizes="(max-width:700px) 100vw, 55vw" width="1400" height="875" alt="Estante iluminada com vasos de barro, duas poltronas de couro e jardim atrás da fachada de vidro" loading="lazy" decoding="async" class="q" style="background-image:url(data:image/webp;base64,UklGRrYAAABXRUJQVlA4IKoAAACQBQCdASogABQAPpFAmEglpCKhMBgIALASCUATpmaIUwehCK8qLnf3AmUc37jRbPHmkshh4AD+kWMngqWJr6NSyyb7zbNZLF1Zv7fAcb4uAH+HSAhU+8i4h447OFndoVpVrRL/ZxkoUvRCcSLvHHAaTlLufekvUaEABkgT8muwrwGUf3BeSXNHSPM3AneNEphktxZ4jR69h/KzN6D1slNPvzbuMmzvIAwUAA==)"></button><figcaption>Hall dos elevadores</figcaption></figure><figure style="--r:1.679"><button class="ver" data-g="a" data-n="a05" aria-label="Ampliar: Academia"><img src="img/a05-m.webp" srcset="img/a05-s.webp 720w, img/a05-m.webp 1400w, img/a05-g.webp 2560w" sizes="(max-width:700px) 100vw, 55vw" width="1400" height="834" alt="Academia com janelas altas, forro ripado preto, pesos, bicicleta e esteira sob luz de fim de tarde" loading="lazy" decoding="async" class="q" style="background-image:url(data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAACwBACdASogABMAPok2k0elIyGhMAwAoBEJZwC06CHXYFPFHTM0dbEZw8WZsWZMAP7264BOst5kxkpLPqwBtB/f7MEvXEh/n8MZJC3Uk+UPJoSOZgB0L6yHUyJ/HnittmfRvMt1BgQz9W25w6HVvc+kHJgJELLuU7/IKPxYQOMG/IePQdm6z4/QZb/s1L8cp6XsfMC2DwAAAA==)"></button><figcaption>Academia</figcaption></figure></div><div class="linha"><figure style="--r:1.770"><button class="ver" data-g="a" data-n="a06" aria-label="Ampliar: Sauna com ducha"><img src="img/a06-m.webp" srcset="img/a06-s.webp 720w, img/a06-m.webp 1400w, img/a06-g.webp 2560w" sizes="(max-width:700px) 100vw, 55vw" width="1400" height="791" alt="Sauna em revestimento escuro com ducha aberta, ripas de madeira e luz quente indireta" loading="lazy" decoding="async" class="q" style="background-image:url(data:image/webp;base64,UklGRsAAAABXRUJQVlA4ILQAAABQBQCdASogABIAPpFCnEqlo6KhqAgAsBIJQBOmUEr/AGnu4+H7+Lgfd9fFufK9HS3h5EwA/vt5/fIOOAmHbC3b7l6z6WQ0wnlExOKGYJxMTQiqckudp2QfEoxWRLNRrAxndSMJNUAW+H3z1kT+6jiuJ8zlEZXaEPbYAR2VlAlTmq4dyn3Jbnm+7vKYwKMeGqeNS0dbxGThGsYpJ5COLWnDQCf2T+P8ZT+GPd1K8RQPdiZ6nAA=)"></button><figcaption>Sauna com ducha</figcaption></figure><figure style="--r:1.499"><button class="ver" data-g="a" data-n="a03" aria-label="Ampliar: Lobby do New York Residence"><img src="img/a03-m.webp" srcset="img/a03-s.webp 720w, img/a03-m.webp 1400w, img/a03-g.webp 2560w" sizes="(max-width:700px) 100vw, 55vw" width="1400" height="934" alt="Lobby com forro curvo de madeira, sofás orgânicos claros e letreiro New York Residence na parede de pedra" loading="lazy" decoding="async" class="q" style="background-image:url(data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAABQBQCdASogABUAPpE6l0elo6IhMAgAsBIJQBOma0gpBTe89l+68QRXJBsQ24g9Hs19FMQA/uw7TOGAxkDfUqG3Uwq6TGN8rHpDSfXe7jrnxUor1rkZIxS0+TcyYx/AwDc+Sh04W2BRdMS07HxruQOOj08XzNXqXChWmkVj/CnYmaPxu0UQ6g3AZhS08gGWDIewthgAAAA=)"></button><figcaption>Lobby do New York Residence</figcaption></figure></div>
+<h3>Apartamentos</h3>
+<div class="linha"><figure style="--r:1.499"><button class="ver" data-g="a" data-n="a07" aria-label="Ampliar: Cozinha integrada ao estar"><img src="img/a07-m.webp" srcset="img/a07-s.webp 720w, img/a07-m.webp 1400w, img/a07-g.webp 2560w" sizes="(max-width:700px) 100vw, 96vw" width="1400" height="934" alt="Apartamento com ilha de pedra, marcenaria de madeira, sofá claro e varanda ao fundo" loading="lazy" decoding="async" class="q" style="background-image:url(data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAABQBQCdASogABUAPpFAm0klo6KhKAqosBIJYwCxHt7CmA8P8vrzYBNOnf+3McR2NUCDB9AA/vGgc0ekrjtdAT2dawM7ILmpQxinHlhlL6ukuyL4OE+DBsE6PERv0tWryCdC7cihBVG3pb3Gql0aEA1wsZCs4hHY4xEGFX+8HcvLmDweMJzFIQW5+WKMG3Xl+FIIYnAijzAXDHeBRLaYAAAA)"></button><figcaption>Cozinha integrada ao estar</figcaption></figure></div><div class="linha"><figure style="--r:1.330"><button class="ver" data-g="a" data-n="a08" aria-label="Ampliar: Sala de estar"><img src="img/a08-m.webp" srcset="img/a08-s.webp 720w, img/a08-m.webp 1400w, img/a08-g.webp 2560w" sizes="(max-width:700px) 100vw, 55vw" width="1400" height="1053" alt="Sala com painel de TV claro, sofá bege, mesas redondas e cozinha ao fundo" loading="lazy" decoding="async" class="q" style="background-image:url(data:image/webp;base64,UklGRsQAAABXRUJQVlA4ILgAAAAwBgCdASogABgAPpFAmEmlo6IhKAqosBIJZQCdMsyiuQoGgRvor8FlaAYG/IDzqvc05PphKCjSw4MAAP7vftxKAUYxHYo+RBpgLenPqw4BZi1xat2IwgwAcy8P+GGvl6IJjHWQ6/EAVWah4oyLxbjslvDEZPllXPgUW0s4Im/QUlJffE/V8jmfJ0GcTs9jn2DzoJBs+OkM/dAj7eo3hNcavdnSRxFk1YXj6OMaKnXTRHF9Ulegx4gA)"></button><figcaption>Sala de estar</figcaption></figure><figure style="--r:1.799"><button class="ver" data-g="a" data-n="a09" aria-label="Ampliar: Estar e jantar em verde"><img src="img/a09-m.webp" srcset="img/a09-s.webp 720w, img/a09-m.webp 1400w, img/a09-g.webp 2560w" sizes="(max-width:700px) 100vw, 55vw" width="1400" height="778" alt="Sala de jantar com parede verde escura, mesa de madeira e painel de TV em mármore" loading="lazy" decoding="async" class="q" style="background-image:url(data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAAAQBQCdASogABIAPoU0lkelIyIhMAwAoBCJZQCdMtDC/m4zhPr6koDvRuzRo4kjSaIAAP7s4UM6Ra2bg47INbFZfHLgRicXL9ftrCWspYeDrsKByZFmyNnXrU/oTh4hykGv2o7FKqt5oxxhy65EB2L12payWw6CTeAaGmwuXnIU/9arJk0DFVcjKBBuA3aB/+Qj/65BMo90DQFtKQAAAA==)"></button><figcaption>Estar e jantar em verde</figcaption></figure></div>
+</section>
+
+<section class="lupa" data-n="-1" aria-labelledby="t-lupa">
+<div class="fixo">
+<div class="quadro"><img class="cam q" src="img/a01-g.webp" width="2560" height="2133" loading="lazy" decoding="async" alt="Lobby com pé-direito alto: treliça de madeira, painéis de madeira, luminária em anel, aparador de mármore, sofá curvo e três poltronas" style="background-image:url(data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAAAQBgCdASogABsAPpE+l0ilo6IhKA1QsBIJQBOmW9ePAsQ/zXcbUDHfN3ptQuHYWLYdnWsRNwZJRQQA/sEVh16ZP9B8u4FggIoi01KAXT/7amkRe3/4Ty2DofvBZC95FbTY1CayfPoW9kpRb7EEYQM21NVuSQIhoOEUPEAL6lwpeF7EZ9cWnhz0vrsj71lznLWVAgBA5ahkTr9jnrFiIXyBqEOUGsCPgAA=)"></div>
+<div class="marca-ponto" aria-hidden="true"></div>
+<div class="legenda">
+<div class="abre-lupa"><h2 id="t-lupa">Chegue perto.</h2><p>O detalhe aguenta. Role a página para aproximar o lobby com pé-direito alto.</p></div>
+<ol class="notas">
+<li><strong>Treliça de madeira</strong><span>Vai do piso ao forro e divide o lobby sem fechar a luz.</span></li>
+<li><strong>Luminária em anel</strong><span>Dois aros suspensos na altura do pé-direito, refletindo nos painéis de madeira.</span></li>
+<li><strong>Aparador de mármore</strong><span>Veio contínuo nas faces do bloco, encostado na treliça.</span></li>
+</ol>
+</div>
+</div>
+</section>
+
+<section class="produtos" id="produtos" aria-labelledby="t-produtos">
+<div class="abertura"><h2 id="t-produtos" class="gigante">Produtos</h2><p>Doze imagens de eletrodomésticos e cubas, da cena completa ao detalhe do acabamento. O produto em uso, antes da sessão de fotos.</p></div>
+<div class="trilho" tabindex="0" role="group" aria-label="Imagens de produtos, role para o lado"><figure style="--r:1.600"><button class="ver" data-g="p" data-n="p02" aria-label="Ampliar: Cooktop Fulgor Milano"><img src="img/p02-m.webp" srcset="img/p02-s.webp 720w, img/p02-m.webp 1400w, img/p02-g.webp 2560w" sizes="(max-width:700px) 82vw, 46vw" width="1400" height="875" alt="Cooktop de inox com seis queimadores acesos sobre bancada de mármore" loading="lazy" decoding="async" class="q" style="background-image:url(data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAADwBACdASogABQAPpE6mEeloyKhMAgAsBIJZwAASgr6n2rpnaKynJFhKnsXn1y6XgAAzhN4lzbwFXJSTOjlnHAg/sgv+wCKMcME108aG4BYBOdeD4BQqmKRe+SlKvQLqeikK0XauaNj+jSjnNReN4gsuxZQ1DDkC4NLJpIwAAA=)"></button><figcaption>Cooktop Fulgor Milano</figcaption></figure><figure style="--r:1.000"><button class="ver" data-g="p" data-n="p06" aria-label="Ampliar: Cooktop a gás Fischer"><img src="img/p06-m.webp" srcset="img/p06-s.webp 720w, img/p06-m.webp 1400w, img/p06-g.webp 2560w" sizes="(max-width:700px) 82vw, 46vw" width="1400" height="1400" alt="Cooktop de inox com chama acesa em bancada escura, azulejos verdes e duas tigelas de moqueca" loading="lazy" decoding="async" class="q" style="background-image:url(data:image/webp;base64,UklGRqgAAABXRUJQVlA4IJwAAACQBQCdASogACAAPoU4mEelI6KhMAwAoBCJZQCo9FaxYNvxxlSilfdFrE07moBR8GTnhw8kAAD++qI5RtN1/pDViVoQEThcVGORuBNbuG+T9XiuUo/iJBVG0p6jdAUT/ziV7WDy+YztbdSdQE8Iplk0BhPf8R45uc1B6mcVwIALRoYWYnAA82NGWQLhcHTdRVW8He3zjUw22t5YAAA=)"></button><figcaption>Cooktop a gás Fischer</figcaption></figure><figure style="--r:1.667"><button class="ver" data-g="p" data-n="p05" aria-label="Ampliar: Grill de embutir Fischer"><img src="img/p05-m.webp" srcset="img/p05-s.webp 720w, img/p05-m.webp 1400w, img/p05-g.webp 2560w" sizes="(max-width:700px) 82vw, 46vw" width="1400" height="840" alt="Grill de inox aberto com peixe na grelha, em bancada de pedra com piscina desfocada ao fundo" loading="lazy" decoding="async" class="q" style="background-image:url(data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAABwBQCdASogABMAPpE6l0eloyIhMAgAsBIJZwCBeQfUZTo0dM6d9hsMfFwsXkH1LksRGOEAAP7u4eBbF1SHDt2os3/XWMwkjAGPF6KI3h1PfbJN5I3b9i6OlYA17ib+JZrbQ8EjNWVwqQWog9/dtpf2+m9KgzRJyBZCoc0qf1tQfedqx3tizhSmUr8cAA==)"></button><figcaption>Grill de embutir Fischer</figcaption></figure><figure style="--r:1.330"><button class="ver" data-g="p" data-n="p07" aria-label="Ampliar: Cozinha externa"><img src="img/p07-m.webp" srcset="img/p07-s.webp 720w, img/p07-m.webp 1400w, img/p07-g.webp 2560w" sizes="(max-width:700px) 82vw, 46vw" width="1400" height="1053" alt="Cozinha aberta com coifa, fornos e cooktop na ilha, com vista para uma baía" loading="lazy" decoding="async" class="q" style="background-image:url(data:image/webp;base64,UklGRtAAAABXRUJQVlA4IMQAAADQBQCdASogABgAPpE4l0eloyIhMAgAsBIJQBOnKCpaqgxA26y+oWUCkDA/hJre9PY9wJ2j0lZQAP7yx6w9tUf9p7ZyXdPS9KGrczQ8eGtV29T7N6BXxP2zUnhfUXPaFttGwTivvHUWIkk91Tw/XwnCJH9LrEqLrPdgUV+85KxlzQokxQHZ7Z3N4ow9wvp+pJY3yfmzq9l1izFikXgZUqZ9swnjPkRIJbsfK/hbltjR/w9qTMO37u+ufKqkeFoBM7WaAAAA)"></button><figcaption>Cozinha externa</figcaption></figure><figure style="--r:1.000"><button class="ver" data-g="p" data-n="p09" aria-label="Ampliar: Coifa e cooktop Elettromec"><img src="img/p09-m.webp" srcset="img/p09-s.webp 720w, img/p09-m.webp 1400w, img/p09-g.webp 2560w" sizes="(max-width:700px) 82vw, 46vw" width="1400" height="1400" alt="Coifa de ilha sobre cooktop de indução em bancada de pedra, com sala de madeira ao fundo" loading="lazy" decoding="async" class="q" style="background-image:url(data:image/webp;base64,UklGRvoAAABXRUJQVlA4IO4AAABQBgCdASogACAAPo02mUelIqKhMBgMAKARiWMAnTOBPQRpFnzMTZXKku3BmJGjJIytPHRRuRP9VWO2AAD+9J9IkPSTkyWel7MTeJKhBjJOMu7ULHGdk64AIBLf3E4U2Qzd8OWDPzJlmArY0z3QEbm/f3KLD2JFOTFNWTUhDjjsjfGNXcQy0px8o3Jt+lKkJirU9HK+wIAlqOiqpSwF2Qk5Bgz/lYLdxCAsrsyD70e/+dgtuC7w/wnzSaw51+h9t8iv/Q0VFNoUPaAFTDBbTWPSk4EOx9SwY1BiOI6yHau4LtWFs9a2OD+efK4UNGwA)"></button><figcaption>Coifa e cooktop Elettromec</figcaption></figure><figure style="--r:1.000"><button class="ver" data-g="p" data-n="p01" aria-label="Ampliar: Torre de fornos Fulgor Milano"><img src="img/p01-m.webp" srcset="img/p01-s.webp 720w, img/p01-m.webp 1400w, img/p01-g.webp 2560w" sizes="(max-width:700px) 82vw, 46vw" width="1400" height="1400" alt="Torre de fornos de inox embutida em marcenaria clara ao lado de uma janela com jardim de outono" loading="lazy" decoding="async" class="q" style="background-image:url(data:image/webp;base64,UklGRtwAAABXRUJQVlA4INAAAACQBgCdASogACAAPpFCnEolo6KhqAgAsBIJYwCxHoR/WXAATS4/akRRDiw1K4/M5RsAg5NowSC0xz7t1CMAAP22baTCN0dApmKkjvy9lMGRv8qaAhb+tRT7TRWe6vsOB/jDIejFOk5ZIh/SFnOa55whrAx81XWV1g0cxPlFL2SWb8p9N7brOGjh+NDL+G9q6n0DHBHZ2Yh1b0zdrbBFEj37/VZonEp28kJL/fTIJM/w+iCyR+r8cSlHfBg31kmNZUnN+YRf5DSEh4z1PjztuYAA)"></button><figcaption>Torre de fornos Fulgor Milano</figcaption></figure><figure style="--r:1.550"><button class="ver" data-g="p" data-n="p08" aria-label="Ampliar: Cozinha de conceito aberto"><img src="img/p08-m.webp" srcset="img/p08-s.webp 720w, img/p08-m.webp 1400w, img/p08-g.webp 2560w" sizes="(max-width:700px) 82vw, 46vw" width="1400" height="903" alt="Cozinha clara com mesa oval de pedra, ilha curva e eletrodomésticos embutidos" loading="lazy" decoding="async" class="q" style="background-image:url(data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAABwBQCdASogABUAPpE6mUiloyIhMBgIALASCWUAtO7wAKUm6yPw7mRf6AUC/Y1PJqfyilcWAP7pl12jrjJxWVKuNwtwNvYn9HnjQmeHDzGMJjuvIgDxGT3CsnKmKIlXLpmKIvJVuNtL8nI5KQMhlNST/wucSaIo1YMeF3xZgA14YkzKKpeImvNCMIK0EPqw9ZRmC0XUrgAAAA==)"></button><figcaption>Cozinha de conceito aberto</figcaption></figure><figure style="--r:1.330"><button class="ver" data-g="p" data-n="p03" aria-label="Ampliar: Cozinha com linha Fischer"><img src="img/p03-m.webp" srcset="img/p03-s.webp 720w, img/p03-m.webp 1400w, img/p03-g.webp 2560w" sizes="(max-width:700px) 82vw, 46vw" width="1400" height="1053" alt="Cozinha cinza com fogão de embutir, coifa e forno, bancada de mármore e porta para o jardim" loading="lazy" decoding="async" class="q" style="background-image:url(data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAACQBQCdASogABgAPpE+mkkloyIhKAqosBIJZwDLaDHRbC4gzQkT16V5fvgsSjLSPM+GOWytMAD+/MiRXas+vCN0rcRCiJ4gw9J84iSi9piHyE7aUWmXXOMGafg+jve9DkIEFZaFays9Wk8xn6lQrvOYytfXzY3l9f535DXMOXxx1y5IHMS0deHHJb/tdcEWu+DDypcKo0m7VlPYjEfLa2UyLtK3aic2gAA=)"></button><figcaption>Cozinha com linha Fischer</figcaption></figure><figure style="--r:1.000"><button class="ver" data-g="p" data-n="p04" aria-label="Ampliar: Fogão e coifa Fischer"><img src="img/p04-m.webp" srcset="img/p04-s.webp 720w, img/p04-m.webp 1400w, img/p04-g.webp 2560w" sizes="(max-width:700px) 82vw, 46vw" width="1400" height="1400" alt="Vista frontal de fogão de embutir preto e coifa em cozinha cinza com mármore" loading="lazy" decoding="async" class="q" style="background-image:url(data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAACwBQCdASogACAAPpE+l0kloyIhKA1QsBIJZwDJF2xgnguo3NVuWy7aFGqd/BZUBqETOCIAGgAA/v0E+VcqnB7hHsxlR+cPrj61+RFXAOB4qHukeqqu4Zv7Vn4s7toRoYCfDpsu3RqXrRj3tTzNPA7apZUtSWe/DKCreh0D84r+4hnRYnB2r9ZLWA0MtyjEx/JZGA8KnanhCrSMzAhPicEhIqgAAAAA)"></button><figcaption>Fogão e coifa Fischer</figcaption></figure><figure style="--r:1.777"><button class="ver" data-g="p" data-n="p11" aria-label="Ampliar: Bancada com cubas Manplex"><img src="img/p11-m.webp" srcset="img/p11-s.webp 720w, img/p11-m.webp 1400w, img/p11-g.webp 2560w" sizes="(max-width:700px) 82vw, 46vw" width="1400" height="788" alt="Duas cubas brancas sobre bancada de pedra em banheiro verde acinzentado" loading="lazy" decoding="async" class="q" style="background-image:url(data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAAAwBQCdASogABIAPpE8l0elo6IhMAgAsBIJZQCnFB3EFwZuHV971TDrsxM5DQbRsHMeyAD+ao+/rn6A9nVLP2b7RHCG+F9zgF2Q2kGSo0fCXv0LXvlzgmXx/2tR7VipNyYfsbJ0LqvE2HlM7NXTQxgC4wXJlcRCen3+jkywBq8SCEXBKrjjW3HEIcB+Eaz2OOXwIVOMZHcu7xDAVMVMxuAAAAA=)"></button><figcaption>Bancada com cubas Manplex</figcaption></figure><figure style="--r:0.900"><button class="ver" data-g="p" data-n="p12" aria-label="Ampliar: Cuba Manplex em detalhe"><img src="img/p12-m.webp" srcset="img/p12-s.webp 720w, img/p12-m.webp 1400w, img/p12-g.webp 2560w" sizes="(max-width:700px) 82vw, 46vw" width="1400" height="1555" alt="Cuba branca em primeiro plano com torneira cromada e luz vinda de cima" loading="lazy" decoding="async" class="q" style="background-image:url(data:image/webp;base64,UklGRuIAAABXRUJQVlA4INYAAAAQBwCdASogACQAPpE6mEgloyKhNVQIALASCWcAuwA2R4/TyZ9fDm9Uu8hR17+RnVosvSP6Ndg1bVr4tR2QHJordAD+744Ju7p1OrhTYAKiAXgxFRmL5vrn6J+vw4OGeWXxrn50de6pWr/XKPDt6dr7zjaLrOP1GE3edFkXYui4C7BB9t0vwiPtFLGxSg+i0BVd08/ApD/wiJUzfvGFAlC7p0wZcvLsXYIvQovOsbQjxCOcl5NzErAQ+403jWfTqcqWG8QBZFhMa4Qj7M2NB4PPskxtXtAA)"></button><figcaption>Cuba Manplex em detalhe</figcaption></figure><figure style="--r:1.777"><button class="ver" data-g="p" data-n="p10" aria-label="Ampliar: Cuba Manplex vista de cima"><img src="img/p10-m.webp" srcset="img/p10-s.webp 720w, img/p10-m.webp 1400w, img/p10-g.webp 2560w" sizes="(max-width:700px) 82vw, 46vw" width="1400" height="788" alt="Cuba branca de apoio sobre bancada de pedra com flores secas e difusor" loading="lazy" decoding="async" class="q" style="background-image:url(data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAAAwBQCdASogABIAPn0yk0ekoyGhN+gAkA+JZwC/OC/+S1jAqFUf/WExPY8wP0anR5hCgAD+80jxqy6RTrZUl0rUID0qH0dN4UlGF2F4Vxvjm5NGQch6bkfLQgPfyM17LLui7+Co1UCuF+bYJHI3pv1p2PCF3MhN5vDXVjXB0nllLp9saboVXdbv/HLnxEokMdazzRnnWogAAA==)"></button><figcaption>Cuba Manplex vista de cima</figcaption></figure></div>
+<p class="setas"><button class="seta" data-d="-1" aria-label="Imagens anteriores"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="seta" data-d="1" aria-label="Próximas imagens"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></p>
+</section>
+
+<section class="filmes" id="videos" aria-labelledby="t-videos">
+<div class="abertura"><h2 id="t-videos">Vídeos e animações</h2><p>Dois empreendimentos e um lançamento de produto, produzidos na Pimentel 3D, onde trabalhei de 2024 a 2025.</p></div>
 <div class="videos destaque"><a class="video" data-y="XugLXcxaxKg" data-t="Edifício Vistta" href="https://www.youtube.com/watch?v=XugLXcxaxKg" target="_blank" rel="noopener"><span class="capa"><img src="img/v-vistta.webp" width="1280" height="720" loading="lazy" alt="" class="q" style="background-image:url(data:image/webp;base64,UklGRqgAAABXRUJQVlA4IJwAAADQBQCdASogABIAPpE8mUiloyKhMBgIALASCWUAnTMktGwhIW93pqh3jY5MZAtGnjm9sxk0b/1gAP545nrhowrAT/HbN/UrEuJs5x9weIqU6dnqe+jdETPxGbHwLJeuPm708FsHRK8LxplQjqV92P8AnJwT7GAMkmA7TkaQXloRc/sOw8QJpFGoGNHxwKRsPy42+UiuvCVSk0gAAAA=)"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24"/><path d="M19 15l15 9-15 9z"/></svg></span><strong>Edifício Vistta</strong><span>RCosta Construtora</span><span class="lk">Assistir ao vídeo</span></a><a class="video" data-y="6ucxLlRUfUw" data-t="New York Residence" href="https://www.youtube.com/watch?v=6ucxLlRUfUw" target="_blank" rel="noopener"><span class="capa"><img src="img/v-newyork.webp" width="1280" height="720" loading="lazy" alt="" class="q" style="background-image:url(data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAAAQBQCdASogABIAPoE2lEelIyIhN/qoAKAQCWkAAFusaZUI5maQCIiPbsFDRTR4vICwAP71c5XD4FSTxM0yCW2o8fnX0f8fczmPDc6fU/eaQ5frmSJIoSEdhepKCSqwkmhqx2D25cfQIICIzAWNEK68mLdcWQAAAAA=)"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24"/><path d="M19 15l15 9-15 9z"/></svg></span><strong>New York Residence</strong><span>Koski Construtora</span><span class="lk">Assistir ao vídeo</span></a><a class="video" data-y="7ayEYF6_qeQ" data-t="Lava-louças 14 serviços" href="https://www.youtube.com/watch?v=7ayEYF6_qeQ" target="_blank" rel="noopener"><span class="capa"><img src="img/v-elettromec.webp" width="1280" height="720" loading="lazy" alt="" class="q" style="background-image:url(data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAABQBQCdASogABIAPpFAmUilpCKhMBgIALASCWcAuwAPk1NmrgzuGva/hYso6PFBph5j+QAA9cHZNUlUMC3nNl4zdiGSjGJKuxywG7ijHBfsDZcaIBK4bHitdvG51Z0Laiv9wxwMXA3QtYSgPFgAAA==)"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24"/><path d="M19 15l15 9-15 9z"/></svg></span><strong>Lava-louças 14 serviços</strong><span>Elettromec</span><span class="lk">Assistir ao vídeo</span></a></div>
 </section>
 
@@ -144,8 +288,7 @@ img.q{background-size:cover;background-position:center;background-repeat:no-repe
 <div class="retrato"><img src="img/heverton.webp" width="1100" height="1033" loading="lazy" class="q" style="background-image:url(data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAABwBQCdASogAB4APpE6l0elo6IhMAgAsBIJaQABHu+UsmbvDXjJl+f9CESy24PW57U7j+LgAP7/Vu94mWk72cpP8oatmi3NIqw2NKJAa3rAg/V53XP5oFbQkBGYhKTey4y1xolVShsfV5EYZEjkXj0L6sATUysWuZP1CjCyrV6XovLVeNzfxnOAAAA=)" alt="Retrato em preto e branco de Heverton Salvador"></div>
 <div class="texto">
 <h2>Antes de renderizar paredes, acompanhei obra.</h2>
-<p>Sou engenheiro civil e técnico em Edificações. Leio planta, corte e detalhe construtivo, e isso aparece no encontro dos materiais, na proporção dos ambientes e na conversa com quem projetou.</p>
-<h3>Experiência</h3>
+<p>Sou engenheiro civil e técnico em Edificações. Desde 2023 trabalho com visualização 3D, como autônomo e em estúdio.</p>
 <dl class="exp">
 <div><dt>Artista 3D finalizador, IMPROOV</dt><dd class="q">Jan 2026 até hoje</dd><dd>Finalização de ambientes externos e internos para lançamentos imobiliários.</dd></div>
 <div><dt>Artista 3D generalista, Pimentel 3D</dt><dd class="q">Nov 2024 a dez 2025</dd><dd>Imagens de empreendimentos e produtos, animação de cenas e objetos, pós-produção.</dd></div>
@@ -154,30 +297,9 @@ img.q{background-size:cover;background-position:center;background-repeat:no-repe
 <div class="duas"><div><h3>Programas</h3><p>3ds Max, Corona Renderer, Photoshop, Revit e AutoCAD</p></div><div><h3>Formação</h3><p>Engenharia Civil, UNIASSELVI<br>Técnico em Edificações, SENAI</p></div></div>
 </div>
 </section>
-</div>
 
-<div class="vista" data-vista="archviz">
-<section class="faixa abertura"><h1>Archviz</h1><p>Nove interiores para empreendimentos residenciais. Toque em uma imagem para abrir em alta e conferir os materiais de perto.</p></section>
-<section class="faixa galeria"><h2>Áreas comuns</h2>
-<div class="linha"><figure style="--r:1.499"><button class="ver" data-g="a" data-n="a03" aria-label="Ampliar: Lobby do New York Residence"><img src="img/a03-m.webp" srcset="img/a03-s.webp 720w, img/a03-m.webp 1400w, img/a03-g.webp 2560w" sizes="(max-width:700px) 100vw, 96vw" width="1400" height="934" alt="Lobby com forro curvo de madeira, sofás orgânicos claros e letreiro New York Residence na parede de pedra" loading="lazy" fetchpriority="high" class="q" style="background-image:url(data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAABQBQCdASogABUAPpE6l0elo6IhMAgAsBIJQBOma0gpBTe89l+68QRXJBsQ24g9Hs19FMQA/uw7TOGAxkDfUqG3Uwq6TGN8rHpDSfXe7jrnxUor1rkZIxS0+TcyYx/AwDc+Sh04W2BRdMS07HxruQOOj08XzNXqXChWmkVj/CnYmaPxu0UQ6g3AZhS08gGWDIewthgAAAA=)"></button><figcaption>Lobby do New York Residence</figcaption></figure></div><div class="linha"><figure style="--r:1.200"><button class="ver" data-g="a" data-n="a01" aria-label="Ampliar: Lobby com pé-direito alto"><img src="img/a01-m.webp" srcset="img/a01-s.webp 720w, img/a01-m.webp 1400w, img/a01-g.webp 2560w" sizes="(max-width:700px) 100vw, 55vw" width="1400" height="1167" alt="Painéis de madeira, treliça e luminária em anel de um lobby com sofá curvo e três poltronas" loading="lazy" decoding="async" class="q" style="background-image:url(data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAAAQBgCdASogABsAPpE+l0ilo6IhKA1QsBIJQBOmW9ePAsQ/zXcbUDHfN3ptQuHYWLYdnWsRNwZJRQQA/sEVh16ZP9B8u4FggIoi01KAXT/7amkRe3/4Ty2DofvBZC95FbTY1CayfPoW9kpRb7EEYQM21NVuSQIhoOEUPEAL6lwpeF7EZ9cWnhz0vrsj71lznLWVAgBA5ahkTr9jnrFiIXyBqEOUGsCPgAA=)"></button><figcaption>Lobby com pé-direito alto</figcaption></figure><figure style="--r:1.600"><button class="ver" data-g="a" data-n="a02" aria-label="Ampliar: Hall dos elevadores"><img src="img/a02-m.webp" srcset="img/a02-s.webp 720w, img/a02-m.webp 1400w, img/a02-g.webp 2560w" sizes="(max-width:700px) 100vw, 55vw" width="1400" height="875" alt="Estante iluminada com vasos de barro, duas poltronas de couro e jardim atrás da fachada de vidro" loading="lazy" decoding="async" class="q" style="background-image:url(data:image/webp;base64,UklGRrYAAABXRUJQVlA4IKoAAACQBQCdASogABQAPpFAmEglpCKhMBgIALASCUATpmaIUwehCK8qLnf3AmUc37jRbPHmkshh4AD+kWMngqWJr6NSyyb7zbNZLF1Zv7fAcb4uAH+HSAhU+8i4h447OFndoVpVrRL/ZxkoUvRCcSLvHHAaTlLufekvUaEABkgT8muwrwGUf3BeSXNHSPM3AneNEphktxZ4jR69h/KzN6D1slNPvzbuMmzvIAwUAA==)"></button><figcaption>Hall dos elevadores</figcaption></figure></div><div class="linha"><figure style="--r:1.600"><button class="ver" data-g="a" data-n="a04" aria-label="Ampliar: Salão de jogos e bar"><img src="img/a04-m.webp" srcset="img/a04-s.webp 720w, img/a04-m.webp 1400w, img/a04-g.webp 2560w" sizes="(max-width:700px) 100vw, 96vw" width="1400" height="875" alt="Mesa de bilhar verde em primeiro plano, bar com prateleiras iluminadas e mesa redonda ao fundo" loading="lazy" decoding="async" class="q" style="background-image:url(data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAACQBQCdASogABQAPpE6mEelo6KhMAgAsBIJQBYj20hwE2LNQrGYaGHecE/sjQZRFinCUUbdAAD+72aU90KoWjheZ6flNXX1sZfU9NO+V4JDtp9aUlR2n1lp1RApb9tzTHNTbeasMdY/iwbLTWoiDCYNKN4/zGeqYZbteMaOxB3s8x3d8HQC7Hev01RRqNVWp6+QIMeuSv94uQeyuTAAAA==)"></button><figcaption>Salão de jogos e bar</figcaption></figure></div><div class="linha"><figure style="--r:1.679"><button class="ver" data-g="a" data-n="a05" aria-label="Ampliar: Academia"><img src="img/a05-m.webp" srcset="img/a05-s.webp 720w, img/a05-m.webp 1400w, img/a05-g.webp 2560w" sizes="(max-width:700px) 100vw, 55vw" width="1400" height="834" alt="Academia com janelas altas, forro ripado preto, pesos, bicicleta e esteira sob luz de fim de tarde" loading="lazy" decoding="async" class="q" style="background-image:url(data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAACwBACdASogABMAPok2k0elIyGhMAwAoBEJZwC06CHXYFPFHTM0dbEZw8WZsWZMAP7264BOst5kxkpLPqwBtB/f7MEvXEh/n8MZJC3Uk+UPJoSOZgB0L6yHUyJ/HnittmfRvMt1BgQz9W25w6HVvc+kHJgJELLuU7/IKPxYQOMG/IePQdm6z4/QZb/s1L8cp6XsfMC2DwAAAA==)"></button><figcaption>Academia</figcaption></figure><figure style="--r:1.770"><button class="ver" data-g="a" data-n="a06" aria-label="Ampliar: Sauna com ducha"><img src="img/a06-m.webp" srcset="img/a06-s.webp 720w, img/a06-m.webp 1400w, img/a06-g.webp 2560w" sizes="(max-width:700px) 100vw, 55vw" width="1400" height="791" alt="Sauna em revestimento escuro com ducha aberta, ripas de madeira e luz quente indireta" loading="lazy" decoding="async" class="q" style="background-image:url(data:image/webp;base64,UklGRsAAAABXRUJQVlA4ILQAAABQBQCdASogABIAPpFCnEqlo6KhqAgAsBIJQBOmUEr/AGnu4+H7+Lgfd9fFufK9HS3h5EwA/vt5/fIOOAmHbC3b7l6z6WQ0wnlExOKGYJxMTQiqckudp2QfEoxWRLNRrAxndSMJNUAW+H3z1kT+6jiuJ8zlEZXaEPbYAR2VlAlTmq4dyn3Jbnm+7vKYwKMeGqeNS0dbxGThGsYpJ5COLWnDQCf2T+P8ZT+GPd1K8RQPdiZ6nAA=)"></button><figcaption>Sauna com ducha</figcaption></figure></div>
-<h2>Apartamentos</h2>
-<div class="linha"><figure style="--r:1.499"><button class="ver" data-g="a" data-n="a07" aria-label="Ampliar: Cozinha integrada ao estar"><img src="img/a07-m.webp" srcset="img/a07-s.webp 720w, img/a07-m.webp 1400w, img/a07-g.webp 2560w" sizes="(max-width:700px) 100vw, 55vw" width="1400" height="934" alt="Apartamento com ilha de pedra, marcenaria de madeira, sofá claro e varanda ao fundo" loading="lazy" decoding="async" class="q" style="background-image:url(data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAABQBQCdASogABUAPpFAm0klo6KhKAqosBIJYwCxHt7CmA8P8vrzYBNOnf+3McR2NUCDB9AA/vGgc0ekrjtdAT2dawM7ILmpQxinHlhlL6ukuyL4OE+DBsE6PERv0tWryCdC7cihBVG3pb3Gql0aEA1wsZCs4hHY4xEGFX+8HcvLmDweMJzFIQW5+WKMG3Xl+FIIYnAijzAXDHeBRLaYAAAA)"></button><figcaption>Cozinha integrada ao estar</figcaption></figure><figure style="--r:1.330"><button class="ver" data-g="a" data-n="a08" aria-label="Ampliar: Sala de estar"><img src="img/a08-m.webp" srcset="img/a08-s.webp 720w, img/a08-m.webp 1400w, img/a08-g.webp 2560w" sizes="(max-width:700px) 100vw, 55vw" width="1400" height="1053" alt="Sala com painel de TV claro, sofá bege, mesas redondas e cozinha ao fundo" loading="lazy" decoding="async" class="q" style="background-image:url(data:image/webp;base64,UklGRsQAAABXRUJQVlA4ILgAAAAwBgCdASogABgAPpFAmEmlo6IhKAqosBIJZQCdMsyiuQoGgRvor8FlaAYG/IDzqvc05PphKCjSw4MAAP7vftxKAUYxHYo+RBpgLenPqw4BZi1xat2IwgwAcy8P+GGvl6IJjHWQ6/EAVWah4oyLxbjslvDEZPllXPgUW0s4Im/QUlJffE/V8jmfJ0GcTs9jn2DzoJBs+OkM/dAj7eo3hNcavdnSRxFk1YXj6OMaKnXTRHF9Ulegx4gA)"></button><figcaption>Sala de estar</figcaption></figure></div><div class="linha"><figure style="--r:1.799"><button class="ver" data-g="a" data-n="a09" aria-label="Ampliar: Estar e jantar em verde"><img src="img/a09-m.webp" srcset="img/a09-s.webp 720w, img/a09-m.webp 1400w, img/a09-g.webp 2560w" sizes="(max-width:700px) 100vw, 96vw" width="1400" height="778" alt="Sala de jantar com parede verde escura, mesa de madeira e painel de TV em mármore" loading="lazy" decoding="async" class="q" style="background-image:url(data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAAAQBQCdASogABIAPoU0lkelIyIhMAwAoBCJZQCdMtDC/m4zhPr6koDvRuzRo4kjSaIAAP7s4UM6Ra2bg47INbFZfHLgRicXL9ftrCWspYeDrsKByZFmyNnXrU/oTh4hykGv2o7FKqt5oxxhy65EB2L12payWw6CTeAaGmwuXnIU/9arJk0DFVcjKBBuA3aB/+Qj/65BMo90DQFtKQAAAA==)"></button><figcaption>Estar e jantar em verde</figcaption></figure></div>
-<h2>Vídeos</h2><div class="videos par"><a class="video" data-y="XugLXcxaxKg" data-t="Edifício Vistta" href="https://www.youtube.com/watch?v=XugLXcxaxKg" target="_blank" rel="noopener"><span class="capa"><img src="img/v-vistta.webp" width="1280" height="720" loading="lazy" alt="" class="q" style="background-image:url(data:image/webp;base64,UklGRqgAAABXRUJQVlA4IJwAAADQBQCdASogABIAPpE8mUiloyKhMBgIALASCWUAnTMktGwhIW93pqh3jY5MZAtGnjm9sxk0b/1gAP545nrhowrAT/HbN/UrEuJs5x9weIqU6dnqe+jdETPxGbHwLJeuPm708FsHRK8LxplQjqV92P8AnJwT7GAMkmA7TkaQXloRc/sOw8QJpFGoGNHxwKRsPy42+UiuvCVSk0gAAAA=)"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24"/><path d="M19 15l15 9-15 9z"/></svg></span><strong>Edifício Vistta</strong><span>RCosta Construtora</span><span class="lk">Assistir ao vídeo</span></a><a class="video" data-y="6ucxLlRUfUw" data-t="New York Residence" href="https://www.youtube.com/watch?v=6ucxLlRUfUw" target="_blank" rel="noopener"><span class="capa"><img src="img/v-newyork.webp" width="1280" height="720" loading="lazy" alt="" class="q" style="background-image:url(data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAAAQBQCdASogABIAPoE2lEelIyIhN/qoAKAQCWkAAFusaZUI5maQCIiPbsFDRTR4vICwAP71c5XD4FSTxM0yCW2o8fnX0f8fczmPDc6fU/eaQ5frmSJIoSEdhepKCSqwkmhqx2D25cfQIICIzAWNEK68mLdcWQAAAAA=)"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24"/><path d="M19 15l15 9-15 9z"/></svg></span><strong>New York Residence</strong><span>Koski Construtora</span><span class="lk">Assistir ao vídeo</span></a></div>
-<p class="outra"><a class="lk" href="#produtos">Ver também a parte de produtos</a></p></section>
-</div>
-
-<div class="vista escuro" data-vista="produtos">
-<section class="faixa abertura"><h1>Produtos</h1><p>Doze imagens de eletrodomésticos e cubas, da cena completa ao detalhe do acabamento. Toque para abrir em alta.</p></section>
-<section class="faixa galeria"><h2>Cozinha</h2>
-<div class="linha"><figure style="--r:1.600"><button class="ver" data-g="p" data-n="p02" aria-label="Ampliar: Cooktop Fulgor Milano"><img src="img/p02-m.webp" srcset="img/p02-s.webp 720w, img/p02-m.webp 1400w, img/p02-g.webp 2560w" sizes="(max-width:700px) 100vw, 55vw" width="1400" height="875" alt="Cooktop de inox com seis queimadores acesos sobre bancada de mármore" loading="lazy" fetchpriority="high" class="q" style="background-image:url(data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAADwBACdASogABQAPpE6mEeloyKhMAgAsBIJZwAASgr6n2rpnaKynJFhKnsXn1y6XgAAzhN4lzbwFXJSTOjlnHAg/sgv+wCKMcME108aG4BYBOdeD4BQqmKRe+SlKvQLqeikK0XauaNj+jSjnNReN4gsuxZQ1DDkC4NLJpIwAAA=)"></button><figcaption>Cooktop Fulgor Milano</figcaption></figure><figure style="--r:1.000"><button class="ver" data-g="p" data-n="p06" aria-label="Ampliar: Cooktop a gás Fischer"><img src="img/p06-m.webp" srcset="img/p06-s.webp 720w, img/p06-m.webp 1400w, img/p06-g.webp 2560w" sizes="(max-width:700px) 100vw, 55vw" width="1400" height="1400" alt="Cooktop de inox com chama acesa em bancada escura, azulejos verdes e duas tigelas de moqueca" loading="lazy" fetchpriority="high" class="q" style="background-image:url(data:image/webp;base64,UklGRqgAAABXRUJQVlA4IJwAAACQBQCdASogACAAPoU4mEelI6KhMAwAoBCJZQCo9FaxYNvxxlSilfdFrE07moBR8GTnhw8kAAD++qI5RtN1/pDViVoQEThcVGORuBNbuG+T9XiuUo/iJBVG0p6jdAUT/ziV7WDy+YztbdSdQE8Iplk0BhPf8R45uc1B6mcVwIALRoYWYnAA82NGWQLhcHTdRVW8He3zjUw22t5YAAA=)"></button><figcaption>Cooktop a gás Fischer</figcaption></figure></div><div class="linha"><figure style="--r:1.667"><button class="ver" data-g="p" data-n="p05" aria-label="Ampliar: Grill de embutir Fischer"><img src="img/p05-m.webp" srcset="img/p05-s.webp 720w, img/p05-m.webp 1400w, img/p05-g.webp 2560w" sizes="(max-width:700px) 100vw, 96vw" width="1400" height="840" alt="Grill de inox aberto com peixe na grelha, em bancada de pedra com piscina desfocada ao fundo" loading="lazy" decoding="async" class="q" style="background-image:url(data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAABwBQCdASogABMAPpE6l0eloyIhMAgAsBIJZwCBeQfUZTo0dM6d9hsMfFwsXkH1LksRGOEAAP7u4eBbF1SHDt2os3/XWMwkjAGPF6KI3h1PfbJN5I3b9i6OlYA17ib+JZrbQ8EjNWVwqQWog9/dtpf2+m9KgzRJyBZCoc0qf1tQfedqx3tizhSmUr8cAA==)"></button><figcaption>Grill de embutir Fischer</figcaption></figure></div><div class="linha"><figure style="--r:1.330"><button class="ver" data-g="p" data-n="p03" aria-label="Ampliar: Cozinha com linha Fischer"><img src="img/p03-m.webp" srcset="img/p03-s.webp 720w, img/p03-m.webp 1400w, img/p03-g.webp 2560w" sizes="(max-width:700px) 100vw, 55vw" width="1400" height="1053" alt="Cozinha cinza com fogão de embutir, coifa e forno, bancada de mármore e porta para o jardim" loading="lazy" decoding="async" class="q" style="background-image:url(data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAACQBQCdASogABgAPpE+mkkloyIhKAqosBIJZwDLaDHRbC4gzQkT16V5fvgsSjLSPM+GOWytMAD+/MiRXas+vCN0rcRCiJ4gw9J84iSi9piHyE7aUWmXXOMGafg+jve9DkIEFZaFays9Wk8xn6lQrvOYytfXzY3l9f535DXMOXxx1y5IHMS0deHHJb/tdcEWu+DDypcKo0m7VlPYjEfLa2UyLtK3aic2gAA=)"></button><figcaption>Cozinha com linha Fischer</figcaption></figure><figure style="--r:1.000"><button class="ver" data-g="p" data-n="p04" aria-label="Ampliar: Fogão e coifa Fischer"><img src="img/p04-m.webp" srcset="img/p04-s.webp 720w, img/p04-m.webp 1400w, img/p04-g.webp 2560w" sizes="(max-width:700px) 100vw, 55vw" width="1400" height="1400" alt="Vista frontal de fogão de embutir preto e coifa em cozinha cinza com mármore" loading="lazy" decoding="async" class="q" style="background-image:url(data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAACwBQCdASogACAAPpE+l0kloyIhKA1QsBIJZwDJF2xgnguo3NVuWy7aFGqd/BZUBqETOCIAGgAA/v0E+VcqnB7hHsxlR+cPrj61+RFXAOB4qHukeqqu4Zv7Vn4s7toRoYCfDpsu3RqXrRj3tTzNPA7apZUtSWe/DKCreh0D84r+4hnRYnB2r9ZLWA0MtyjEx/JZGA8KnanhCrSMzAhPicEhIqgAAAAA)"></button><figcaption>Fogão e coifa Fischer</figcaption></figure></div><div class="linha"><figure style="--r:1.000"><button class="ver" data-g="p" data-n="p09" aria-label="Ampliar: Coifa e cooktop Elettromec"><img src="img/p09-m.webp" srcset="img/p09-s.webp 720w, img/p09-m.webp 1400w, img/p09-g.webp 2560w" sizes="(max-width:700px) 100vw, 55vw" width="1400" height="1400" alt="Coifa de ilha sobre cooktop de indução em bancada de pedra, com sala de madeira ao fundo" loading="lazy" decoding="async" class="q" style="background-image:url(data:image/webp;base64,UklGRvoAAABXRUJQVlA4IO4AAABQBgCdASogACAAPo02mUelIqKhMBgMAKARiWMAnTOBPQRpFnzMTZXKku3BmJGjJIytPHRRuRP9VWO2AAD+9J9IkPSTkyWel7MTeJKhBjJOMu7ULHGdk64AIBLf3E4U2Qzd8OWDPzJlmArY0z3QEbm/f3KLD2JFOTFNWTUhDjjsjfGNXcQy0px8o3Jt+lKkJirU9HK+wIAlqOiqpSwF2Qk5Bgz/lYLdxCAsrsyD70e/+dgtuC7w/wnzSaw51+h9t8iv/Q0VFNoUPaAFTDBbTWPSk4EOx9SwY1BiOI6yHau4LtWFs9a2OD+efK4UNGwA)"></button><figcaption>Coifa e cooktop Elettromec</figcaption></figure><figure style="--r:1.330"><button class="ver" data-g="p" data-n="p07" aria-label="Ampliar: Cozinha externa"><img src="img/p07-m.webp" srcset="img/p07-s.webp 720w, img/p07-m.webp 1400w, img/p07-g.webp 2560w" sizes="(max-width:700px) 100vw, 55vw" width="1400" height="1053" alt="Cozinha aberta com coifa, fornos e cooktop na ilha, com vista para uma baía" loading="lazy" decoding="async" class="q" style="background-image:url(data:image/webp;base64,UklGRtAAAABXRUJQVlA4IMQAAADQBQCdASogABgAPpE4l0eloyIhMAgAsBIJQBOnKCpaqgxA26y+oWUCkDA/hJre9PY9wJ2j0lZQAP7yx6w9tUf9p7ZyXdPS9KGrczQ8eGtV29T7N6BXxP2zUnhfUXPaFttGwTivvHUWIkk91Tw/XwnCJH9LrEqLrPdgUV+85KxlzQokxQHZ7Z3N4ow9wvp+pJY3yfmzq9l1izFikXgZUqZ9swnjPkRIJbsfK/hbltjR/w9qTMO37u+ufKqkeFoBM7WaAAAA)"></button><figcaption>Cozinha externa</figcaption></figure></div><div class="linha"><figure style="--r:1.550"><button class="ver" data-g="p" data-n="p08" aria-label="Ampliar: Cozinha de conceito aberto"><img src="img/p08-m.webp" srcset="img/p08-s.webp 720w, img/p08-m.webp 1400w, img/p08-g.webp 2560w" sizes="(max-width:700px) 100vw, 55vw" width="1400" height="903" alt="Cozinha clara com mesa oval de pedra, ilha curva e eletrodomésticos embutidos" loading="lazy" decoding="async" class="q" style="background-image:url(data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAABwBQCdASogABUAPpE6mUiloyIhMBgIALASCWUAtO7wAKUm6yPw7mRf6AUC/Y1PJqfyilcWAP7pl12jrjJxWVKuNwtwNvYn9HnjQmeHDzGMJjuvIgDxGT3CsnKmKIlXLpmKIvJVuNtL8nI5KQMhlNST/wucSaIo1YMeF3xZgA14YkzKKpeImvNCMIK0EPqw9ZRmC0XUrgAAAA==)"></button><figcaption>Cozinha de conceito aberto</figcaption></figure><figure style="--r:1.000"><button class="ver" data-g="p" data-n="p01" aria-label="Ampliar: Torre de fornos Fulgor Milano"><img src="img/p01-m.webp" srcset="img/p01-s.webp 720w, img/p01-m.webp 1400w, img/p01-g.webp 2560w" sizes="(max-width:700px) 100vw, 55vw" width="1400" height="1400" alt="Torre de fornos de inox embutida em marcenaria clara ao lado de uma janela com jardim de outono" loading="lazy" decoding="async" class="q" style="background-image:url(data:image/webp;base64,UklGRtwAAABXRUJQVlA4INAAAACQBgCdASogACAAPpFCnEolo6KhqAgAsBIJYwCxHoR/WXAATS4/akRRDiw1K4/M5RsAg5NowSC0xz7t1CMAAP22baTCN0dApmKkjvy9lMGRv8qaAhb+tRT7TRWe6vsOB/jDIejFOk5ZIh/SFnOa55whrAx81XWV1g0cxPlFL2SWb8p9N7brOGjh+NDL+G9q6n0DHBHZ2Yh1b0zdrbBFEj37/VZonEp28kJL/fTIJM/w+iCyR+r8cSlHfBg31kmNZUnN+YRf5DSEh4z1PjztuYAA)"></button><figcaption>Torre de fornos Fulgor Milano</figcaption></figure></div>
-<h2>Banheiro</h2>
-<div class="linha"><figure style="--r:1.777"><button class="ver" data-g="p" data-n="p11" aria-label="Ampliar: Bancada com cubas Manplex"><img src="img/p11-m.webp" srcset="img/p11-s.webp 720w, img/p11-m.webp 1400w, img/p11-g.webp 2560w" sizes="(max-width:700px) 100vw, 55vw" width="1400" height="788" alt="Duas cubas brancas sobre bancada de pedra em banheiro verde acinzentado" loading="lazy" decoding="async" class="q" style="background-image:url(data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAAAwBQCdASogABIAPpE8l0elo6IhMAgAsBIJZQCnFB3EFwZuHV971TDrsxM5DQbRsHMeyAD+ao+/rn6A9nVLP2b7RHCG+F9zgF2Q2kGSo0fCXv0LXvlzgmXx/2tR7VipNyYfsbJ0LqvE2HlM7NXTQxgC4wXJlcRCen3+jkywBq8SCEXBKrjjW3HEIcB+Eaz2OOXwIVOMZHcu7xDAVMVMxuAAAAA=)"></button><figcaption>Bancada com cubas Manplex</figcaption></figure><figure style="--r:0.900"><button class="ver" data-g="p" data-n="p12" aria-label="Ampliar: Cuba Manplex em detalhe"><img src="img/p12-m.webp" srcset="img/p12-s.webp 720w, img/p12-m.webp 1400w, img/p12-g.webp 2560w" sizes="(max-width:700px) 100vw, 55vw" width="1400" height="1555" alt="Cuba branca em primeiro plano com torneira cromada e luz vinda de cima" loading="lazy" decoding="async" class="q" style="background-image:url(data:image/webp;base64,UklGRuIAAABXRUJQVlA4INYAAAAQBwCdASogACQAPpE6mEgloyKhNVQIALASCWcAuwA2R4/TyZ9fDm9Uu8hR17+RnVosvSP6Ndg1bVr4tR2QHJordAD+744Ju7p1OrhTYAKiAXgxFRmL5vrn6J+vw4OGeWXxrn50de6pWr/XKPDt6dr7zjaLrOP1GE3edFkXYui4C7BB9t0vwiPtFLGxSg+i0BVd08/ApD/wiJUzfvGFAlC7p0wZcvLsXYIvQovOsbQjxCOcl5NzErAQ+403jWfTqcqWG8QBZFhMa4Qj7M2NB4PPskxtXtAA)"></button><figcaption>Cuba Manplex em detalhe</figcaption></figure></div><div class="linha"><figure style="--r:1.777"><button class="ver" data-g="p" data-n="p10" aria-label="Ampliar: Cuba Manplex vista de cima"><img src="img/p10-m.webp" srcset="img/p10-s.webp 720w, img/p10-m.webp 1400w, img/p10-g.webp 2560w" sizes="(max-width:700px) 100vw, 96vw" width="1400" height="788" alt="Cuba branca de apoio sobre bancada de pedra com flores secas e difusor" loading="lazy" decoding="async" class="q" style="background-image:url(data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAAAwBQCdASogABIAPn0yk0ekoyGhN+gAkA+JZwC/OC/+S1jAqFUf/WExPY8wP0anR5hCgAD+80jxqy6RTrZUl0rUID0qH0dN4UlGF2F4Vxvjm5NGQch6bkfLQgPfyM17LLui7+Co1UCuF+bYJHI3pv1p2PCF3MhN5vDXVjXB0nllLp9saboVXdbv/HLnxEokMdazzRnnWogAAA==)"></button><figcaption>Cuba Manplex vista de cima</figcaption></figure></div>
-<h2>Vídeo</h2><div class="videos um"><a class="video" data-y="7ayEYF6_qeQ" data-t="Lava-louças 14 serviços" href="https://www.youtube.com/watch?v=7ayEYF6_qeQ" target="_blank" rel="noopener"><span class="capa"><img src="img/v-elettromec.webp" width="1280" height="720" loading="lazy" alt="" class="q" style="background-image:url(data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAABQBQCdASogABIAPpFAmUilpCKhMBgIALASCWcAuwAPk1NmrgzuGva/hYso6PFBph5j+QAA9cHZNUlUMC3nNl4zdiGSjGJKuxywG7ijHBfsDZcaIBK4bHitdvG51Z0Laiv9wxwMXA3QtYSgPFgAAA==)"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24"/><path d="M19 15l15 9-15 9z"/></svg></span><strong>Lava-louças 14 serviços</strong><span>Elettromec</span><span class="lk">Assistir ao vídeo</span></a></div>
-<p class="outra"><a class="lk" href="#archviz">Ver também a parte de archviz</a></p></section>
-</div>
-
-<section class="contato" id="contato">
-<h2>Vamos conversar sobre o seu caso</h2>
+<section class="contato" id="contato" aria-labelledby="t-contato">
+<h2 id="t-contato" class="gigante">Mande o projeto. Eu devolvo a imagem.</h2>
 <div class="portas">
 <div><h3>Tenho um projeto ou produto</h3>
 <p>Para receber um orçamento, mande:</p>
@@ -185,7 +307,7 @@ img.q{background-size:cover;background-position:center;background-repeat:no-repe
 <p class="acoes"><a class="bt" href="https://wa.me/5547996597152?text=Ol%C3%A1%2C%20Heverton%21%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20um%20or%C3%A7amento%20de%20imagens%203D." target="_blank" rel="noopener">Pedir orçamento no WhatsApp</a></p><p class="dado">47 99659 7152</p></div>
 <div><h3>Tenho uma vaga no estúdio</h3>
 <p>Trabalho remoto, para o Brasil ou o exterior, ou híbrido em Santa Catarina. Moro em Rio dos Cedros.</p>
-<p class="acoes"><a class="bt claro" href="mailto:heverton.rs.oficial@gmail.com?subject=Vaga%20de%20artista%203D">Falar sobre a vaga por e-mail</a></p><p class="dado">heverton.rs.oficial@gmail.com</p>
+<p class="acoes"><a class="bt vazado" href="mailto:heverton.rs.oficial@gmail.com?subject=Vaga%20de%20artista%203D">Falar sobre a vaga por e-mail</a></p><p class="dado">heverton.rs.oficial@gmail.com</p>
 <p><a class="lk" href="https://www.linkedin.com/in/hevertonsalvador/" target="_blank" rel="noopener">Abrir meu LinkedIn</a></p></div>
 </div>
 </section>
@@ -202,31 +324,51 @@ img.q{background-size:cover;background-position:center;background-repeat:no-repe
 <script>{
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const calmo=matchMedia('(prefers-reduced-motion:reduce)');
+const limita=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
 
-// Vistas: #archviz e #produtos têm link próprio; as outras âncoras vivem na página inicial
-const vistas=$$('.vista'),nomes={inicio:'Vizforhever 3D',archviz:'Archviz | Vizforhever 3D',produtos:'Produtos | Vizforhever 3D'};
-let atual='',pos={};
-function rota(e){
-  const h=location.hash.slice(1),fixo=h==='contato'||h==='conteudo';
-  const v=nomes[h]?h:fixo&&atual?atual:'inicio',mudou=v!==atual;
-  if(mudou){vistas.forEach(x=>x.classList.toggle('on',x.dataset.vista===v));atual=v;document.title=nomes[v]}
-  $$('.topo nav a').forEach(a=>a.hash==='#'+(h==='sobre'||h==='videos'?h:v)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-  const alvo=h&&!nomes[h]&&document.getElementById(h);
-  if(alvo)alvo.scrollIntoView();
-  else if(e){scrollTo(0,0);const t=$('.vista.on h1');t.tabIndex=-1;t.focus({preventScroll:true})}
-}
-addEventListener('hashchange',rota);
-document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.hash===location.hash){e.preventDefault();rota(e)}});
-rota();
+// Topo: fica sólido depois da abertura; o item atual do menu acompanha a seção na tela
+const topo=$('.topo'),hero=$('.hero');
+new IntersectionObserver(([e])=>topo.classList.toggle('solido',!e.isIntersecting),{rootMargin:'-72px 0px 0px 0px'}).observe(hero);
+const links=$$('.topo nav a');
+const marca=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;
+  links.forEach(a=>a.hash==='#'+e.target.id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))}),{rootMargin:'-45% 0px -50% 0px'});
+links.forEach(a=>{const s=document.getElementById(a.hash.slice(1));if(s)marca.observe(s)});
 
-// Assinatura: a divisa da capa se afasta do cursor e abre o lado em que ele está
-const palco=$('.palco');let s=50,meta=50,roda=0;
-const passo=()=>{s+=(meta-s)*.085;if(Math.abs(meta-s)<.05)s=meta;palco.style.setProperty('--s',s.toFixed(2));roda=s===meta?0:requestAnimationFrame(passo)};
-const ir=m=>{meta=m;if(calmo.matches){s=m;palco.style.setProperty('--s',m);return}if(!roda)roda=requestAnimationFrame(passo)};
-palco.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=palco.getBoundingClientRect();ir(70-40*(e.clientX-r.left)/r.width)});
-palco.addEventListener('pointerleave',()=>ir(50));
-$$('.lado').forEach((l,i)=>{l.addEventListener('focus',()=>l.matches(':focus-visible')&&ir(i?30:70));l.addEventListener('blur',()=>ir(50))});
-if(!calmo.matches){s=70;palco.style.setProperty('--s',70);setTimeout(()=>ir(50),350)}
+// Imagens entram com uma cortina curta quando chegam na tela
+const ve=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visto');ve.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+$$('.galeria figure').forEach(f=>{f.classList.add('revela');ve.observe(f)});
+
+// Assinatura: lupa de obra. A rolagem aproxima a câmera de três encontros de material.
+const lupa=$('.lupa'),cam=$('.lupa .cam'),ponto=$('.marca-ponto');
+// pontos na imagem (fração da largura e da altura): treliça, luminária, aparador
+const P=[[.155,.40],[.575,.30],[.075,.70]];
+// [progresso, zoom, ponto]
+const K=[[0,1,0],[.10,1,0],[.27,2.5,0],[.38,2.5,0],[.47,1.25,1],[.56,2.5,1],[.66,2.5,1],[.75,1.25,2],[.84,2.4,2],[.93,2.4,2],[1,1.02,2]];
+const NOTA=[[.22,.41,0],[.52,.69,1],[.80,.96,2]];
+let box={};
+function mede(){const w=lupa.clientWidth,h=innerHeight,iw=2560,ih=2133,s=Math.max(w/iw,h/ih);
+  box={w,h,s,iw:iw*s,ih:ih*s,ox:(w-iw*s)/2,oy:(h-ih*s)/2};
+  cam.style.width=box.iw+'px';cam.style.height=box.ih+'px';cam.style.left=box.ox+'px';cam.style.top=box.oy+'px'}
+function quadro(p){let i=0;while(i<K.length-2&&p>K[i+1][0])i++;
+  const a=K[i],b=K[i+1],t=limita((p-a[0])/((b[0]-a[0])||1)),e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+  const z=a[1]+(b[1]-a[1])*e,pa=P[a[2]],pb=P[b[2]],fx=pa[0]+(pb[0]-pa[0])*e,fy=pa[1]+(pb[1]-pa[1])*e;
+  // quanto mais perto, mais o ponto vai para o centro da tela; a imagem nunca deixa borda vazia
+  const g=limita((z-1)/1.3),nx=box.ox+fx*box.iw,ny=box.oy+fy*box.ih;
+  const sx=nx+(box.w*.5-nx)*g,sy=ny+(box.h*.4-ny)*g;
+  const tx=limita(sx-box.ox-z*fx*box.iw,box.w-z*box.iw-box.ox,-box.ox),ty=limita(sy-box.oy-z*fy*box.ih,box.h-z*box.ih-box.oy,-box.oy);
+  cam.style.transform=`translate3d(${tx.toFixed(1)}px,${ty.toFixed(1)}px,0) scale(${z.toFixed(4)})`;
+  let n=-1;for(const[x,y,k]of NOTA)if(p>=x&&p<=y)n=k;
+  if(lupa.dataset.n!=String(n))lupa.dataset.n=n;
+  const em=n>=0&&z>2.2;ponto.style.setProperty('--mo',em?1:0);
+  if(em){ponto.style.setProperty('--mx',box.ox+tx+z*fx*box.iw+'px');ponto.style.setProperty('--my',box.oy+ty+z*fy*box.ih+'px')}}
+
+// Um só laço de rolagem para a abertura e a lupa
+let pedido=0;
+function rola(){pedido=0;
+  hero.style.setProperty('--p',limita(scrollY/hero.offsetHeight).toFixed(4));
+  if(!calmo.matches){const r=lupa.getBoundingClientRect(),tot=lupa.offsetHeight-innerHeight;quadro(limita(-r.top/tot))}}
+const agenda=()=>{if(!pedido)pedido=requestAnimationFrame(rola)};
+if(!calmo.matches){mede();addEventListener('resize',()=>{mede();agenda()});addEventListener('scroll',agenda,{passive:true});rola()}
 
 // Trilho de produtos
 const trilho=$('.trilho');
@@ -244,7 +386,7 @@ const mostra=k=>{i=(k+lista.length)%lista.length;perto(false);const b=lista[i],m
   // Celular: a versão média já cobre a tela; a alta só vem ao ampliar (Ver de perto).
   if(grande())alta(b,()=>{if(!economia)[1,-1].forEach(d=>{const n=lista[(i+d+lista.length)%lista.length];if(n!==b)new Image().src=`img/${n.dataset.n}-g.webp`})});
   leg.textContent=b.parentNode.querySelector('figcaption').textContent;conta.textContent=`${i+1} de ${lista.length}`};
-$$('.ver').forEach(b=>b.addEventListener('click',()=>{origem=b;lista=$$('.ver',b.closest('.trilho,.vista')).filter(x=>x.dataset.g===b.dataset.g);mostra(lista.indexOf(b));visor.showModal();document.documentElement.style.overflow='hidden'}));
+$$('.ver').forEach(b=>b.addEventListener('click',()=>{origem=b;lista=$$('.ver',b.closest('.trilho,.galeria')).filter(x=>x.dataset.g===b.dataset.g);mostra(lista.indexOf(b));visor.showModal();document.documentElement.style.overflow='hidden'}));
 visor.addEventListener('close',()=>{document.documentElement.style.overflow='';origem?.focus()});
 const acao={ant:()=>mostra(i-1),prox:()=>mostra(i+1),zoom:()=>perto(!tela.classList.contains('perto')),sair:()=>visor.close()};
 $$('[data-a]').forEach(b=>b.addEventListener('click',()=>acao[b.dataset.a]()));

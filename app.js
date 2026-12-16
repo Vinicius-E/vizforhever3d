@@ -1,31 +1,51 @@
 {
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const calmo=matchMedia('(prefers-reduced-motion:reduce)');
+const limita=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
 
-// Vistas: #archviz e #produtos têm link próprio; as outras âncoras vivem na página inicial
-const vistas=$$('.vista'),nomes={inicio:'Vizforhever 3D',archviz:'Archviz | Vizforhever 3D',produtos:'Produtos | Vizforhever 3D'};
-let atual='',pos={};
-function rota(e){
-  const h=location.hash.slice(1),fixo=h==='contato'||h==='conteudo';
-  const v=nomes[h]?h:fixo&&atual?atual:'inicio',mudou=v!==atual;
-  if(mudou){vistas.forEach(x=>x.classList.toggle('on',x.dataset.vista===v));atual=v;document.title=nomes[v]}
-  $$('.topo nav a').forEach(a=>a.hash==='#'+(h==='sobre'||h==='videos'?h:v)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-  const alvo=h&&!nomes[h]&&document.getElementById(h);
-  if(alvo)alvo.scrollIntoView();
-  else if(e){scrollTo(0,0);const t=$('.vista.on h1');t.tabIndex=-1;t.focus({preventScroll:true})}
-}
-addEventListener('hashchange',rota);
-document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.hash===location.hash){e.preventDefault();rota(e)}});
-rota();
+// Topo: fica sólido depois da abertura; o item atual do menu acompanha a seção na tela
+const topo=$('.topo'),hero=$('.hero');
+new IntersectionObserver(([e])=>topo.classList.toggle('solido',!e.isIntersecting),{rootMargin:'-72px 0px 0px 0px'}).observe(hero);
+const links=$$('.topo nav a');
+const marca=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;
+  links.forEach(a=>a.hash==='#'+e.target.id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))}),{rootMargin:'-45% 0px -50% 0px'});
+links.forEach(a=>{const s=document.getElementById(a.hash.slice(1));if(s)marca.observe(s)});
 
-// Assinatura: a divisa da capa se afasta do cursor e abre o lado em que ele está
-const palco=$('.palco');let s=50,meta=50,roda=0;
-const passo=()=>{s+=(meta-s)*.085;if(Math.abs(meta-s)<.05)s=meta;palco.style.setProperty('--s',s.toFixed(2));roda=s===meta?0:requestAnimationFrame(passo)};
-const ir=m=>{meta=m;if(calmo.matches){s=m;palco.style.setProperty('--s',m);return}if(!roda)roda=requestAnimationFrame(passo)};
-palco.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=palco.getBoundingClientRect();ir(70-40*(e.clientX-r.left)/r.width)});
-palco.addEventListener('pointerleave',()=>ir(50));
-$$('.lado').forEach((l,i)=>{l.addEventListener('focus',()=>l.matches(':focus-visible')&&ir(i?30:70));l.addEventListener('blur',()=>ir(50))});
-if(!calmo.matches){s=70;palco.style.setProperty('--s',70);setTimeout(()=>ir(50),350)}
+// Imagens entram com uma cortina curta quando chegam na tela
+const ve=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visto');ve.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+$$('.galeria figure').forEach(f=>{f.classList.add('revela');ve.observe(f)});
+
+// Assinatura: lupa de obra. A rolagem aproxima a câmera de três encontros de material.
+const lupa=$('.lupa'),cam=$('.lupa .cam'),ponto=$('.marca-ponto');
+// pontos na imagem (fração da largura e da altura): treliça, luminária, aparador
+const P=[[.155,.40],[.575,.30],[.075,.70]];
+// [progresso, zoom, ponto]
+const K=[[0,1,0],[.10,1,0],[.27,2.5,0],[.38,2.5,0],[.47,1.25,1],[.56,2.5,1],[.66,2.5,1],[.75,1.25,2],[.84,2.4,2],[.93,2.4,2],[1,1.02,2]];
+const NOTA=[[.22,.41,0],[.52,.69,1],[.80,.96,2]];
+let box={};
+function mede(){const w=lupa.clientWidth,h=innerHeight,iw=2560,ih=2133,s=Math.max(w/iw,h/ih);
+  box={w,h,s,iw:iw*s,ih:ih*s,ox:(w-iw*s)/2,oy:(h-ih*s)/2};
+  cam.style.width=box.iw+'px';cam.style.height=box.ih+'px';cam.style.left=box.ox+'px';cam.style.top=box.oy+'px'}
+function quadro(p){let i=0;while(i<K.length-2&&p>K[i+1][0])i++;
+  const a=K[i],b=K[i+1],t=limita((p-a[0])/((b[0]-a[0])||1)),e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+  const z=a[1]+(b[1]-a[1])*e,pa=P[a[2]],pb=P[b[2]],fx=pa[0]+(pb[0]-pa[0])*e,fy=pa[1]+(pb[1]-pa[1])*e;
+  // quanto mais perto, mais o ponto vai para o centro da tela; a imagem nunca deixa borda vazia
+  const g=limita((z-1)/1.3),nx=box.ox+fx*box.iw,ny=box.oy+fy*box.ih;
+  const sx=nx+(box.w*.5-nx)*g,sy=ny+(box.h*.4-ny)*g;
+  const tx=limita(sx-box.ox-z*fx*box.iw,box.w-z*box.iw-box.ox,-box.ox),ty=limita(sy-box.oy-z*fy*box.ih,box.h-z*box.ih-box.oy,-box.oy);
+  cam.style.transform=`translate3d(${tx.toFixed(1)}px,${ty.toFixed(1)}px,0) scale(${z.toFixed(4)})`;
+  let n=-1;for(const[x,y,k]of NOTA)if(p>=x&&p<=y)n=k;
+  if(lupa.dataset.n!=String(n))lupa.dataset.n=n;
+  const em=n>=0&&z>2.2;ponto.style.setProperty('--mo',em?1:0);
+  if(em){ponto.style.setProperty('--mx',box.ox+tx+z*fx*box.iw+'px');ponto.style.setProperty('--my',box.oy+ty+z*fy*box.ih+'px')}}
+
+// Um só laço de rolagem para a abertura e a lupa
+let pedido=0;
+function rola(){pedido=0;
+  hero.style.setProperty('--p',limita(scrollY/hero.offsetHeight).toFixed(4));
+  if(!calmo.matches){const r=lupa.getBoundingClientRect(),tot=lupa.offsetHeight-innerHeight;quadro(limita(-r.top/tot))}}
+const agenda=()=>{if(!pedido)pedido=requestAnimationFrame(rola)};
+if(!calmo.matches){mede();addEventListener('resize',()=>{mede();agenda()});addEventListener('scroll',agenda,{passive:true});rola()}
 
 // Trilho de produtos
 const trilho=$('.trilho');
@@ -43,7 +63,7 @@ const mostra=k=>{i=(k+lista.length)%lista.length;perto(false);const b=lista[i],m
   // Celular: a versão média já cobre a tela; a alta só vem ao ampliar (Ver de perto).
   if(grande())alta(b,()=>{if(!economia)[1,-1].forEach(d=>{const n=lista[(i+d+lista.length)%lista.length];if(n!==b)new Image().src=`img/${n.dataset.n}-g.webp`})});
   leg.textContent=b.parentNode.querySelector('figcaption').textContent;conta.textContent=`${i+1} de ${lista.length}`};
-$$('.ver').forEach(b=>b.addEventListener('click',()=>{origem=b;lista=$$('.ver',b.closest('.trilho,.vista')).filter(x=>x.dataset.g===b.dataset.g);mostra(lista.indexOf(b));visor.showModal();document.documentElement.style.overflow='hidden'}));
+$$('.ver').forEach(b=>b.addEventListener('click',()=>{origem=b;lista=$$('.ver',b.closest('.trilho,.galeria')).filter(x=>x.dataset.g===b.dataset.g);mostra(lista.indexOf(b));visor.showModal();document.documentElement.style.overflow='hidden'}));
 visor.addEventListener('close',()=>{document.documentElement.style.overflow='';origem?.focus()});
 const acao={ant:()=>mostra(i-1),prox:()=>mostra(i+1),zoom:()=>perto(!tela.classList.contains('perto')),sair:()=>visor.close()};
 $$('[data-a]').forEach(b=>b.addEventListener('click',()=>acao[b.dataset.a]()));

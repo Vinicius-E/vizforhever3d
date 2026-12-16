@@ -93,34 +93,54 @@ html=f'''<!DOCTYPE html>
 </header>
 <main id="conteudo" tabindex="-1">
 
-<div class="vista" data-vista="inicio">
-<section class="palco" aria-label="Escolha uma das duas partes do portfólio">
-<a class="lado esq" href="#archviz"><span class="quadro">{img("a03","90vw",True,False)}</span><span class="nome"><strong>Archviz</strong><span>Interiores para lançamentos</span></span></a>
-<a class="lado dir" href="#produtos"><span class="quadro">{img("p02","90vw",True,False)}</span><span class="nome"><strong>Produtos</strong><span>Eletrodomésticos, cubas e metais</span></span></a>
-</section>
-<section class="abre">
-<h1>Imagens 3D de arquitetura e produto, com base em engenharia civil.</h1>
-<div><p>Sou Heverton Salvador. Crio interiores para lançamentos imobiliários e cenas para marcas de eletrodomésticos, com 3ds Max e Corona Renderer.</p>
-<p class="acoes"><a class="bt" href="#contato">Pedir orçamento</a><a class="lk" href="#sobre">Ver currículo</a></p></div>
-</section>
-
-<section class="faixa previa">
-<div class="cab"><h2>O prédio ainda não existe. A&nbsp;sala já convence.</h2><p>Áreas comuns e apartamentos decorados para o material de venda, do lobby à varanda.</p></div>
-{linha(["a04"],"a")}
-{linha(["a07","a02"],"a")}
-<p class="mais"><a class="bt claro" href="#archviz">Ver os 9 interiores</a></p>
-</section>
-
-<section class="escuro">
-<div class="faixa">
-<div class="cab"><h2>O produto em uso, antes da sessão de fotos.</h2><p>Aço escovado, vidro, chama e louça em cozinhas e banheiros montados para cada peça.</p></div>
+<section class="hero" id="inicio">
+<div class="fundo">{img("a03","100vw",True,False)}</div>
+<div class="txt">
+<h1>O empreendimento pronto, antes da obra.</h1>
+<p>Sou Heverton Salvador, artista 3D e engenheiro civil. Crio interiores para lançamentos imobiliários e cenas para marcas de eletrodomésticos e louças, com 3ds Max e Corona Renderer.</p>
+<p class="acoes"><a class="bt" href="{WC}" target="_blank" rel="noopener">Pedir orçamento no WhatsApp</a><a class="lk" href="#archviz">Ver os trabalhos</a></p>
 </div>
-<div class="trilho" tabindex="0" role="group" aria-label="Prévia de produtos, role para o lado">{"".join(foto(n,"p","(max-width:700px) 80vw, 50vw") for n in ["p06","p05","p09","p02","p12","p07"])}</div>
-<div class="faixa"><p class="mais"><button class="seta" data-d="-1" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="seta" data-d="1" aria-label="Próximo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><a class="bt" href="#produtos">Ver os 12 trabalhos</a></p></div>
 </section>
 
-<section class="faixa" id="videos">
-<div class="cab"><h2>Vídeos e animações</h2><p>Dois empreendimentos e um lançamento de produto, produzidos na Pimentel 3D, onde trabalhei de 2024 a 2025.</p></div>
+<section class="tese">
+<h2>Leio o projeto como engenheiro. Entrego a imagem como artista.</h2>
+<div>
+<p>Antes de renderizar paredes, acompanhei obra. Leio planta, corte e detalhe construtivo, e isso aparece no encontro dos materiais, na proporção dos ambientes e na conversa com quem projetou.</p>
+<p class="nomes">No portfólio: Edifício Vistta (RCosta Construtora), New York Residence (Koski Construtora), Elettromec, Fulgor Milano, Fischer e Manplex.</p>
+</div>
+</section>
+
+<section class="galeria" id="archviz" aria-labelledby="t-archviz">
+<div class="abertura"><h2 id="t-archviz" class="gigante">Archviz</h2><p>Nove interiores para empreendimentos residenciais. Abra uma imagem para ver em alta e conferir os materiais de perto.</p></div>
+<h3>Áreas comuns</h3>
+{linha(["a04"],"a")}{linha(["a02","a05"],"a")}{linha(["a06","a03"],"a")}
+<h3>Apartamentos</h3>
+{linha(["a07"],"a")}{linha(["a08","a09"],"a")}
+</section>
+
+<section class="lupa" data-n="-1" aria-labelledby="t-lupa">
+<div class="fixo">
+<div class="quadro"><img class="cam q" src="img/a01-g.webp" width="2560" height="2133" loading="lazy" decoding="async" alt="Lobby com pé-direito alto: treliça de madeira, painéis de madeira, luminária em anel, aparador de mármore, sofá curvo e três poltronas"{q("a01-s.webp")[10:]}></div>
+<div class="marca-ponto" aria-hidden="true"></div>
+<div class="legenda">
+<div class="abre-lupa"><h2 id="t-lupa">Chegue perto.</h2><p>O detalhe aguenta. Role a página para aproximar o lobby com pé-direito alto.</p></div>
+<ol class="notas">
+<li><strong>Treliça de madeira</strong><span>Vai do piso ao forro e divide o lobby sem fechar a luz.</span></li>
+<li><strong>Luminária em anel</strong><span>Dois aros suspensos na altura do pé-direito, refletindo nos painéis de madeira.</span></li>
+<li><strong>Aparador de mármore</strong><span>Veio contínuo nas faces do bloco, encostado na treliça.</span></li>
+</ol>
+</div>
+</div>
+</section>
+
+<section class="produtos" id="produtos" aria-labelledby="t-produtos">
+<div class="abertura"><h2 id="t-produtos" class="gigante">Produtos</h2><p>Doze imagens de eletrodomésticos e cubas, da cena completa ao detalhe do acabamento. O produto em uso, antes da sessão de fotos.</p></div>
+<div class="trilho" tabindex="0" role="group" aria-label="Imagens de produtos, role para o lado">{"".join(foto(n,"p","(max-width:700px) 82vw, 46vw") for n in ["p02","p06","p05","p07","p09","p01","p08","p03","p04","p11","p12","p10"])}</div>
+<p class="setas"><button class="seta" data-d="-1" aria-label="Imagens anteriores"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="seta" data-d="1" aria-label="Próximas imagens"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></p>
+</section>
+
+<section class="filmes" id="videos" aria-labelledby="t-videos">
+<div class="abertura"><h2 id="t-videos">Vídeos e animações</h2><p>Dois empreendimentos e um lançamento de produto, produzidos na Pimentel 3D, onde trabalhei de 2024 a 2025.</p></div>
 <div class="videos destaque">{VV}{VN}{VE}</div>
 </section>
 
@@ -128,8 +148,7 @@ html=f'''<!DOCTYPE html>
 <div class="retrato"><img src="img/heverton.webp" width="1100" height="1033" loading="lazy"{q("heverton.webp")} alt="Retrato em preto e branco de Heverton Salvador"></div>
 <div class="texto">
 <h2>Antes de renderizar paredes, acompanhei obra.</h2>
-<p>Sou engenheiro civil e técnico em Edificações. Leio planta, corte e detalhe construtivo, e isso aparece no encontro dos materiais, na proporção dos ambientes e na conversa com quem projetou.</p>
-<h3>Experiência</h3>
+<p>Sou engenheiro civil e técnico em Edificações. Desde 2023 trabalho com visualização 3D, como autônomo e em estúdio.</p>
 <dl class="exp">
 <div><dt>Artista 3D finalizador, IMPROOV</dt><dd class="q">Jan 2026 até hoje</dd><dd>Finalização de ambientes externos e internos para lançamentos imobiliários.</dd></div>
 <div><dt>Artista 3D generalista, Pimentel 3D</dt><dd class="q">Nov 2024 a dez 2025</dd><dd>Imagens de empreendimentos e produtos, animação de cenas e objetos, pós-produção.</dd></div>
@@ -138,30 +157,9 @@ html=f'''<!DOCTYPE html>
 <div class="duas"><div><h3>Programas</h3><p>3ds Max, Corona Renderer, Photoshop, Revit e AutoCAD</p></div><div><h3>Formação</h3><p>Engenharia Civil, UNIASSELVI<br>Técnico em Edificações, SENAI</p></div></div>
 </div>
 </section>
-</div>
 
-<div class="vista" data-vista="archviz">
-<section class="faixa abertura"><h1>Archviz</h1><p>Nove interiores para empreendimentos residenciais. Toque em uma imagem para abrir em alta e conferir os materiais de perto.</p></section>
-<section class="faixa galeria"><h2>Áreas comuns</h2>
-{linha(["a03"],"a","vista")}{linha(["a01","a02"],"a")}{linha(["a04"],"a")}{linha(["a05","a06"],"a")}
-<h2>Apartamentos</h2>
-{linha(["a07","a08"],"a")}{linha(["a09"],"a")}
-<h2>Vídeos</h2><div class="videos par">{VV}{VN}</div>
-<p class="outra"><a class="lk" href="#produtos">Ver também a parte de produtos</a></p></section>
-</div>
-
-<div class="vista escuro" data-vista="produtos">
-<section class="faixa abertura"><h1>Produtos</h1><p>Doze imagens de eletrodomésticos e cubas, da cena completa ao detalhe do acabamento. Toque para abrir em alta.</p></section>
-<section class="faixa galeria"><h2>Cozinha</h2>
-{linha(["p02","p06"],"p","vista")}{linha(["p05"],"p")}{linha(["p03","p04"],"p")}{linha(["p09","p07"],"p")}{linha(["p08","p01"],"p")}
-<h2>Banheiro</h2>
-{linha(["p11","p12"],"p")}{linha(["p10"],"p")}
-<h2>Vídeo</h2><div class="videos um">{VE}</div>
-<p class="outra"><a class="lk" href="#archviz">Ver também a parte de archviz</a></p></section>
-</div>
-
-<section class="contato" id="contato">
-<h2>Vamos conversar sobre o seu caso</h2>
+<section class="contato" id="contato" aria-labelledby="t-contato">
+<h2 id="t-contato" class="gigante">Mande o projeto. Eu devolvo a imagem.</h2>
 <div class="portas">
 <div><h3>Tenho um projeto ou produto</h3>
 <p>Para receber um orçamento, mande:</p>
@@ -169,7 +167,7 @@ html=f'''<!DOCTYPE html>
 <p class="acoes"><a class="bt" href="{WC}" target="_blank" rel="noopener">Pedir orçamento no WhatsApp</a></p><p class="dado">47 99659 7152</p></div>
 <div><h3>Tenho uma vaga no estúdio</h3>
 <p>Trabalho remoto, para o Brasil ou o exterior, ou híbrido em Santa Catarina. Moro em Rio dos Cedros.</p>
-<p class="acoes"><a class="bt claro" href="mailto:heverton.rs.oficial@gmail.com?subject=Vaga%20de%20artista%203D">Falar sobre a vaga por e-mail</a></p><p class="dado">heverton.rs.oficial@gmail.com</p>
+<p class="acoes"><a class="bt vazado" href="mailto:heverton.rs.oficial@gmail.com?subject=Vaga%20de%20artista%203D">Falar sobre a vaga por e-mail</a></p><p class="dado">heverton.rs.oficial@gmail.com</p>
 <p><a class="lk" href="https://www.linkedin.com/in/hevertonsalvador/" target="_blank" rel="noopener">Abrir meu LinkedIn</a></p></div>
 </div>
 </section>
