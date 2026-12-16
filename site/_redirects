@@ -1,0 +1,12 @@
+/geral        /#archviz  301
+/geral/*      /#archviz  301
+/curriculo    /#sobre    301
+/curriculo/*  /#sobre    301
+/empreendimentos    /#archviz   301
+/empreendimentos/*  /#archviz   301
+/produtos           /#produtos  301
+/produtos/*         /#produtos  301
+/videos             /#videos    301
+/videos/*           /#videos    301
+/portfolio-2025     /           301
+/portfolio-2025/*   /           301
