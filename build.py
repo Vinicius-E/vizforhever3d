@@ -135,8 +135,9 @@ html=f'''<!DOCTYPE html>
 
 <section class="produtos" id="produtos" aria-labelledby="t-produtos">
 <div class="abertura"><h2 id="t-produtos" class="gigante">Produtos</h2><p>Doze imagens de eletrodomésticos e cubas, da cena completa ao detalhe do acabamento. O produto em uso, antes da sessão de fotos.</p></div>
-<div class="trilho" tabindex="0" role="group" aria-label="Imagens de produtos, role para o lado">{"".join(foto(n,"p","(max-width:700px) 82vw, 46vw") for n in ["p02","p06","p05","p07","p09","p01","p08","p03","p04","p11","p12","p10"])}</div>
-<p class="setas"><button class="seta" data-d="-1" aria-label="Imagens anteriores"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="seta" data-d="1" aria-label="Próximas imagens"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></p>
+<div class="carrossel"><div class="trilho" tabindex="0" role="group" aria-roledescription="carrossel" aria-label="Imagens de produtos. Use as setas do teclado para passar">{"".join(foto(n,"p","(max-width:700px) 82vw, 46vw") for n in ["p02","p06","p05","p07","p09","p01","p08","p03","p04","p11","p12","p10"])}</div>
+<button class="seta ant" data-d="-1" aria-label="Imagem anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="seta prox" data-d="1" aria-label="Próxima imagem"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+<p class="conta-carrossel" aria-live="polite">1 de 12</p>
 </section>
 
 <section class="filmes" id="videos" aria-labelledby="t-videos">
@@ -177,8 +178,8 @@ html=f'''<!DOCTYPE html>
 
 <dialog class="visor" aria-label="Imagem ampliada">
 <div class="tela"><img alt=""></div>
-<div class="barra"><p aria-live="polite"><strong></strong> <span></span></p>
-<button data-a="ant" aria-label="Imagem anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button data-a="prox" aria-label="Próxima imagem"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><button data-a="zoom" aria-pressed="false">Ver de perto</button><button data-a="sair">Fechar</button></div>
+<div class="barra"><p aria-live="polite"><strong></strong> <span></span><small class="dica">Use a roda do mouse, dois dedos ou dois toques para aproximar. Arraste para mover.</small></p>
+<button data-a="ant" aria-label="Imagem anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button data-a="prox" aria-label="Próxima imagem"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><button data-a="menos" aria-label="Afastar">−</button><span class="nivel" aria-hidden="true">100%</span><button data-a="mais" aria-label="Aproximar">+</button><button data-a="zoom" disabled>Ver inteira</button><button data-a="sair">Fechar</button></div>
 </dialog>
 <dialog class="visor cine" aria-label="Vídeo"><div class="tela"></div><div class="barra"><p><strong></strong></p><button autofocus>Fechar</button></div></dialog>
 <script>{JS}</script>

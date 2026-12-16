@@ -47,31 +47,72 @@ function rola(){pedido=0;
 const agenda=()=>{if(!pedido)pedido=requestAnimationFrame(rola)};
 if(!calmo.matches){mede();addEventListener('resize',()=>{mede();agenda()});addEventListener('scroll',agenda,{passive:true});rola()}
 
-// Trilho de produtos
-const trilho=$('.trilho');
-$$('.seta').forEach(b=>b.addEventListener('click',()=>trilho.scrollBy({left:b.dataset.d*trilho.clientWidth*.6,behavior:calmo.matches?'auto':'smooth'})));
+// Carrossel de produtos: a imagem do meio em destaque, as vizinhas esmaecidas
+const trilho=$('.trilho'),itens=$$('figure',trilho),cont=$('.conta-carrossel'),setas=$$('.carrossel .seta');
+let atual=0;
+const centro=(k,suave=true)=>{k=limita(k,0,itens.length-1);const f=itens[k];
+  trilho.scrollTo({left:f.offsetLeft-(trilho.clientWidth-f.offsetWidth)/2,behavior:suave&&!calmo.matches?'smooth':'auto'})};
+const destaca=()=>{const c=trilho.scrollLeft+trilho.clientWidth/2;let m=0,d=1e9;
+  itens.forEach((f,k)=>{const e=Math.abs(f.offsetLeft+f.offsetWidth/2-c);if(e<d){d=e;m=k}});
+  if(m===atual&&itens[m].classList.contains('ativo'))return;atual=m;
+  itens.forEach((f,k)=>{f.classList.toggle('ativo',k===m);$('.ver',f).tabIndex=k===m?0:-1});
+  cont.textContent=`${m+1} de ${itens.length}`;setas[0].disabled=m===0;setas[1].disabled=m===itens.length-1};
+let pc=0;trilho.addEventListener('scroll',()=>{if(!pc)pc=requestAnimationFrame(()=>{pc=0;destaca()})},{passive:true});
+setas.forEach(b=>b.addEventListener('click',()=>centro(atual+ +b.dataset.d)));
+// tocar numa imagem do lado traz ela para o centro; tocar na do centro abre em alta
+trilho.addEventListener('click',e=>{const f=e.target.closest('figure');if(f&&!f.classList.contains('ativo')){e.stopPropagation();e.preventDefault();centro(itens.indexOf(f))}},true);
+trilho.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();centro(atual-1)}if(e.key==='ArrowRight'){e.preventDefault();centro(atual+1)}});
+addEventListener('resize',()=>centro(atual,false));
+centro(0,false);destaca();
 
-// Visor em alta
-const visor=$('.visor:not(.cine)'),tela=$('.tela'),foto=$('.tela img'),leg=$('.barra strong'),conta=$('.barra span'),bz=$('[data-a=zoom]');
-let lista=[],i=0,origem;
+// Visor em alta com zoom livre: roda do mouse, pinça, dois toques, arrastar e botões
+const visor=$('.visor:not(.cine)'),tela=$('.tela',visor),foto=$('img',tela),leg=$('.barra strong',visor),conta=$('.barra span',visor),bz=$('[data-a=zoom]',visor),nivel=$('.nivel',visor);
+let lista=[],i=0,origem,z=1,x=0,y=0,temAlta=false;
 const economia=navigator.connection?.saveData,grande=()=>innerWidth*devicePixelRatio>1400;
-const alta=(b,depois)=>{const g=new Image;g.src=`img/${b.dataset.n}-g.webp`;g.onload=()=>{if(lista[i]===b)foto.src=g.src;depois?.()}};
-const perto=(on,fx=.5,fy=.5)=>{tela.classList.toggle('perto',on);bz.setAttribute('aria-pressed',on);bz.textContent=on?'Ver inteira':'Ver de perto';
-  if(on){alta(lista[i]);tela.scrollLeft=fx*tela.scrollWidth-tela.clientWidth/2;tela.scrollTop=fy*tela.scrollHeight-tela.clientHeight/2}};
-const mostra=k=>{i=(k+lista.length)%lista.length;perto(false);const b=lista[i],m=$('img',b);foto.src=m.currentSrc||m.src;foto.alt=m.alt;foto.width=m.width;
-  // Tela grande: troca pela versão em alta (2560 px) e já baixa a próxima e a anterior.
-  // Celular: a versão média já cobre a tela; a alta só vem ao ampliar (Ver de perto).
+const alta=(b,depois)=>{const g=new Image;g.src=`img/${b.dataset.n}-g.webp`;g.onload=()=>{if(lista[i]===b){foto.src=g.src;temAlta=true}depois?.()}};
+const caixa=()=>{const W=tela.clientWidth,H=tela.clientHeight,iw=foto.naturalWidth||W,ih=foto.naturalHeight||H,s=Math.min(W/iw,H/ih);return{W,H,w0:iw*s,h0:ih*s}};
+const maxZ=()=>limita(3*2560/caixa().w0,6,10);
+function aplica(suave){const{W,H,w0,h0}=caixa(),mx=Math.max(0,(z*w0-W)/2),my=Math.max(0,(z*h0-H)/2);
+  x=limita(x,-mx,mx);y=limita(y,-my,my);
+  foto.classList.toggle('suave',!!suave&&!calmo.matches);
+  foto.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) scale(${z.toFixed(3)})`;
+  const perto=z>1.01;tela.classList.toggle('perto',perto);bz.disabled=!perto;nivel.textContent=Math.round(z*100)+'%';
+  if(z>1.15&&!temAlta)alta(lista[i])}
+function zoomEm(nz,px=0,py=0,suave){nz=limita(nz,1,maxZ());x=px-(px-x)*(nz/z);y=py-(py-y)*(nz/z);z=nz;aplica(suave)}
+const noVisor=e=>{const r=tela.getBoundingClientRect();return[e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2]};
+const zera=()=>{z=1;x=0;y=0;aplica(true)};
+const mostra=k=>{i=(k+lista.length)%lista.length;const b=lista[i],m=$('img',b);temAlta=false;z=1;x=0;y=0;
+  foto.src=m.currentSrc||m.src;foto.alt=m.alt;aplica();
+  // Tela grande: já mostra a versão em alta e baixa a próxima e a anterior.
   if(grande())alta(b,()=>{if(!economia)[1,-1].forEach(d=>{const n=lista[(i+d+lista.length)%lista.length];if(n!==b)new Image().src=`img/${n.dataset.n}-g.webp`})});
   leg.textContent=b.parentNode.querySelector('figcaption').textContent;conta.textContent=`${i+1} de ${lista.length}`};
-$$('.ver').forEach(b=>b.addEventListener('click',()=>{origem=b;lista=$$('.ver',b.closest('.trilho,.galeria')).filter(x=>x.dataset.g===b.dataset.g);mostra(lista.indexOf(b));visor.showModal();document.documentElement.style.overflow='hidden'}));
+$$('.ver').forEach(b=>b.addEventListener('click',()=>{origem=b;lista=$$('.ver',b.closest('.trilho,.galeria')).filter(x=>x.dataset.g===b.dataset.g);visor.showModal();document.documentElement.style.overflow='hidden';mostra(lista.indexOf(b))}));
 visor.addEventListener('close',()=>{document.documentElement.style.overflow='';origem?.focus()});
-const acao={ant:()=>mostra(i-1),prox:()=>mostra(i+1),zoom:()=>perto(!tela.classList.contains('perto')),sair:()=>visor.close()};
-$$('[data-a]').forEach(b=>b.addEventListener('click',()=>acao[b.dataset.a]()));
-visor.addEventListener('keydown',e=>{if(tela.classList.contains('perto'))return;if(e.key==='ArrowLeft')mostra(i-1);if(e.key==='ArrowRight')mostra(i+1)});
-foto.addEventListener('click',e=>{const on=tela.classList.contains('perto'),r=foto.getBoundingClientRect(),ra=foto.naturalWidth/foto.naturalHeight,w=Math.min(r.width,r.height*ra),h=w/ra;
-  perto(!on,(e.clientX-r.left-(r.width-w)/2)/w,(e.clientY-r.top-(r.height-h)/2)/h)});
-let x0=null;tela.addEventListener('touchstart',e=>x0=e.touches.length===1?e.touches[0].clientX:null,{passive:true});
-tela.addEventListener('touchend',e=>{if(x0===null||tela.classList.contains('perto'))return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)mostra(i+(d<0?1:-1))});
+const acao={ant:()=>mostra(i-1),prox:()=>mostra(i+1),mais:()=>zoomEm(z*1.6,0,0,true),menos:()=>zoomEm(z/1.6,0,0,true),zoom:zera,sair:()=>visor.close()};
+$$('[data-a]',visor).forEach(b=>b.addEventListener('click',()=>acao[b.dataset.a]()));
+foto.addEventListener('load',()=>aplica());addEventListener('resize',()=>visor.open&&aplica());
+visor.addEventListener('keydown',e=>{const k=e.key;
+  if(k==='+'||k==='='){zoomEm(z*1.4,0,0,true);return}if(k==='-'){zoomEm(z/1.4,0,0,true);return}if(k==='0'){zera();return}
+  if(z>1.01&&k.startsWith('Arrow')){e.preventDefault();x+=k==='ArrowLeft'?80:k==='ArrowRight'?-80:0;y+=k==='ArrowUp'?80:k==='ArrowDown'?-80:0;aplica(true);return}
+  if(k==='ArrowLeft')mostra(i-1);if(k==='ArrowRight')mostra(i+1)});
+tela.addEventListener('wheel',e=>{e.preventDefault();const[px,py]=noVisor(e);zoomEm(z*Math.exp(-e.deltaY*(e.ctrlKey?.01:.0022)),px,py)},{passive:false});
+let tipo='mouse';tela.addEventListener('dblclick',e=>{e.preventDefault();if(tipo!=='mouse')return;const[px,py]=noVisor(e);z>1.01?zera():zoomEm(3,px,py,true)});
+// Toque e mouse: arrastar move, dois dedos aproximam, dois toques alternam, deslizar troca de imagem
+const ptr=new Map();let pinca=null,ini=null,ultimoToque=0;
+tela.addEventListener('pointerdown',e=>{tela.setPointerCapture(e.pointerId);tipo=e.pointerType;ptr.set(e.pointerId,[e.clientX,e.clientY]);
+  if(ptr.size===1)ini={x:e.clientX,y:e.clientY,t:Date.now(),mov:0};
+  if(ptr.size===2){const[a,b]=[...ptr.values()];pinca={d:Math.hypot(a[0]-b[0],a[1]-b[1]),z,m:[(a[0]+b[0])/2,(a[1]+b[1])/2]};ini=null}});
+tela.addEventListener('pointermove',e=>{if(!ptr.has(e.pointerId))return;const[ox,oy]=ptr.get(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY]);
+  if(ptr.size===2&&pinca){const[a,b]=[...ptr.values()],m=[(a[0]+b[0])/2,(a[1]+b[1])/2],r=tela.getBoundingClientRect();
+    x+=m[0]-pinca.m[0];y+=m[1]-pinca.m[1];pinca.m=m;zoomEm(pinca.z*Math.hypot(a[0]-b[0],a[1]-b[1])/pinca.d,m[0]-r.left-r.width/2,m[1]-r.top-r.height/2);return}
+  if(ini)ini.mov+=Math.abs(e.clientX-ox)+Math.abs(e.clientY-oy);
+  if(z>1.01){x+=e.clientX-ox;y+=e.clientY-oy;aplica()}});
+const solta=e=>{if(!ptr.has(e.pointerId))return;ptr.delete(e.pointerId);if(ptr.size<2)pinca=null;
+  if(!ini||ptr.size)return;const dx=e.clientX-ini.x,rapido=Date.now()-ini.t<450;
+  if(z<=1.01&&rapido&&Math.abs(dx)>60&&Math.abs(e.clientY-ini.y)<80){mostra(i+(dx<0?1:-1))}
+  else if(e.pointerType!=='mouse'&&ini.mov<12){const agora=Date.now();if(agora-ultimoToque<320){const[px,py]=noVisor(e);z>1.01?zera():zoomEm(3,px,py,true);ultimoToque=0}else ultimoToque=agora}
+  ini=null};
+tela.addEventListener('pointerup',solta);tela.addEventListener('pointercancel',solta);
 
 // Vídeos: tocam no próprio site; dentro do Claude o YouTube é bloqueado, então o link abre em nova aba
 const cine=$('.cine');

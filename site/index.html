@@ -116,14 +116,25 @@ figcaption{padding:12px 0 8px;color:var(--suave);font-size:15px}
 .legenda{display:grid}
 .legenda>*{grid-area:1/1;align-self:end}
 
-/* Produtos: trilho lateral */
+/* Produtos: carrossel com a imagem do meio em destaque */
 .produtos{background:var(--superficie);padding-left:0;padding-right:0}
-.produtos .abertura,.produtos .setas{padding:0 var(--m)}
-.trilho{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--m);padding:0 var(--m) 16px;scrollbar-width:thin;scrollbar-color:var(--grafite-400) transparent}
-.trilho figure{flex:none;scroll-snap-align:start;width:min(84vw,calc(var(--r)*min(66vh,600px)))}
-.trilho .ver img{aspect-ratio:var(--r);object-fit:cover}
-.setas{display:flex;gap:8px;margin-top:16px}
-.seta,.barra button{display:inline-grid;place-items:center;min-width:44px;min-height:44px;border:1px solid var(--grafite-400);border-radius:6px;background:none;color:var(--gesso-100);font:inherit;font-weight:600;cursor:pointer;transition:background-color .25s var(--c),color .25s var(--c)}
+.produtos .abertura{padding:0 var(--m)}
+.carrossel{position:relative;--larg:min(72vw,1080px)}
+.trilho{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px calc(50% - var(--larg)/2) 8px;scrollbar-width:none;overscroll-behavior-x:contain}
+.trilho::-webkit-scrollbar{display:none}
+.trilho:focus-visible{outline-offset:-3px}
+.trilho figure{flex:none;width:var(--larg);scroll-snap-align:center;opacity:.35;transform:scale(.9);transition:opacity .6s var(--c),transform .6s var(--c)}
+.trilho figure.ativo{opacity:1;transform:none}
+.trilho figure:not(.ativo) .ver{cursor:pointer}
+.trilho .ver img{aspect-ratio:3/2;object-fit:cover}
+.trilho figcaption{opacity:0;transition:opacity .4s var(--c);font-size:16px;color:var(--tinta)}
+.trilho figure.ativo figcaption{opacity:1}
+.carrossel .seta{position:absolute;top:calc((var(--larg)*2/3)/2 + 8px);transform:translateY(-50%);z-index:1;width:56px;height:56px;border-radius:50%;background:rgb(15 17 16/.72);border-color:rgb(236 238 234/.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.carrossel .seta.ant{left:calc(50% - var(--larg)/2 - 28px)}
+.carrossel .seta.prox{right:calc(50% - var(--larg)/2 - 28px)}
+.carrossel .seta:disabled{opacity:0;pointer-events:none}
+.conta-carrossel{padding:8px var(--m) 0;text-align:center;color:var(--suave);font-variant-numeric:tabular-nums}
+.seta,.barra button{display:inline-grid;place-items:center;min-width:44px;min-height:44px;border:1px solid var(--grafite-400);border-radius:6px;background:none;color:var(--gesso-100);font:inherit;font-weight:600;cursor:pointer;transition:background-color .25s var(--c),color .25s var(--c),opacity .25s var(--c)}
 .seta:hover,.barra button:hover{background:var(--gesso-100);color:var(--grafite-900)}
 .seta svg,.barra svg{width:22px;fill:none;stroke:currentColor;stroke-width:2}
 
@@ -177,11 +188,16 @@ footer a:hover{color:var(--tinta)}
 .visor{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#0b0c0b;color:var(--gesso-100)}
 .visor[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
 .visor::backdrop{background:#0b0c0b}
-.tela{overflow:hidden;display:grid;place-items:center;touch-action:pan-y pinch-zoom}
-.tela img{width:100%;height:100%;object-fit:contain;cursor:zoom-in}
+.tela{overflow:hidden;display:grid;place-items:center;touch-action:none;cursor:zoom-in;user-select:none;-webkit-user-select:none}
+.tela img{width:100%;height:100%;object-fit:contain;transform-origin:50% 50%;will-change:transform;-webkit-user-drag:none}
+.tela img.suave{transition:transform .35s var(--c)}
 .tela iframe,.tela>div{width:min(100%,calc((100dvh - 90px)*16/9));aspect-ratio:16/9;border:0}
-.tela.perto{display:block;overflow:auto;touch-action:auto}
-.tela.perto img{width:2560px;max-width:none;height:auto;cursor:zoom-out}
+.tela.perto{cursor:grab}
+.tela.perto:active{cursor:grabbing}
+.nivel{min-width:52px;text-align:center;font-variant-numeric:tabular-nums;color:#b3bbb4}
+.dica{display:block;color:#8f978f;font-size:13px;margin-top:2px}
+.barra button:disabled{opacity:.4;cursor:default}
+.barra button:disabled:hover{background:none;color:var(--gesso-100)}
 .barra{display:flex;align-items:center;gap:8px;padding:12px var(--m)}
 .barra p{margin-right:auto}
 .barra span{color:#b3bbb4}
@@ -204,7 +220,12 @@ footer a:hover{color:var(--tinta)}
   .duas{grid-template-columns:minmax(0,1fr)}
   .barra{flex-wrap:wrap}
   .barra p{width:100%}
-  .barra button[data-a=zoom]{margin-left:auto}
+  .barra [data-a=menos]{margin-left:auto}
+  .carrossel{--larg:84vw}
+  .trilho{gap:12px}
+  .carrossel .seta{width:44px;height:44px}
+  .carrossel .seta.ant{left:12px}
+  .carrossel .seta.prox{right:12px}
   .marca-ponto{width:44px;height:44px;margin:-22px 0 0 -22px}
 }
 @media(prefers-reduced-motion:reduce){
@@ -275,8 +296,9 @@ footer a:hover{color:var(--tinta)}
 
 <section class="produtos" id="produtos" aria-labelledby="t-produtos">
 <div class="abertura"><h2 id="t-produtos" class="gigante">Produtos</h2><p>Doze imagens de eletrodomésticos e cubas, da cena completa ao detalhe do acabamento. O produto em uso, antes da sessão de fotos.</p></div>
-<div class="trilho" tabindex="0" role="group" aria-label="Imagens de produtos, role para o lado"><figure style="--r:1.600"><button class="ver" data-g="p" data-n="p02" aria-label="Ampliar: Cooktop Fulgor Milano"><img src="img/p02-m.webp" srcset="img/p02-s.webp 720w, img/p02-m.webp 1400w, img/p02-g.webp 2560w" sizes="(max-width:700px) 82vw, 46vw" width="1400" height="875" alt="Cooktop de inox com seis queimadores acesos sobre bancada de mármore" loading="lazy" decoding="async" class="q" style="background-image:url(data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAADwBACdASogABQAPpE6mEeloyKhMAgAsBIJZwAASgr6n2rpnaKynJFhKnsXn1y6XgAAzhN4lzbwFXJSTOjlnHAg/sgv+wCKMcME108aG4BYBOdeD4BQqmKRe+SlKvQLqeikK0XauaNj+jSjnNReN4gsuxZQ1DDkC4NLJpIwAAA=)"></button><figcaption>Cooktop Fulgor Milano</figcaption></figure><figure style="--r:1.000"><button class="ver" data-g="p" data-n="p06" aria-label="Ampliar: Cooktop a gás Fischer"><img src="img/p06-m.webp" srcset="img/p06-s.webp 720w, img/p06-m.webp 1400w, img/p06-g.webp 2560w" sizes="(max-width:700px) 82vw, 46vw" width="1400" height="1400" alt="Cooktop de inox com chama acesa em bancada escura, azulejos verdes e duas tigelas de moqueca" loading="lazy" decoding="async" class="q" style="background-image:url(data:image/webp;base64,UklGRqgAAABXRUJQVlA4IJwAAACQBQCdASogACAAPoU4mEelI6KhMAwAoBCJZQCo9FaxYNvxxlSilfdFrE07moBR8GTnhw8kAAD++qI5RtN1/pDViVoQEThcVGORuBNbuG+T9XiuUo/iJBVG0p6jdAUT/ziV7WDy+YztbdSdQE8Iplk0BhPf8R45uc1B6mcVwIALRoYWYnAA82NGWQLhcHTdRVW8He3zjUw22t5YAAA=)"></button><figcaption>Cooktop a gás Fischer</figcaption></figure><figure style="--r:1.667"><button class="ver" data-g="p" data-n="p05" aria-label="Ampliar: Grill de embutir Fischer"><img src="img/p05-m.webp" srcset="img/p05-s.webp 720w, img/p05-m.webp 1400w, img/p05-g.webp 2560w" sizes="(max-width:700px) 82vw, 46vw" width="1400" height="840" alt="Grill de inox aberto com peixe na grelha, em bancada de pedra com piscina desfocada ao fundo" loading="lazy" decoding="async" class="q" style="background-image:url(data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAABwBQCdASogABMAPpE6l0eloyIhMAgAsBIJZwCBeQfUZTo0dM6d9hsMfFwsXkH1LksRGOEAAP7u4eBbF1SHDt2os3/XWMwkjAGPF6KI3h1PfbJN5I3b9i6OlYA17ib+JZrbQ8EjNWVwqQWog9/dtpf2+m9KgzRJyBZCoc0qf1tQfedqx3tizhSmUr8cAA==)"></button><figcaption>Grill de embutir Fischer</figcaption></figure><figure style="--r:1.330"><button class="ver" data-g="p" data-n="p07" aria-label="Ampliar: Cozinha externa"><img src="img/p07-m.webp" srcset="img/p07-s.webp 720w, img/p07-m.webp 1400w, img/p07-g.webp 2560w" sizes="(max-width:700px) 82vw, 46vw" width="1400" height="1053" alt="Cozinha aberta com coifa, fornos e cooktop na ilha, com vista para uma baía" loading="lazy" decoding="async" class="q" style="background-image:url(data:image/webp;base64,UklGRtAAAABXRUJQVlA4IMQAAADQBQCdASogABgAPpE4l0eloyIhMAgAsBIJQBOnKCpaqgxA26y+oWUCkDA/hJre9PY9wJ2j0lZQAP7yx6w9tUf9p7ZyXdPS9KGrczQ8eGtV29T7N6BXxP2zUnhfUXPaFttGwTivvHUWIkk91Tw/XwnCJH9LrEqLrPdgUV+85KxlzQokxQHZ7Z3N4ow9wvp+pJY3yfmzq9l1izFikXgZUqZ9swnjPkRIJbsfK/hbltjR/w9qTMO37u+ufKqkeFoBM7WaAAAA)"></button><figcaption>Cozinha externa</figcaption></figure><figure style="--r:1.000"><button class="ver" data-g="p" data-n="p09" aria-label="Ampliar: Coifa e cooktop Elettromec"><img src="img/p09-m.webp" srcset="img/p09-s.webp 720w, img/p09-m.webp 1400w, img/p09-g.webp 2560w" sizes="(max-width:700px) 82vw, 46vw" width="1400" height="1400" alt="Coifa de ilha sobre cooktop de indução em bancada de pedra, com sala de madeira ao fundo" loading="lazy" decoding="async" class="q" style="background-image:url(data:image/webp;base64,UklGRvoAAABXRUJQVlA4IO4AAABQBgCdASogACAAPo02mUelIqKhMBgMAKARiWMAnTOBPQRpFnzMTZXKku3BmJGjJIytPHRRuRP9VWO2AAD+9J9IkPSTkyWel7MTeJKhBjJOMu7ULHGdk64AIBLf3E4U2Qzd8OWDPzJlmArY0z3QEbm/f3KLD2JFOTFNWTUhDjjsjfGNXcQy0px8o3Jt+lKkJirU9HK+wIAlqOiqpSwF2Qk5Bgz/lYLdxCAsrsyD70e/+dgtuC7w/wnzSaw51+h9t8iv/Q0VFNoUPaAFTDBbTWPSk4EOx9SwY1BiOI6yHau4LtWFs9a2OD+efK4UNGwA)"></button><figcaption>Coifa e cooktop Elettromec</figcaption></figure><figure style="--r:1.000"><button class="ver" data-g="p" data-n="p01" aria-label="Ampliar: Torre de fornos Fulgor Milano"><img src="img/p01-m.webp" srcset="img/p01-s.webp 720w, img/p01-m.webp 1400w, img/p01-g.webp 2560w" sizes="(max-width:700px) 82vw, 46vw" width="1400" height="1400" alt="Torre de fornos de inox embutida em marcenaria clara ao lado de uma janela com jardim de outono" loading="lazy" decoding="async" class="q" style="background-image:url(data:image/webp;base64,UklGRtwAAABXRUJQVlA4INAAAACQBgCdASogACAAPpFCnEolo6KhqAgAsBIJYwCxHoR/WXAATS4/akRRDiw1K4/M5RsAg5NowSC0xz7t1CMAAP22baTCN0dApmKkjvy9lMGRv8qaAhb+tRT7TRWe6vsOB/jDIejFOk5ZIh/SFnOa55whrAx81XWV1g0cxPlFL2SWb8p9N7brOGjh+NDL+G9q6n0DHBHZ2Yh1b0zdrbBFEj37/VZonEp28kJL/fTIJM/w+iCyR+r8cSlHfBg31kmNZUnN+YRf5DSEh4z1PjztuYAA)"></button><figcaption>Torre de fornos Fulgor Milano</figcaption></figure><figure style="--r:1.550"><button class="ver" data-g="p" data-n="p08" aria-label="Ampliar: Cozinha de conceito aberto"><img src="img/p08-m.webp" srcset="img/p08-s.webp 720w, img/p08-m.webp 1400w, img/p08-g.webp 2560w" sizes="(max-width:700px) 82vw, 46vw" width="1400" height="903" alt="Cozinha clara com mesa oval de pedra, ilha curva e eletrodomésticos embutidos" loading="lazy" decoding="async" class="q" style="background-image:url(data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAABwBQCdASogABUAPpE6mUiloyIhMBgIALASCWUAtO7wAKUm6yPw7mRf6AUC/Y1PJqfyilcWAP7pl12jrjJxWVKuNwtwNvYn9HnjQmeHDzGMJjuvIgDxGT3CsnKmKIlXLpmKIvJVuNtL8nI5KQMhlNST/wucSaIo1YMeF3xZgA14YkzKKpeImvNCMIK0EPqw9ZRmC0XUrgAAAA==)"></button><figcaption>Cozinha de conceito aberto</figcaption></figure><figure style="--r:1.330"><button class="ver" data-g="p" data-n="p03" aria-label="Ampliar: Cozinha com linha Fischer"><img src="img/p03-m.webp" srcset="img/p03-s.webp 720w, img/p03-m.webp 1400w, img/p03-g.webp 2560w" sizes="(max-width:700px) 82vw, 46vw" width="1400" height="1053" alt="Cozinha cinza com fogão de embutir, coifa e forno, bancada de mármore e porta para o jardim" loading="lazy" decoding="async" class="q" style="background-image:url(data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAACQBQCdASogABgAPpE+mkkloyIhKAqosBIJZwDLaDHRbC4gzQkT16V5fvgsSjLSPM+GOWytMAD+/MiRXas+vCN0rcRCiJ4gw9J84iSi9piHyE7aUWmXXOMGafg+jve9DkIEFZaFays9Wk8xn6lQrvOYytfXzY3l9f535DXMOXxx1y5IHMS0deHHJb/tdcEWu+DDypcKo0m7VlPYjEfLa2UyLtK3aic2gAA=)"></button><figcaption>Cozinha com linha Fischer</figcaption></figure><figure style="--r:1.000"><button class="ver" data-g="p" data-n="p04" aria-label="Ampliar: Fogão e coifa Fischer"><img src="img/p04-m.webp" srcset="img/p04-s.webp 720w, img/p04-m.webp 1400w, img/p04-g.webp 2560w" sizes="(max-width:700px) 82vw, 46vw" width="1400" height="1400" alt="Vista frontal de fogão de embutir preto e coifa em cozinha cinza com mármore" loading="lazy" decoding="async" class="q" style="background-image:url(data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAACwBQCdASogACAAPpE+l0kloyIhKA1QsBIJZwDJF2xgnguo3NVuWy7aFGqd/BZUBqETOCIAGgAA/v0E+VcqnB7hHsxlR+cPrj61+RFXAOB4qHukeqqu4Zv7Vn4s7toRoYCfDpsu3RqXrRj3tTzNPA7apZUtSWe/DKCreh0D84r+4hnRYnB2r9ZLWA0MtyjEx/JZGA8KnanhCrSMzAhPicEhIqgAAAAA)"></button><figcaption>Fogão e coifa Fischer</figcaption></figure><figure style="--r:1.777"><button class="ver" data-g="p" data-n="p11" aria-label="Ampliar: Bancada com cubas Manplex"><img src="img/p11-m.webp" srcset="img/p11-s.webp 720w, img/p11-m.webp 1400w, img/p11-g.webp 2560w" sizes="(max-width:700px) 82vw, 46vw" width="1400" height="788" alt="Duas cubas brancas sobre bancada de pedra em banheiro verde acinzentado" loading="lazy" decoding="async" class="q" style="background-image:url(data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAAAwBQCdASogABIAPpE8l0elo6IhMAgAsBIJZQCnFB3EFwZuHV971TDrsxM5DQbRsHMeyAD+ao+/rn6A9nVLP2b7RHCG+F9zgF2Q2kGSo0fCXv0LXvlzgmXx/2tR7VipNyYfsbJ0LqvE2HlM7NXTQxgC4wXJlcRCen3+jkywBq8SCEXBKrjjW3HEIcB+Eaz2OOXwIVOMZHcu7xDAVMVMxuAAAAA=)"></button><figcaption>Bancada com cubas Manplex</figcaption></figure><figure style="--r:0.900"><button class="ver" data-g="p" data-n="p12" aria-label="Ampliar: Cuba Manplex em detalhe"><img src="img/p12-m.webp" srcset="img/p12-s.webp 720w, img/p12-m.webp 1400w, img/p12-g.webp 2560w" sizes="(max-width:700px) 82vw, 46vw" width="1400" height="1555" alt="Cuba branca em primeiro plano com torneira cromada e luz vinda de cima" loading="lazy" decoding="async" class="q" style="background-image:url(data:image/webp;base64,UklGRuIAAABXRUJQVlA4INYAAAAQBwCdASogACQAPpE6mEgloyKhNVQIALASCWcAuwA2R4/TyZ9fDm9Uu8hR17+RnVosvSP6Ndg1bVr4tR2QHJordAD+744Ju7p1OrhTYAKiAXgxFRmL5vrn6J+vw4OGeWXxrn50de6pWr/XKPDt6dr7zjaLrOP1GE3edFkXYui4C7BB9t0vwiPtFLGxSg+i0BVd08/ApD/wiJUzfvGFAlC7p0wZcvLsXYIvQovOsbQjxCOcl5NzErAQ+403jWfTqcqWG8QBZFhMa4Qj7M2NB4PPskxtXtAA)"></button><figcaption>Cuba Manplex em detalhe</figcaption></figure><figure style="--r:1.777"><button class="ver" data-g="p" data-n="p10" aria-label="Ampliar: Cuba Manplex vista de cima"><img src="img/p10-m.webp" srcset="img/p10-s.webp 720w, img/p10-m.webp 1400w, img/p10-g.webp 2560w" sizes="(max-width:700px) 82vw, 46vw" width="1400" height="788" alt="Cuba branca de apoio sobre bancada de pedra com flores secas e difusor" loading="lazy" decoding="async" class="q" style="background-image:url(data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAAAwBQCdASogABIAPn0yk0ekoyGhN+gAkA+JZwC/OC/+S1jAqFUf/WExPY8wP0anR5hCgAD+80jxqy6RTrZUl0rUID0qH0dN4UlGF2F4Vxvjm5NGQch6bkfLQgPfyM17LLui7+Co1UCuF+bYJHI3pv1p2PCF3MhN5vDXVjXB0nllLp9saboVXdbv/HLnxEokMdazzRnnWogAAA==)"></button><figcaption>Cuba Manplex vista de cima</figcaption></figure></div>
-<p class="setas"><button class="seta" data-d="-1" aria-label="Imagens anteriores"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="seta" data-d="1" aria-label="Próximas imagens"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></p>
+<div class="carrossel"><div class="trilho" tabindex="0" role="group" aria-roledescription="carrossel" aria-label="Imagens de produtos. Use as setas do teclado para passar"><figure style="--r:1.600"><button class="ver" data-g="p" data-n="p02" aria-label="Ampliar: Cooktop Fulgor Milano"><img src="img/p02-m.webp" srcset="img/p02-s.webp 720w, img/p02-m.webp 1400w, img/p02-g.webp 2560w" sizes="(max-width:700px) 82vw, 46vw" width="1400" height="875" alt="Cooktop de inox com seis queimadores acesos sobre bancada de mármore" loading="lazy" decoding="async" class="q" style="background-image:url(data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAADwBACdASogABQAPpE6mEeloyKhMAgAsBIJZwAASgr6n2rpnaKynJFhKnsXn1y6XgAAzhN4lzbwFXJSTOjlnHAg/sgv+wCKMcME108aG4BYBOdeD4BQqmKRe+SlKvQLqeikK0XauaNj+jSjnNReN4gsuxZQ1DDkC4NLJpIwAAA=)"></button><figcaption>Cooktop Fulgor Milano</figcaption></figure><figure style="--r:1.000"><button class="ver" data-g="p" data-n="p06" aria-label="Ampliar: Cooktop a gás Fischer"><img src="img/p06-m.webp" srcset="img/p06-s.webp 720w, img/p06-m.webp 1400w, img/p06-g.webp 2560w" sizes="(max-width:700px) 82vw, 46vw" width="1400" height="1400" alt="Cooktop de inox com chama acesa em bancada escura, azulejos verdes e duas tigelas de moqueca" loading="lazy" decoding="async" class="q" style="background-image:url(data:image/webp;base64,UklGRqgAAABXRUJQVlA4IJwAAACQBQCdASogACAAPoU4mEelI6KhMAwAoBCJZQCo9FaxYNvxxlSilfdFrE07moBR8GTnhw8kAAD++qI5RtN1/pDViVoQEThcVGORuBNbuG+T9XiuUo/iJBVG0p6jdAUT/ziV7WDy+YztbdSdQE8Iplk0BhPf8R45uc1B6mcVwIALRoYWYnAA82NGWQLhcHTdRVW8He3zjUw22t5YAAA=)"></button><figcaption>Cooktop a gás Fischer</figcaption></figure><figure style="--r:1.667"><button class="ver" data-g="p" data-n="p05" aria-label="Ampliar: Grill de embutir Fischer"><img src="img/p05-m.webp" srcset="img/p05-s.webp 720w, img/p05-m.webp 1400w, img/p05-g.webp 2560w" sizes="(max-width:700px) 82vw, 46vw" width="1400" height="840" alt="Grill de inox aberto com peixe na grelha, em bancada de pedra com piscina desfocada ao fundo" loading="lazy" decoding="async" class="q" style="background-image:url(data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAABwBQCdASogABMAPpE6l0eloyIhMAgAsBIJZwCBeQfUZTo0dM6d9hsMfFwsXkH1LksRGOEAAP7u4eBbF1SHDt2os3/XWMwkjAGPF6KI3h1PfbJN5I3b9i6OlYA17ib+JZrbQ8EjNWVwqQWog9/dtpf2+m9KgzRJyBZCoc0qf1tQfedqx3tizhSmUr8cAA==)"></button><figcaption>Grill de embutir Fischer</figcaption></figure><figure style="--r:1.330"><button class="ver" data-g="p" data-n="p07" aria-label="Ampliar: Cozinha externa"><img src="img/p07-m.webp" srcset="img/p07-s.webp 720w, img/p07-m.webp 1400w, img/p07-g.webp 2560w" sizes="(max-width:700px) 82vw, 46vw" width="1400" height="1053" alt="Cozinha aberta com coifa, fornos e cooktop na ilha, com vista para uma baía" loading="lazy" decoding="async" class="q" style="background-image:url(data:image/webp;base64,UklGRtAAAABXRUJQVlA4IMQAAADQBQCdASogABgAPpE4l0eloyIhMAgAsBIJQBOnKCpaqgxA26y+oWUCkDA/hJre9PY9wJ2j0lZQAP7yx6w9tUf9p7ZyXdPS9KGrczQ8eGtV29T7N6BXxP2zUnhfUXPaFttGwTivvHUWIkk91Tw/XwnCJH9LrEqLrPdgUV+85KxlzQokxQHZ7Z3N4ow9wvp+pJY3yfmzq9l1izFikXgZUqZ9swnjPkRIJbsfK/hbltjR/w9qTMO37u+ufKqkeFoBM7WaAAAA)"></button><figcaption>Cozinha externa</figcaption></figure><figure style="--r:1.000"><button class="ver" data-g="p" data-n="p09" aria-label="Ampliar: Coifa e cooktop Elettromec"><img src="img/p09-m.webp" srcset="img/p09-s.webp 720w, img/p09-m.webp 1400w, img/p09-g.webp 2560w" sizes="(max-width:700px) 82vw, 46vw" width="1400" height="1400" alt="Coifa de ilha sobre cooktop de indução em bancada de pedra, com sala de madeira ao fundo" loading="lazy" decoding="async" class="q" style="background-image:url(data:image/webp;base64,UklGRvoAAABXRUJQVlA4IO4AAABQBgCdASogACAAPo02mUelIqKhMBgMAKARiWMAnTOBPQRpFnzMTZXKku3BmJGjJIytPHRRuRP9VWO2AAD+9J9IkPSTkyWel7MTeJKhBjJOMu7ULHGdk64AIBLf3E4U2Qzd8OWDPzJlmArY0z3QEbm/f3KLD2JFOTFNWTUhDjjsjfGNXcQy0px8o3Jt+lKkJirU9HK+wIAlqOiqpSwF2Qk5Bgz/lYLdxCAsrsyD70e/+dgtuC7w/wnzSaw51+h9t8iv/Q0VFNoUPaAFTDBbTWPSk4EOx9SwY1BiOI6yHau4LtWFs9a2OD+efK4UNGwA)"></button><figcaption>Coifa e cooktop Elettromec</figcaption></figure><figure style="--r:1.000"><button class="ver" data-g="p" data-n="p01" aria-label="Ampliar: Torre de fornos Fulgor Milano"><img src="img/p01-m.webp" srcset="img/p01-s.webp 720w, img/p01-m.webp 1400w, img/p01-g.webp 2560w" sizes="(max-width:700px) 82vw, 46vw" width="1400" height="1400" alt="Torre de fornos de inox embutida em marcenaria clara ao lado de uma janela com jardim de outono" loading="lazy" decoding="async" class="q" style="background-image:url(data:image/webp;base64,UklGRtwAAABXRUJQVlA4INAAAACQBgCdASogACAAPpFCnEolo6KhqAgAsBIJYwCxHoR/WXAATS4/akRRDiw1K4/M5RsAg5NowSC0xz7t1CMAAP22baTCN0dApmKkjvy9lMGRv8qaAhb+tRT7TRWe6vsOB/jDIejFOk5ZIh/SFnOa55whrAx81XWV1g0cxPlFL2SWb8p9N7brOGjh+NDL+G9q6n0DHBHZ2Yh1b0zdrbBFEj37/VZonEp28kJL/fTIJM/w+iCyR+r8cSlHfBg31kmNZUnN+YRf5DSEh4z1PjztuYAA)"></button><figcaption>Torre de fornos Fulgor Milano</figcaption></figure><figure style="--r:1.550"><button class="ver" data-g="p" data-n="p08" aria-label="Ampliar: Cozinha de conceito aberto"><img src="img/p08-m.webp" srcset="img/p08-s.webp 720w, img/p08-m.webp 1400w, img/p08-g.webp 2560w" sizes="(max-width:700px) 82vw, 46vw" width="1400" height="903" alt="Cozinha clara com mesa oval de pedra, ilha curva e eletrodomésticos embutidos" loading="lazy" decoding="async" class="q" style="background-image:url(data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAABwBQCdASogABUAPpE6mUiloyIhMBgIALASCWUAtO7wAKUm6yPw7mRf6AUC/Y1PJqfyilcWAP7pl12jrjJxWVKuNwtwNvYn9HnjQmeHDzGMJjuvIgDxGT3CsnKmKIlXLpmKIvJVuNtL8nI5KQMhlNST/wucSaIo1YMeF3xZgA14YkzKKpeImvNCMIK0EPqw9ZRmC0XUrgAAAA==)"></button><figcaption>Cozinha de conceito aberto</figcaption></figure><figure style="--r:1.330"><button class="ver" data-g="p" data-n="p03" aria-label="Ampliar: Cozinha com linha Fischer"><img src="img/p03-m.webp" srcset="img/p03-s.webp 720w, img/p03-m.webp 1400w, img/p03-g.webp 2560w" sizes="(max-width:700px) 82vw, 46vw" width="1400" height="1053" alt="Cozinha cinza com fogão de embutir, coifa e forno, bancada de mármore e porta para o jardim" loading="lazy" decoding="async" class="q" style="background-image:url(data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAACQBQCdASogABgAPpE+mkkloyIhKAqosBIJZwDLaDHRbC4gzQkT16V5fvgsSjLSPM+GOWytMAD+/MiRXas+vCN0rcRCiJ4gw9J84iSi9piHyE7aUWmXXOMGafg+jve9DkIEFZaFays9Wk8xn6lQrvOYytfXzY3l9f535DXMOXxx1y5IHMS0deHHJb/tdcEWu+DDypcKo0m7VlPYjEfLa2UyLtK3aic2gAA=)"></button><figcaption>Cozinha com linha Fischer</figcaption></figure><figure style="--r:1.000"><button class="ver" data-g="p" data-n="p04" aria-label="Ampliar: Fogão e coifa Fischer"><img src="img/p04-m.webp" srcset="img/p04-s.webp 720w, img/p04-m.webp 1400w, img/p04-g.webp 2560w" sizes="(max-width:700px) 82vw, 46vw" width="1400" height="1400" alt="Vista frontal de fogão de embutir preto e coifa em cozinha cinza com mármore" loading="lazy" decoding="async" class="q" style="background-image:url(data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAACwBQCdASogACAAPpE+l0kloyIhKA1QsBIJZwDJF2xgnguo3NVuWy7aFGqd/BZUBqETOCIAGgAA/v0E+VcqnB7hHsxlR+cPrj61+RFXAOB4qHukeqqu4Zv7Vn4s7toRoYCfDpsu3RqXrRj3tTzNPA7apZUtSWe/DKCreh0D84r+4hnRYnB2r9ZLWA0MtyjEx/JZGA8KnanhCrSMzAhPicEhIqgAAAAA)"></button><figcaption>Fogão e coifa Fischer</figcaption></figure><figure style="--r:1.777"><button class="ver" data-g="p" data-n="p11" aria-label="Ampliar: Bancada com cubas Manplex"><img src="img/p11-m.webp" srcset="img/p11-s.webp 720w, img/p11-m.webp 1400w, img/p11-g.webp 2560w" sizes="(max-width:700px) 82vw, 46vw" width="1400" height="788" alt="Duas cubas brancas sobre bancada de pedra em banheiro verde acinzentado" loading="lazy" decoding="async" class="q" style="background-image:url(data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAAAwBQCdASogABIAPpE8l0elo6IhMAgAsBIJZQCnFB3EFwZuHV971TDrsxM5DQbRsHMeyAD+ao+/rn6A9nVLP2b7RHCG+F9zgF2Q2kGSo0fCXv0LXvlzgmXx/2tR7VipNyYfsbJ0LqvE2HlM7NXTQxgC4wXJlcRCen3+jkywBq8SCEXBKrjjW3HEIcB+Eaz2OOXwIVOMZHcu7xDAVMVMxuAAAAA=)"></button><figcaption>Bancada com cubas Manplex</figcaption></figure><figure style="--r:0.900"><button class="ver" data-g="p" data-n="p12" aria-label="Ampliar: Cuba Manplex em detalhe"><img src="img/p12-m.webp" srcset="img/p12-s.webp 720w, img/p12-m.webp 1400w, img/p12-g.webp 2560w" sizes="(max-width:700px) 82vw, 46vw" width="1400" height="1555" alt="Cuba branca em primeiro plano com torneira cromada e luz vinda de cima" loading="lazy" decoding="async" class="q" style="background-image:url(data:image/webp;base64,UklGRuIAAABXRUJQVlA4INYAAAAQBwCdASogACQAPpE6mEgloyKhNVQIALASCWcAuwA2R4/TyZ9fDm9Uu8hR17+RnVosvSP6Ndg1bVr4tR2QHJordAD+744Ju7p1OrhTYAKiAXgxFRmL5vrn6J+vw4OGeWXxrn50de6pWr/XKPDt6dr7zjaLrOP1GE3edFkXYui4C7BB9t0vwiPtFLGxSg+i0BVd08/ApD/wiJUzfvGFAlC7p0wZcvLsXYIvQovOsbQjxCOcl5NzErAQ+403jWfTqcqWG8QBZFhMa4Qj7M2NB4PPskxtXtAA)"></button><figcaption>Cuba Manplex em detalhe</figcaption></figure><figure style="--r:1.777"><button class="ver" data-g="p" data-n="p10" aria-label="Ampliar: Cuba Manplex vista de cima"><img src="img/p10-m.webp" srcset="img/p10-s.webp 720w, img/p10-m.webp 1400w, img/p10-g.webp 2560w" sizes="(max-width:700px) 82vw, 46vw" width="1400" height="788" alt="Cuba branca de apoio sobre bancada de pedra com flores secas e difusor" loading="lazy" decoding="async" class="q" style="background-image:url(data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAAAwBQCdASogABIAPn0yk0ekoyGhN+gAkA+JZwC/OC/+S1jAqFUf/WExPY8wP0anR5hCgAD+80jxqy6RTrZUl0rUID0qH0dN4UlGF2F4Vxvjm5NGQch6bkfLQgPfyM17LLui7+Co1UCuF+bYJHI3pv1p2PCF3MhN5vDXVjXB0nllLp9saboVXdbv/HLnxEokMdazzRnnWogAAA==)"></button><figcaption>Cuba Manplex vista de cima</figcaption></figure></div>
+<button class="seta ant" data-d="-1" aria-label="Imagem anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="seta prox" data-d="1" aria-label="Próxima imagem"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+<p class="conta-carrossel" aria-live="polite">1 de 12</p>
 </section>
 
 <section class="filmes" id="videos" aria-labelledby="t-videos">
@@ -317,8 +339,8 @@ footer a:hover{color:var(--tinta)}
 
 <dialog class="visor" aria-label="Imagem ampliada">
 <div class="tela"><img alt=""></div>
-<div class="barra"><p aria-live="polite"><strong></strong> <span></span></p>
-<button data-a="ant" aria-label="Imagem anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button data-a="prox" aria-label="Próxima imagem"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><button data-a="zoom" aria-pressed="false">Ver de perto</button><button data-a="sair">Fechar</button></div>
+<div class="barra"><p aria-live="polite"><strong></strong> <span></span><small class="dica">Use a roda do mouse, dois dedos ou dois toques para aproximar. Arraste para mover.</small></p>
+<button data-a="ant" aria-label="Imagem anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button data-a="prox" aria-label="Próxima imagem"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><button data-a="menos" aria-label="Afastar">−</button><span class="nivel" aria-hidden="true">100%</span><button data-a="mais" aria-label="Aproximar">+</button><button data-a="zoom" disabled>Ver inteira</button><button data-a="sair">Fechar</button></div>
 </dialog>
 <dialog class="visor cine" aria-label="Vídeo"><div class="tela"></div><div class="barra"><p><strong></strong></p><button autofocus>Fechar</button></div></dialog>
 <script>{
@@ -370,31 +392,72 @@ function rola(){pedido=0;
 const agenda=()=>{if(!pedido)pedido=requestAnimationFrame(rola)};
 if(!calmo.matches){mede();addEventListener('resize',()=>{mede();agenda()});addEventListener('scroll',agenda,{passive:true});rola()}
 
-// Trilho de produtos
-const trilho=$('.trilho');
-$$('.seta').forEach(b=>b.addEventListener('click',()=>trilho.scrollBy({left:b.dataset.d*trilho.clientWidth*.6,behavior:calmo.matches?'auto':'smooth'})));
+// Carrossel de produtos: a imagem do meio em destaque, as vizinhas esmaecidas
+const trilho=$('.trilho'),itens=$$('figure',trilho),cont=$('.conta-carrossel'),setas=$$('.carrossel .seta');
+let atual=0;
+const centro=(k,suave=true)=>{k=limita(k,0,itens.length-1);const f=itens[k];
+  trilho.scrollTo({left:f.offsetLeft-(trilho.clientWidth-f.offsetWidth)/2,behavior:suave&&!calmo.matches?'smooth':'auto'})};
+const destaca=()=>{const c=trilho.scrollLeft+trilho.clientWidth/2;let m=0,d=1e9;
+  itens.forEach((f,k)=>{const e=Math.abs(f.offsetLeft+f.offsetWidth/2-c);if(e<d){d=e;m=k}});
+  if(m===atual&&itens[m].classList.contains('ativo'))return;atual=m;
+  itens.forEach((f,k)=>{f.classList.toggle('ativo',k===m);$('.ver',f).tabIndex=k===m?0:-1});
+  cont.textContent=`${m+1} de ${itens.length}`;setas[0].disabled=m===0;setas[1].disabled=m===itens.length-1};
+let pc=0;trilho.addEventListener('scroll',()=>{if(!pc)pc=requestAnimationFrame(()=>{pc=0;destaca()})},{passive:true});
+setas.forEach(b=>b.addEventListener('click',()=>centro(atual+ +b.dataset.d)));
+// tocar numa imagem do lado traz ela para o centro; tocar na do centro abre em alta
+trilho.addEventListener('click',e=>{const f=e.target.closest('figure');if(f&&!f.classList.contains('ativo')){e.stopPropagation();e.preventDefault();centro(itens.indexOf(f))}},true);
+trilho.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();centro(atual-1)}if(e.key==='ArrowRight'){e.preventDefault();centro(atual+1)}});
+addEventListener('resize',()=>centro(atual,false));
+centro(0,false);destaca();
 
-// Visor em alta
-const visor=$('.visor:not(.cine)'),tela=$('.tela'),foto=$('.tela img'),leg=$('.barra strong'),conta=$('.barra span'),bz=$('[data-a=zoom]');
-let lista=[],i=0,origem;
+// Visor em alta com zoom livre: roda do mouse, pinça, dois toques, arrastar e botões
+const visor=$('.visor:not(.cine)'),tela=$('.tela',visor),foto=$('img',tela),leg=$('.barra strong',visor),conta=$('.barra span',visor),bz=$('[data-a=zoom]',visor),nivel=$('.nivel',visor);
+let lista=[],i=0,origem,z=1,x=0,y=0,temAlta=false;
 const economia=navigator.connection?.saveData,grande=()=>innerWidth*devicePixelRatio>1400;
-const alta=(b,depois)=>{const g=new Image;g.src=`img/${b.dataset.n}-g.webp`;g.onload=()=>{if(lista[i]===b)foto.src=g.src;depois?.()}};
-const perto=(on,fx=.5,fy=.5)=>{tela.classList.toggle('perto',on);bz.setAttribute('aria-pressed',on);bz.textContent=on?'Ver inteira':'Ver de perto';
-  if(on){alta(lista[i]);tela.scrollLeft=fx*tela.scrollWidth-tela.clientWidth/2;tela.scrollTop=fy*tela.scrollHeight-tela.clientHeight/2}};
-const mostra=k=>{i=(k+lista.length)%lista.length;perto(false);const b=lista[i],m=$('img',b);foto.src=m.currentSrc||m.src;foto.alt=m.alt;foto.width=m.width;
-  // Tela grande: troca pela versão em alta (2560 px) e já baixa a próxima e a anterior.
-  // Celular: a versão média já cobre a tela; a alta só vem ao ampliar (Ver de perto).
+const alta=(b,depois)=>{const g=new Image;g.src=`img/${b.dataset.n}-g.webp`;g.onload=()=>{if(lista[i]===b){foto.src=g.src;temAlta=true}depois?.()}};
+const caixa=()=>{const W=tela.clientWidth,H=tela.clientHeight,iw=foto.naturalWidth||W,ih=foto.naturalHeight||H,s=Math.min(W/iw,H/ih);return{W,H,w0:iw*s,h0:ih*s}};
+const maxZ=()=>limita(3*2560/caixa().w0,6,10);
+function aplica(suave){const{W,H,w0,h0}=caixa(),mx=Math.max(0,(z*w0-W)/2),my=Math.max(0,(z*h0-H)/2);
+  x=limita(x,-mx,mx);y=limita(y,-my,my);
+  foto.classList.toggle('suave',!!suave&&!calmo.matches);
+  foto.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) scale(${z.toFixed(3)})`;
+  const perto=z>1.01;tela.classList.toggle('perto',perto);bz.disabled=!perto;nivel.textContent=Math.round(z*100)+'%';
+  if(z>1.15&&!temAlta)alta(lista[i])}
+function zoomEm(nz,px=0,py=0,suave){nz=limita(nz,1,maxZ());x=px-(px-x)*(nz/z);y=py-(py-y)*(nz/z);z=nz;aplica(suave)}
+const noVisor=e=>{const r=tela.getBoundingClientRect();return[e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2]};
+const zera=()=>{z=1;x=0;y=0;aplica(true)};
+const mostra=k=>{i=(k+lista.length)%lista.length;const b=lista[i],m=$('img',b);temAlta=false;z=1;x=0;y=0;
+  foto.src=m.currentSrc||m.src;foto.alt=m.alt;aplica();
+  // Tela grande: já mostra a versão em alta e baixa a próxima e a anterior.
   if(grande())alta(b,()=>{if(!economia)[1,-1].forEach(d=>{const n=lista[(i+d+lista.length)%lista.length];if(n!==b)new Image().src=`img/${n.dataset.n}-g.webp`})});
   leg.textContent=b.parentNode.querySelector('figcaption').textContent;conta.textContent=`${i+1} de ${lista.length}`};
-$$('.ver').forEach(b=>b.addEventListener('click',()=>{origem=b;lista=$$('.ver',b.closest('.trilho,.galeria')).filter(x=>x.dataset.g===b.dataset.g);mostra(lista.indexOf(b));visor.showModal();document.documentElement.style.overflow='hidden'}));
+$$('.ver').forEach(b=>b.addEventListener('click',()=>{origem=b;lista=$$('.ver',b.closest('.trilho,.galeria')).filter(x=>x.dataset.g===b.dataset.g);visor.showModal();document.documentElement.style.overflow='hidden';mostra(lista.indexOf(b))}));
 visor.addEventListener('close',()=>{document.documentElement.style.overflow='';origem?.focus()});
-const acao={ant:()=>mostra(i-1),prox:()=>mostra(i+1),zoom:()=>perto(!tela.classList.contains('perto')),sair:()=>visor.close()};
-$$('[data-a]').forEach(b=>b.addEventListener('click',()=>acao[b.dataset.a]()));
-visor.addEventListener('keydown',e=>{if(tela.classList.contains('perto'))return;if(e.key==='ArrowLeft')mostra(i-1);if(e.key==='ArrowRight')mostra(i+1)});
-foto.addEventListener('click',e=>{const on=tela.classList.contains('perto'),r=foto.getBoundingClientRect(),ra=foto.naturalWidth/foto.naturalHeight,w=Math.min(r.width,r.height*ra),h=w/ra;
-  perto(!on,(e.clientX-r.left-(r.width-w)/2)/w,(e.clientY-r.top-(r.height-h)/2)/h)});
-let x0=null;tela.addEventListener('touchstart',e=>x0=e.touches.length===1?e.touches[0].clientX:null,{passive:true});
-tela.addEventListener('touchend',e=>{if(x0===null||tela.classList.contains('perto'))return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)mostra(i+(d<0?1:-1))});
+const acao={ant:()=>mostra(i-1),prox:()=>mostra(i+1),mais:()=>zoomEm(z*1.6,0,0,true),menos:()=>zoomEm(z/1.6,0,0,true),zoom:zera,sair:()=>visor.close()};
+$$('[data-a]',visor).forEach(b=>b.addEventListener('click',()=>acao[b.dataset.a]()));
+foto.addEventListener('load',()=>aplica());addEventListener('resize',()=>visor.open&&aplica());
+visor.addEventListener('keydown',e=>{const k=e.key;
+  if(k==='+'||k==='='){zoomEm(z*1.4,0,0,true);return}if(k==='-'){zoomEm(z/1.4,0,0,true);return}if(k==='0'){zera();return}
+  if(z>1.01&&k.startsWith('Arrow')){e.preventDefault();x+=k==='ArrowLeft'?80:k==='ArrowRight'?-80:0;y+=k==='ArrowUp'?80:k==='ArrowDown'?-80:0;aplica(true);return}
+  if(k==='ArrowLeft')mostra(i-1);if(k==='ArrowRight')mostra(i+1)});
+tela.addEventListener('wheel',e=>{e.preventDefault();const[px,py]=noVisor(e);zoomEm(z*Math.exp(-e.deltaY*(e.ctrlKey?.01:.0022)),px,py)},{passive:false});
+let tipo='mouse';tela.addEventListener('dblclick',e=>{e.preventDefault();if(tipo!=='mouse')return;const[px,py]=noVisor(e);z>1.01?zera():zoomEm(3,px,py,true)});
+// Toque e mouse: arrastar move, dois dedos aproximam, dois toques alternam, deslizar troca de imagem
+const ptr=new Map();let pinca=null,ini=null,ultimoToque=0;
+tela.addEventListener('pointerdown',e=>{tela.setPointerCapture(e.pointerId);tipo=e.pointerType;ptr.set(e.pointerId,[e.clientX,e.clientY]);
+  if(ptr.size===1)ini={x:e.clientX,y:e.clientY,t:Date.now(),mov:0};
+  if(ptr.size===2){const[a,b]=[...ptr.values()];pinca={d:Math.hypot(a[0]-b[0],a[1]-b[1]),z,m:[(a[0]+b[0])/2,(a[1]+b[1])/2]};ini=null}});
+tela.addEventListener('pointermove',e=>{if(!ptr.has(e.pointerId))return;const[ox,oy]=ptr.get(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY]);
+  if(ptr.size===2&&pinca){const[a,b]=[...ptr.values()],m=[(a[0]+b[0])/2,(a[1]+b[1])/2],r=tela.getBoundingClientRect();
+    x+=m[0]-pinca.m[0];y+=m[1]-pinca.m[1];pinca.m=m;zoomEm(pinca.z*Math.hypot(a[0]-b[0],a[1]-b[1])/pinca.d,m[0]-r.left-r.width/2,m[1]-r.top-r.height/2);return}
+  if(ini)ini.mov+=Math.abs(e.clientX-ox)+Math.abs(e.clientY-oy);
+  if(z>1.01){x+=e.clientX-ox;y+=e.clientY-oy;aplica()}});
+const solta=e=>{if(!ptr.has(e.pointerId))return;ptr.delete(e.pointerId);if(ptr.size<2)pinca=null;
+  if(!ini||ptr.size)return;const dx=e.clientX-ini.x,rapido=Date.now()-ini.t<450;
+  if(z<=1.01&&rapido&&Math.abs(dx)>60&&Math.abs(e.clientY-ini.y)<80){mostra(i+(dx<0?1:-1))}
+  else if(e.pointerType!=='mouse'&&ini.mov<12){const agora=Date.now();if(agora-ultimoToque<320){const[px,py]=noVisor(e);z>1.01?zera():zoomEm(3,px,py,true);ultimoToque=0}else ultimoToque=agora}
+  ini=null};
+tela.addEventListener('pointerup',solta);tela.addEventListener('pointercancel',solta);
 
 // Vídeos: tocam no próprio site; dentro do Claude o YouTube é bloqueado, então o link abre em nova aba
 const cine=$('.cine');
