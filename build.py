@@ -88,11 +88,12 @@ html=f'''<!DOCTYPE html>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 <header class="topo">
 <a class="marca" href="#inicio" aria-label="Vizforhever 3D, início">vizforhever<b>.3d</b></a>
-<nav aria-label="Principal"><a href="#archviz">Archviz</a><a href="#produtos">Produtos</a><a href="#videos">Vídeos</a><a href="#sobre">Sobre</a></nav>
+<nav aria-label="Principal"><a href="#archviz">Archviz</a><a href="#produtos">Produtos</a><a href="#sobre">Sobre</a></nav>
 <a class="bt" href="#contato">Pedir orçamento</a>
 </header>
 <main id="conteudo" tabindex="-1">
 
+<div class="vista" data-vista="inicio">
 <section class="hero" id="inicio">
 <div class="fundo">{img("a03","100vw",True,False)}</div>
 <div class="txt">
@@ -110,45 +111,51 @@ html=f'''<!DOCTYPE html>
 </div>
 </section>
 
-<section class="galeria" id="archviz" aria-labelledby="t-archviz">
-<div class="abertura"><h2 id="t-archviz" class="gigante">Archviz</h2><p>Nove interiores para empreendimentos residenciais. Abra uma imagem para ver em alta e conferir os materiais de perto.</p></div>
+<section class="caminhos" aria-label="Escolha uma parte do portfólio">
+<a class="caminho" href="#archviz"><span class="foto">{img("a04","(max-width:900px) 100vw, 50vw",False,False)}</span><span class="rotulo"><strong>Archviz</strong><span>Nove interiores para lançamentos e dois vídeos de empreendimentos</span></span></a>
+<a class="caminho" href="#produtos"><span class="foto">{img("p06","(max-width:900px) 100vw, 50vw",False,False)}</span><span class="rotulo"><strong>Produtos</strong><span>Doze imagens de eletrodomésticos, cubas e metais</span></span></a>
+</section>
+
+<section class="chamada">
+<h2 class="gigante">Mande o projeto. Eu devolvo a imagem.</h2>
+<p class="acoes"><a class="bt" href="{WC}" target="_blank" rel="noopener">Pedir orçamento no WhatsApp</a><a class="lk" href="#contato">Ver todas as formas de contato</a></p>
+</section>
+</div>
+
+<div class="vista" data-vista="archviz">
+<section class="galeria" aria-labelledby="t-archviz">
+<div class="abertura"><h1 id="t-archviz" class="gigante">Archviz</h1><p>Nove interiores para empreendimentos residenciais. Abra uma imagem para ver em alta e conferir os materiais de perto.</p></div>
 <h3>Áreas comuns</h3>
 {linha(["a04"],"a")}{linha(["a02","a05"],"a")}{linha(["a06","a03"],"a")}
 <h3>Apartamentos</h3>
 {linha(["a07"],"a")}{linha(["a08","a09"],"a")}
 </section>
-
-<section class="lupa" data-n="-1" aria-labelledby="t-lupa">
-<div class="fixo">
-<div class="quadro"><img class="cam q" src="img/a01-g.webp" width="2560" height="2133" loading="lazy" decoding="async" alt="Lobby com pé-direito alto: treliça de madeira, painéis de madeira, luminária em anel, aparador de mármore, sofá curvo e três poltronas"{q("a01-s.webp")[10:]}></div>
-<div class="marca-ponto" aria-hidden="true"></div>
-<div class="legenda">
-<div class="abre-lupa"><h2 id="t-lupa">Chegue perto.</h2><p>O detalhe aguenta. Role a página para aproximar o lobby com pé-direito alto.</p></div>
-<ol class="notas">
-<li><strong>Treliça de madeira</strong><span>Vai do piso ao forro e divide o lobby sem fechar a luz.</span></li>
-<li><strong>Luminária em anel</strong><span>Dois aros suspensos na altura do pé-direito, refletindo nos painéis de madeira.</span></li>
-<li><strong>Aparador de mármore</strong><span>Veio contínuo nas faces do bloco, encostado na treliça.</span></li>
-</ol>
-</div>
-</div>
+<section class="filmes" id="videos" aria-labelledby="t-videos">
+<div class="abertura"><h2 id="t-videos">Vídeos de empreendimentos</h2><p>Produzidos na Pimentel 3D, onde trabalhei de 2024 a 2025.</p></div>
+<div class="videos par">{VV}{VN}</div>
+<p class="outra"><a class="lk" href="#produtos">Ver também a parte de produtos</a></p>
 </section>
+</div>
 
-<section class="produtos" id="produtos" aria-labelledby="t-produtos">
-<div class="abertura"><h2 id="t-produtos" class="gigante">Produtos</h2><p>Doze imagens de eletrodomésticos e cubas, da cena completa ao detalhe do acabamento. O produto em uso, antes da sessão de fotos.</p></div>
+<div class="vista escuro" data-vista="produtos">
+<section class="produtos" aria-labelledby="t-produtos">
+<div class="abertura"><h1 id="t-produtos" class="gigante">Produtos</h1><p>Doze imagens de eletrodomésticos e cubas, da cena completa ao detalhe do acabamento. O produto em uso, antes da sessão de fotos.</p></div>
 <div class="carrossel"><div class="trilho" tabindex="0" role="group" aria-roledescription="carrossel" aria-label="Imagens de produtos. Use as setas do teclado para passar">{"".join(foto(n,"p","(max-width:700px) 82vw, 46vw") for n in ["p02","p06","p05","p07","p09","p01","p08","p03","p04","p11","p12","p10"])}</div>
 <button class="seta ant" data-d="-1" aria-label="Imagem anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="seta prox" data-d="1" aria-label="Próxima imagem"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
-<p class="conta-carrossel" aria-live="polite">1 de 12</p>
+<div class="controle-carrossel"><p class="conta-carrossel" aria-live="polite">1 de 12</p><div class="progresso" aria-hidden="true"><i></i></div><button class="pausa" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p1" d="M8 5v14M16 5v14"/><path class="p2" d="M7 5l12 7-12 7z"/></svg><span>Pausar</span></button></div>
 </section>
-
-<section class="filmes" id="videos" aria-labelledby="t-videos">
-<div class="abertura"><h2 id="t-videos">Vídeos e animações</h2><p>Dois empreendimentos e um lançamento de produto, produzidos na Pimentel 3D, onde trabalhei de 2024 a 2025.</p></div>
-<div class="videos destaque">{VV}{VN}{VE}</div>
+<section class="filmes" aria-labelledby="t-video-produto">
+<div class="abertura"><h2 id="t-video-produto">Vídeo de produto</h2><p>Lançamento de produto produzido na Pimentel 3D.</p></div>
+<div class="videos um">{VE}</div>
+<p class="outra"><a class="lk" href="#archviz">Ver também a parte de archviz</a></p>
 </section>
+</div>
 
-<section class="sobre" id="sobre">
+<div class="vista" data-vista="sobre">
+<section class="sobre">
 <div class="retrato"><img src="img/heverton.webp" width="1100" height="1033" loading="lazy"{q("heverton.webp")} alt="Retrato em preto e branco de Heverton Salvador"></div>
 <div class="texto">
-<h2>Antes de renderizar paredes, acompanhei obra.</h2>
+<h1>Antes de renderizar paredes, acompanhei obra.</h1>
 <p>Sou engenheiro civil e técnico em Edificações. Desde 2023 trabalho com visualização 3D, como autônomo e em estúdio.</p>
 <dl class="exp">
 <div><dt>Artista 3D finalizador, IMPROOV</dt><dd class="q">Jan 2026 até hoje</dd><dd>Finalização de ambientes externos e internos para lançamentos imobiliários.</dd></div>
@@ -172,6 +179,7 @@ html=f'''<!DOCTYPE html>
 <p><a class="lk" href="https://www.linkedin.com/in/hevertonsalvador/" target="_blank" rel="noopener">Abrir meu LinkedIn</a></p></div>
 </div>
 </section>
+</div>
 </main>
 <footer><p>Heverton Salvador, artista 3D. Parte das imagens e dos vídeos foi produzida em estúdio. Marcas e projetos pertencem aos seus donos.</p>
 <nav aria-label="Redes"><a href="https://www.instagram.com/vizforhever.3d/" target="_blank" rel="noopener">Instagram</a><a href="https://www.behance.net/hevertorodrigo" target="_blank" rel="noopener">Behance</a><a href="https://www.linkedin.com/in/hevertonsalvador/" target="_blank" rel="noopener">LinkedIn</a></nav></footer>
