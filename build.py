@@ -142,12 +142,13 @@ html=f'''<!DOCTYPE html>
 </section>
 </div>
 
-<div class="vista escuro" data-vista="produtos">
-<section class="produtos" aria-labelledby="t-produtos">
+<div class="vista" data-vista="produtos">
+<section class="galeria" aria-labelledby="t-produtos">
 <div class="abertura"><h1 id="t-produtos" class="gigante">Produtos</h1><p>Doze imagens de eletrodomésticos e cubas, da cena completa ao detalhe do acabamento. O produto em uso, antes da sessão de fotos.</p></div>
-<div class="carrossel"><div class="trilho" tabindex="0" role="group" aria-roledescription="carrossel" aria-label="Imagens de produtos. Use as setas do teclado para passar">{"".join(foto(n,"p","(max-width:700px) 82vw, 46vw") for n in ["p02","p06","p05","p07","p09","p01","p08","p03","p04","p11","p12","p10"])}</div>
-<button class="seta ant" data-d="-1" aria-label="Imagem anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="seta prox" data-d="1" aria-label="Próxima imagem"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
-<div class="controle-carrossel"><p class="conta-carrossel" aria-live="polite">1 de 12</p><div class="progresso" aria-hidden="true"><i></i></div><button class="pausa" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p1" d="M8 5v14M16 5v14"/><path class="p2" d="M7 5l12 7-12 7z"/></svg><span>Pausar</span></button></div>
+<h3>Cozinhas e eletrodomésticos</h3>
+{linha(["p07"],"p")}{linha(["p02","p06"],"p")}{linha(["p09","p05"],"p")}{linha(["p03","p04"],"p")}{linha(["p01","p08"],"p")}
+<h3>Cubas e metais</h3>
+{linha(["p11"],"p")}{linha(["p12","p10"],"p")}
 </section>
 <section class="filmes" aria-labelledby="t-video-produto">
 <div class="abertura"><h2 id="t-video-produto">Vídeo de produto</h2><p>Lançamento de produto produzido na Pimentel 3D.</p></div>

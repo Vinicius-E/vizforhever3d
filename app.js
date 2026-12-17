@@ -28,7 +28,7 @@ $$('.galeria figure').forEach(f=>{f.classList.add('revela');ve.observe(f)});
 
 // Seções vivas: títulos e blocos sobem com uma cortina curta quando entram na tela
 const surge=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visto');surge.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'});
-[['.tese h2,.tese>div',''],['.abertura>*',''],['.videos .video',''],['.sobre .texto>*',''],['.contato h2','ergue'],['.portas>div',''],['footer>*','']].forEach(([sel,tipo])=>{
+[['.tese h2,.tese>div',''],['.abertura>*',''],['.videos .video',''],['.sobre .texto>*',''],['.contato h2','ergue'],['.portas>div','']].forEach(([sel,tipo])=>{
   const grupo={};$$(sel).forEach(el=>{const pai=el.parentNode;grupo[pai]=(grupo[pai]??-1)+1;el.classList.add('surge');if(tipo)el.classList.add(tipo);
     el.style.setProperty('--i',[...pai.children].indexOf(el));surge.observe(el)})});
 requestAnimationFrame(()=>document.documentElement.classList.add('pronto'));
@@ -47,9 +47,7 @@ if(matchMedia('(pointer:fine)').matches&&!calmo.matches){
   addEventListener('pointerdown',()=>cur.classList.add('aperta'));addEventListener('pointerup',()=>cur.classList.remove('aperta'));
   const estado=el=>{
     if(el.closest('.visor .tela'))return['arraste',$('.visor .tela.perto')?'Arraste':'Zoom'];
-    if(el.closest('.trilho figure.ativo .ver,.galeria .ver'))return['ver','Abrir'];
-    if(el.closest('.trilho figure'))return['ver','Passar'];
-    if(el.closest('.trilho'))return['ver','Arraste'];
+    if(el.closest('.galeria .ver'))return['ver','Abrir'];
     if(el.closest('.video'))return['ver','Assistir'];
     if(el.closest('a,button,[tabindex="0"]'))return['link',''];
     return['',''];};
@@ -63,44 +61,6 @@ let pedido=0;
 const rola=()=>{pedido=0;if(hero.offsetHeight)hero.style.setProperty('--p',limita(scrollY/hero.offsetHeight).toFixed(4))};
 if(!calmo.matches){addEventListener('scroll',()=>{if(!pedido)pedido=requestAnimationFrame(rola)},{passive:true});rola()}
 
-// Carrossel de produtos em loop: sempre uma imagem de cada lado, arrastar ou deslizar troca
-const trilho=$('.trilho'),itens=$$('figure',trilho),cont=$('.conta-carrossel'),setas=$$('.carrossel .seta'),n=itens.length;
-let atual=0,arr=0,dx0=null,moveu=false;
-const pos=()=>{const L=itens[0].offsetWidth,G=window.innerWidth<700?12:28;
-  itens.forEach((f,k)=>{let d=((k-atual)%n+n)%n;if(d>n/2)d-=n;const a=Math.abs(d);
-    f.style.transform=`translate3d(calc(-50% + ${d*(L+G)+arr}px),0,0) scale(${d?.88:1})`;
-    f.style.opacity=d===0?1:a===1?.42:0;f.style.zIndex=d===0?2:1;f.style.visibility=a<=2?'visible':'hidden';
-    f.classList.toggle('ativo',d===0);f.setAttribute('aria-hidden',d?'true':'false');$('.ver',f).tabIndex=d?-1:0})};
-let ir=k=>{atual=((k%n)+n)%n;arr=0;pos();cont.textContent=`${atual+1} de ${n}`};
-setas.forEach(b=>b.addEventListener('click',()=>ir(atual+ +b.dataset.d)));
-trilho.addEventListener('click',e=>{const f=e.target.closest('figure');
-  if(moveu){e.stopPropagation();e.preventDefault();moveu=false;return}
-  if(f&&!f.classList.contains('ativo')){e.stopPropagation();e.preventDefault();let d=((itens.indexOf(f)-atual)%n+n)%n;if(d>n/2)d-=n;ir(atual+d)}},true);
-trilho.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();ir(atual-1)}if(e.key==='ArrowRight'){e.preventDefault();ir(atual+1)}});
-trilho.addEventListener('dragstart',e=>e.preventDefault());
-trilho.addEventListener('pointerdown',e=>{if(e.button)return;dx0=e.clientX;moveu=false});
-addEventListener('pointermove',e=>{if(dx0===null)return;const d=e.clientX-dx0;if(Math.abs(d)>8){moveu=true;trilho.classList.add('arrastando');arr=d;pos()}});
-addEventListener('pointerup',e=>{if(dx0===null)return;const d=e.clientX-dx0;dx0=null;trilho.classList.remove('arrastando');
-  if(d<-60)ir(atual+1);else if(d>60)ir(atual-1);else{arr=0;pos()}});
-addEventListener('pointercancel',()=>{dx0=null;arr=0;trilho.classList.remove('arrastando');pos()});
-addEventListener('resize',pos);
-// Troca sozinha a cada 3 s. Para quando: a pessoa abre uma imagem, arrasta, navega pelo teclado,
-// aperta Pausar, sai da tela ou troca de aba. Volta a girar quando a imagem é fechada.
-const AUTO=3000,carr=$('.carrossel'),barra=$('.progresso i'),bPausa=$('.pausa'),dlgVisor=$('.visor:not(.cine)');
-let relogio=0,pausado=calmo.matches,naTela=false,focoDentro=false;
-const podeGirar=()=>!pausado&&naTela&&!focoDentro&&!dlgVisor.open&&!document.hidden&&dx0===null;
-function giro(){clearTimeout(relogio);barra.classList.remove('enche');
-  if(!podeGirar())return;void barra.offsetWidth;barra.classList.add('enche');relogio=setTimeout(()=>ir(atual+1),AUTO)}
-const irOriginal=ir;ir=k=>{irOriginal(k);giro()};
-bPausa.addEventListener('click',()=>{pausado=!pausado;bPausa.setAttribute('aria-pressed',pausado);bPausa.querySelector('span').textContent=pausado?'Continuar':'Pausar';giro()});
-new IntersectionObserver(([e])=>{naTela=e.isIntersecting;giro()},{threshold:.4}).observe(carr);
-let fechouEm=0;
-carr.addEventListener('focusin',e=>{if(Date.now()-fechouEm>400&&e.target.matches(':focus-visible')){focoDentro=true;giro()}});
-carr.addEventListener('focusout',e=>{if(!carr.contains(e.relatedTarget)){focoDentro=false;giro()}});
-document.addEventListener('visibilitychange',giro);
-dlgVisor.addEventListener('close',()=>{fechouEm=Date.now();focoDentro=false;giro()});
-trilho.addEventListener('pointerdown',()=>{clearTimeout(relogio);barra.classList.remove('enche')});
-ir(0);
 
 // Visor em alta com zoom livre: roda do mouse, pinça, dois toques, arrastar e botões
 const visor=$('.visor:not(.cine)'),tela=$('.tela',visor),foto=$('img',tela),leg=$('.barra strong',visor),conta=$('.barra span',visor),bz=$('[data-a=zoom]',visor),nivel=$('.nivel',visor);
@@ -123,7 +83,7 @@ const mostra=k=>{i=(k+lista.length)%lista.length;const b=lista[i],m=$('img',b);t
   // Tela grande: já mostra a versão em alta e baixa a próxima e a anterior.
   if(grande())alta(b,()=>{if(!economia)[1,-1].forEach(d=>{const n=lista[(i+d+lista.length)%lista.length];if(n!==b)new Image().src=`img/${n.dataset.n}-g.webp`})});
   leg.textContent=b.parentNode.querySelector('figcaption').textContent;conta.textContent=`${i+1} de ${lista.length}`};
-$$('.ver').forEach(b=>b.addEventListener('click',()=>{origem=b;lista=$$('.ver',b.closest('.trilho,.galeria')).filter(x=>x.dataset.g===b.dataset.g);visor.showModal();document.documentElement.style.overflow='hidden';mostra(lista.indexOf(b));typeof giro==='function'&&giro()}));
+$$('.ver').forEach(b=>b.addEventListener('click',()=>{origem=b;lista=$$('.ver',b.closest('.galeria')).filter(x=>x.dataset.g===b.dataset.g);visor.showModal();document.documentElement.style.overflow='hidden';mostra(lista.indexOf(b))}));
 visor.addEventListener('close',()=>{document.documentElement.style.overflow='';origem?.focus()});
 const acao={ant:()=>mostra(i-1),prox:()=>mostra(i+1),mais:()=>zoomEm(z*1.6,0,0,true),menos:()=>zoomEm(z/1.6,0,0,true),zoom:zera,sair:()=>visor.close()};
 $$('[data-a]',visor).forEach(b=>b.addEventListener('click',()=>acao[b.dataset.a]()));

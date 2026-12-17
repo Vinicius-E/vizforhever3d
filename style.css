@@ -63,7 +63,7 @@ ul{margin:0;padding-left:20px}
 .abertura p{color:var(--suave);max-width:460px;font-size:17px;justify-self:end}
 .abertura .gigante{font-size:clamp(48px,9vw,150px)}
 .filmes .abertura h2{font-size:clamp(32px,4.4vw,64px);font-stretch:108%}
-.galeria,.produtos,.filmes{padding:clamp(80px,12vh,144px) var(--m)}
+.galeria,.filmes{padding:clamp(80px,12vh,144px) var(--m)}
 .galeria h3{font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--suave);margin:48px 0 16px}
 .linha{display:flex;gap:16px;margin-bottom:16px}
 .linha figure{flex:var(--r) 1 0}
@@ -75,26 +75,10 @@ figcaption{padding:12px 0 8px;color:var(--suave);font-size:15px}
 .js .revela{clip-path:inset(14% 0 0 0);opacity:0;transform:translate3d(0,32px,0);transition:clip-path 1s var(--c),opacity .8s var(--c),transform 1s var(--c)}
 .js .revela.visto{clip-path:inset(0);opacity:1;transform:none}
 
-/* Produtos: carrossel em loop, a imagem do meio em destaque */
-.produtos{background:var(--superficie);padding-left:0;padding-right:0;overflow:hidden}
-.produtos .abertura{padding:0 var(--m)}
-.carrossel{position:relative;--larg:min(70vw,1080px)}
-.trilho{position:relative;height:calc(var(--larg)*2/3 + 56px);touch-action:pan-y;user-select:none;-webkit-user-select:none}
-.trilho:focus-visible{outline-offset:6px}
-.trilho figure{position:absolute;top:0;left:50%;width:var(--larg);transition:transform .7s var(--c),opacity .7s var(--c);will-change:transform}
-.trilho.arrastando figure{transition:none}
-.trilho figure:not(.ativo) .ver{cursor:pointer}
-.trilho .ver img{aspect-ratio:3/2;object-fit:cover;-webkit-user-drag:none}
-.trilho .ver:hover img{transform:none}
-.trilho figcaption{opacity:0;transition:opacity .4s var(--c);font-size:16px;color:var(--tinta)}
-.trilho figure.ativo figcaption{opacity:1}
-.carrossel .seta{position:absolute;top:calc(var(--larg)/3);transform:translateY(-50%);z-index:3;width:56px;height:56px;border-radius:50%;background:rgb(15 17 16/.72);border-color:rgb(236 238 234/.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.carrossel .seta.ant{left:calc(50% - var(--larg)/2 - 28px)}
-.carrossel .seta.prox{right:calc(50% - var(--larg)/2 - 28px)}
-.conta-carrossel{padding:8px var(--m) 0;text-align:center;color:var(--suave);font-variant-numeric:tabular-nums}
-.seta,.barra button{display:inline-grid;place-items:center;min-width:44px;min-height:44px;border:1px solid var(--grafite-400);border-radius:6px;background:none;color:var(--gesso-100);font:inherit;font-weight:600;cursor:pointer;transition:background-color .25s var(--c),color .25s var(--c),opacity .25s var(--c)}
-.seta:hover,.barra button:hover{background:var(--gesso-100);color:var(--grafite-900)}
-.seta svg,.barra svg{width:22px;fill:none;stroke:currentColor;stroke-width:2}
+/* Botões do visor */
+.barra button{display:inline-grid;place-items:center;min-width:44px;min-height:44px;border:1px solid var(--grafite-400);border-radius:6px;background:none;color:var(--gesso-100);font:inherit;font-weight:600;cursor:pointer;transition:background-color .25s var(--c),color .25s var(--c),opacity .25s var(--c)}
+.barra button:hover{background:var(--gesso-100);color:var(--grafite-900)}
+.barra svg{width:22px;fill:none;stroke:currentColor;stroke-width:2}
 
 /* Vídeos */
 .videos{display:grid;gap:32px 16px}
@@ -167,8 +151,6 @@ footer a:hover{color:var(--tinta)}
 /* Abas: cada parte no seu quadrado */
 .js .vista:not(.on){display:none}
 .vista:not([data-vista=inicio])>section:first-child{padding-top:calc(72px + clamp(40px,8vh,96px))}
-.vista[data-vista=produtos]{background:var(--superficie)}
-.vista[data-vista=produtos] .filmes{padding-top:24px}
 .vista.on{animation:entra-vista .7s var(--c) both}
 @keyframes entra-vista{from{opacity:0}to{opacity:1}}
 .videos.par{grid-template-columns:1fr 1fr}
@@ -194,8 +176,6 @@ footer a:hover{color:var(--tinta)}
 .sobre::before{top:0;background:linear-gradient(var(--grafite-900),rgb(15 17 16/0))}
 .sobre::after{bottom:0;background:linear-gradient(rgb(15 17 16/0),var(--grafite-900))}
 .sobre>*{position:relative;z-index:1}
-.vista[data-vista=produtos]{background:linear-gradient(var(--grafite-900) 0,var(--superficie) 320px,var(--superficie) calc(100% - 320px),var(--grafite-900))}
-.produtos{background:none}
 .tese{background:linear-gradient(transparent,rgb(23 26 24/.6) 60%,transparent)}
 
 /* Entradas: blocos sobem e títulos grandes erguem por trás de uma máscara */
@@ -212,19 +192,6 @@ footer a:hover{color:var(--tinta)}
 /* Menu: o sublinhado cresce em vez de aparecer de uma vez */
 .topo nav a{text-decoration:none!important;background:linear-gradient(var(--acento),var(--acento)) 50% calc(100% - 6px)/0 2px no-repeat;transition:background-size .4s var(--c),color .3s var(--c)}
 .topo nav a:hover,.topo nav a[aria-current]{background-size:calc(100% - 20px) 2px}
-
-/* Carrossel: contador, tempo e pausa */
-.controle-carrossel{display:flex;align-items:center;justify-content:center;gap:16px;padding:8px var(--m) 0}
-.controle-carrossel .conta-carrossel{padding:0;min-width:64px}
-.progresso{width:min(240px,40vw);height:2px;background:var(--linha);border-radius:2px;overflow:hidden}
-.progresso i{display:block;height:100%;background:var(--acento);transform:scaleX(0);transform-origin:left}
-.progresso i.enche{animation:enche 3s linear forwards}
-@keyframes enche{to{transform:scaleX(1)}}
-.pausa{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--grafite-400);border-radius:999px;background:none;color:var(--tinta);font:inherit;font-weight:600;font-size:14px;cursor:pointer}
-.pausa:hover{background:var(--gesso-100);color:var(--grafite-900)}
-.pausa svg{width:16px;fill:none;stroke:currentColor;stroke-width:2.4}
-.pausa .p2{display:none;fill:currentColor;stroke:none}
-.pausa[aria-pressed=true] .p1{display:none}.pausa[aria-pressed=true] .p2{display:block}
 
 /* Cursor próprio: ponto preciso + anel que segue, com rótulo sobre as imagens */
 .cursor-on,.cursor-on *{cursor:none!important}
@@ -260,10 +227,6 @@ footer a:hover{color:var(--tinta)}
   .barra{flex-wrap:wrap}
   .barra p{width:100%}
   .barra [data-a=menos]{margin-left:auto}
-  .carrossel{--larg:80vw}
-  .carrossel .seta{width:44px;height:44px}
-  .carrossel .seta.ant{left:12px}
-  .carrossel .seta.prox{right:12px}
   .marca-ponto{width:44px;height:44px;margin:-22px 0 0 -22px}
 }
 @media(prefers-reduced-motion:reduce){

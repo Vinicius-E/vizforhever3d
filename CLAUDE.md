@@ -20,7 +20,7 @@ Este é o site de portfólio do Heverton Salvador, artista 3D e engenheiro civil
 - Site estático. A pasta `site/` é o que vai para o ar.
 - **Não edite `site/index.html` à mão.** Edite `build.py` (textos, ordem das imagens, estrutura), `style.css` (visual) ou `app.js` (comportamento) e rode `python build.py` (no Linux ou Mac: `python3 build.py`).
 - Imagens em `site/img/`, cada uma em três tamanhos WebP: `-s` (720 px), `-m` (1400 px) e `-g` (até 2560 px). Como gerar está no `README.md`.
-- A página tem abas: Início, Archviz (galeria e vídeos de empreendimentos), Produtos (carrossel e vídeo de produto) e Sobre (currículo e contato).
+- A página tem abas: Início, Archviz (galeria e vídeos de empreendimentos), Produtos (galeria e vídeo de produto) e Sobre (currículo e contato).
 
 ## Antes de dizer "pronto"
 1. `python build.py` sem erro.
