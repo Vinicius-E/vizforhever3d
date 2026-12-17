@@ -23,9 +23,8 @@ No Git Bash:
     cd ~/Documents
     git clone https://github.com/Vinicius-E/vizforhever3d.git
     cd vizforhever3d
-    git checkout redesign
 
-O ramo `redesign` é a versão nova que está em aprovação. O `main` é o que está no ar.
+O ramo `main` é o que está no ar, em https://vizforhever3d.pages.dev
 
 Para as skills aparecerem como comandos no Claude Code (por exemplo `/paired-engineering`), copie a pasta uma vez:
 
@@ -45,8 +44,8 @@ Sempre que voltar a mexer, puxe as novidades antes:
 
 ## 5. Ver a prévia e publicar
 1. Peça ao Claude para enviar a mudança num ramo novo (ele cria o ramo, envia e abre um pull request).
-2. Em 1 ou 2 minutos aparece a prévia em `https://NOME-DO-RAMO.vizforhever3d.pages.dev`. A versão em aprovação de hoje está em https://redesign.vizforhever3d.pages.dev
-3. Olhe no celular e no computador. Gostou? Aprove o pull request no GitHub e ele entra na `main`, que é o site no ar.
+2. Em 1 ou 2 minutos aparece a prévia em `https://NOME-DO-RAMO.vizforhever3d.pages.dev`. O site oficial é https://vizforhever3d.pages.dev
+3. Olhe no celular e no computador. Gostou? Aprove o pull request no GitHub e ele entra na `main`, que é o site no ar. Depois, o ramo da prévia pode ser apagado.
 4. Deu errado depois de publicar? No Cloudflare Pages: Deployments, versão anterior, Rollback. Volta em um clique.
 
 ## 6. As skills: o que cada uma faz
@@ -81,10 +80,9 @@ O Vinicius também usou uma skill de SEO (para aparecer no Google) que vem de um
 **Pronto:**
 - Site novo em abas (Início, Archviz, Produtos, Sobre).
 - Carrossel automático, zoom livre nas imagens e cursor próprio.
-- Prévia no ar em https://redesign.vizforhever3d.pages.dev
+- Versão nova publicada em https://vizforhever3d.pages.dev
 
 **Falta:**
-- Sua aprovação final para colocar a versão nova no `main`.
 - Testar a pinça com dois dedos num celular de verdade.
 - Ligar o domínio vizforhever.com.br (hoje ainda mostra o Adobe Portfolio).
 - Decidir se o vídeo da lava-louças Elettromec fica na aba Produtos.
