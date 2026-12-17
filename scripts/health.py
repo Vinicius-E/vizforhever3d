@@ -5,6 +5,8 @@ B=sys.argv[1].rstrip('/'); falhas=[]
 class NoRedir(urllib.request.HTTPRedirectHandler):
     def redirect_request(self,*a,**k): return None
 op=urllib.request.build_opener(NoRedir)
+# O Cloudflare barra o identificador padrão do Python (403); o teste se apresenta como navegador.
+op.addheaders=[("User-Agent","Mozilla/5.0 (vizforhever-saude)")]
 def get(p):
     try: r=op.open(B+p,timeout=10); return r.status, r.headers, r.read()
     except urllib.error.HTTPError as e: return e.code, e.headers, e.read()

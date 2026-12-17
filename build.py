@@ -1,13 +1,18 @@
-import subprocess,urllib.parse as U
+import subprocess,shutil,urllib.parse as U
+# ImageMagick 7 (Windows e Mac) usa "magick"; o 6 (Linux) usa "identify" e "convert".
+# No Windows, "convert" sozinho é outro programa do sistema, por isso o "magick" vem primeiro.
+IM=["magick"] if shutil.which("magick") else []
+IDENTIFY=IM+["identify"] if IM else ["identify"]
+CONVERT=IM if IM else ["convert"]
 D={}
 def dim(n):
-    if n not in D: D[n]=tuple(map(int,subprocess.check_output(["identify","-format","%w %h",f"site/img/{n}-m.webp"]).split()))
+    if n not in D: D[n]=tuple(map(int,subprocess.check_output(IDENTIFY+["-format","%w %h",f"site/img/{n}-m.webp"]).split()))
     return D[n]
 Q={}
 def q(arq):
     # Prévia desfocada de ~170 bytes, embutida no HTML: aparece na hora e some quando a foto chega.
     if arq not in Q:
-        b=subprocess.check_output(["convert",f"site/img/{arq}","-resize","32x","-blur","0x1","-strip","-quality","40","webp:-"])
+        b=subprocess.check_output(CONVERT+[f"site/img/{arq}","-resize","32x","-blur","0x1","-strip","-quality","40","webp:-"])
         Q[arq]=' class="q" style="background-image:url(data:image/webp;base64,'+__import__("base64").b64encode(b).decode()+')"'
     return Q[arq]
 C={
